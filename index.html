@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="cosmos-20261225b"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
+<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="clarity-20261225"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label { font-family: "Source Han Sans SC VF", "PingFang SC", sans-serif; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label,small,strong,b,article,footer,nav{font-family:"Source Han Sans SC VF","PingFang SC",sans-serif;font-style:normal}
 
@@ -657,7 +657,7 @@ canvas.cosmos{position:fixed;left:0;right:0;top:-20vh;width:100%;height:140vh;po
 
 #portfolio .fc-veil{background:radial-gradient(620px 440px at 50% 45%,rgba(5,7,15,.44),rgba(5,7,15,.72) 78%)!important}
 #portfolio .fc-copy{background:transparent!important}
-#portfolio .case{background:linear-gradient(155deg,rgba(20,26,46,.66),rgba(10,13,24,.82))!important;backdrop-filter:blur(12px);border:1px solid rgba(160,185,255,.10)!important;box-shadow:0 24px 70px -46px rgba(0,0,0,.9),inset 0 1px 0 rgba(190,210,255,.06)}
+#portfolio .case{background:linear-gradient(155deg,rgba(20,26,46,.66),rgba(10,13,24,.82))!important;border:1px solid rgba(160,185,255,.10)!important;box-shadow:0 24px 70px -46px rgba(0,0,0,.9),inset 0 1px 0 rgba(190,210,255,.06)}
 #portfolio .case:hover{border-color:rgba(180,200,255,.24)!important}
 #portfolio .case-cover{background:rgba(8,11,20,.6)}
 /* 分隔线与导航 */
@@ -691,6 +691,52 @@ canvas.cosmos{position:fixed;left:0;right:0;top:-20vh;width:100%;height:140vh;po
 #portfolio .fc-visual img{object-fit:cover!important}
 #portfolio .lane-grid .case-cover{height:270px!important}
 @media(max-width:820px){#portfolio .lane-grid{grid-template-columns:1fr!important}}
+
+/* 简化版作品区：三列，真实封面，去轮播大卡 */
+#portfolio .fc-stage,#portfolio .fc-nav{display:none!important}
+#portfolio .case-lead{margin-bottom:34px!important}
+#portfolio .lane-head{margin-top:34px!important}
+#portfolio .lane-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px 22px!important}
+#portfolio .case{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:16px!important;overflow:hidden!important;transform:none!important;background:linear-gradient(168deg,#111729,#0A0E1A)!important;border:1px solid rgba(160,185,255,.10)!important}
+#portfolio .case:hover{transform:translateY(-3px)!important;border-color:rgba(180,200,255,.26)!important}
+#portfolio .case-cover{display:block!important;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:4/3;min-height:0!important;max-height:none!important;border-radius:0!important;background:linear-gradient(180deg,#141B2E,#101627)!important;overflow:hidden!important}
+#portfolio .case-cover img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 50%!important;filter:brightness(.98);transform:none!important}
+#portfolio .lane-rail{display:none!important}
+#portfolio .lane-head{display:none!important}
+#portfolio .lane-count{font-size:11.5px!important;letter-spacing:.08em!important;color:#7E93B8!important}
+#portfolio .lane-brief{display:none!important}
+#portfolio .case-cover--text{background:radial-gradient(125% 92% at 50% -6%,rgba(80,106,166,.26),rgba(12,16,28,0) 66%),linear-gradient(180deg,#141B2E,#101627)!important}
+#portfolio .case-cover--text b{position:relative;z-index:1}
+#portfolio .film-wrap{position:relative}
+#portfolio .film-wrap::after{content:'';position:absolute;top:0;right:0;width:110px;height:calc(100% - 54px);pointer-events:none;background:linear-gradient(90deg,rgba(5,6,13,0),rgba(5,6,13,.94))}
+#portfolio .case-meta{display:flex!important;align-items:baseline!important;gap:26px!important;flex-wrap:wrap}
+#portfolio .case-meta-pick{text-transform:none!important;font-size:11.5px!important;letter-spacing:.04em;color:#7E93B8!important;font-weight:400}
+#portfolio .case-meta-pick::before{content:'';display:inline-block;width:22px;height:1px;background:rgba(140,164,214,.4);vertical-align:middle;margin-right:12px}
+#portfolio .lane-sec{margin:0 0 84px;scroll-margin-top:96px}
+#portfolio .lane-sec-head{display:flex;align-items:baseline;gap:20px;padding-bottom:20px;border-bottom:1px solid rgba(160,185,255,.13);margin-bottom:28px}
+#portfolio .lane-sec-head>b{font-size:11px;letter-spacing:.22em;color:#7E93B8;font-weight:500;flex:none}
+#portfolio .lane-sec-head>h3{font-family:"Noto Serif CJK SC",Songti SC,serif;font-size:27px;font-weight:400;color:#E9EEF9;letter-spacing:.03em;flex:none;margin:0}
+#portfolio .lane-sec-head>p{flex:1 1 0!important;min-width:0!important;max-width:none!important;font-size:12.8px;line-height:1.85;color:#8FA1BC;margin:0}
+#portfolio .lane-sec-head>p b{color:#C6D4EA;font-weight:500}
+#portfolio .lane-sec-head>span{font-size:11px;letter-spacing:.08em;color:#7E93B8;flex:none}
+#portfolio .lane-expand{display:block;margin:24px auto 0;background:none!important;border:0!important;border-bottom:1px solid rgba(140,164,214,.32)!important;color:#8CA4D6!important;font-size:12.5px;letter-spacing:.04em;padding:0 0 4px!important;border-radius:0!important}
+#portfolio .lane-expand:hover{color:#C6D6F2!important;border-bottom-color:rgba(198,214,242,.6)!important}
+#portfolio .case-cover--text i{display:block;font-style:normal;font-size:12.5px;color:rgba(190,206,232,.42);margin-top:12px;letter-spacing:.05em}
+#portfolio .case-open{display:flex!important;flex-direction:column!important;height:100%!important}
+#portfolio .case-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+#portfolio .case-foot{margin-top:auto!important}
+#portfolio .case-cover--text+.case-body .case-cap{display:block!important}
+#portfolio .case-cover--text+.case-body .case-title{display:none!important}
+#portfolio .case-cover--text{display:flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(158deg,#141c36,#0a0e1a 72%)!important;border-bottom:1px solid rgba(160,185,255,.07)}
+#portfolio .case-cover--text{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+#portfolio .case-cover--text b{font-family:"Noto Serif CJK SC",Songti SC,serif;font-weight:300;font-size:23px;line-height:1.6;color:rgba(226,234,248,.62);padding:0 26px;text-align:center;letter-spacing:.06em}
+#portfolio .case-body{padding:20px 22px 18px!important;gap:8px!important}
+#portfolio .case-cap{display:block!important;position:static!important;inset:auto!important;float:none!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;width:auto!important;height:auto!important;font-size:11px!important;letter-spacing:.16em;color:#8CA4D6!important;margin:0 0 4px!important}
+#portfolio .case-title{font-size:16.5px!important;line-height:1.45!important;color:#F1F4FA!important}
+#portfolio .case-value{font-size:12.8px!important;line-height:1.7!important;color:rgba(206,214,232,.72)!important}
+#portfolio .case-org{display:none!important}
+@media(max-width:1080px){#portfolio .lane-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:720px){#portfolio .lane-grid{grid-template-columns:1fr!important}}
 #starGlow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s;
  background:radial-gradient(circle,rgba(150,180,255,.10),rgba(120,150,230,.05) 38%,transparent 66%);filter:blur(6px)}
 body.cosmos-on #starGlow{opacity:1}
@@ -734,7 +780,7 @@ body.cosmos-on #starGlow{opacity:1}
 </section>
 <div class="wrap"><div class="reading-section" id="reading"><h2 class="reading-heading" id="readingHeading">了解我</h2><p class="reading-label" id="readingLabel"></p><div class="reading-copy"><p class="intro" id="intro"></p><div class="education-area" id="education" data-nav="education"></div></div></div><div class="experience" id="experience" data-nav="experience"><div class="section-head"><h2 id="experienceTitle">实习经历</h2><span class="line" aria-hidden="true"></span><div class="exp-controls"><button id="expPrev" aria-label="查看较近经历">←</button><button id="expNext" aria-label="查看较早经历">→</button></div></div><div class="experience-rail" id="experienceRail" tabindex="0" aria-label="实习经历"></div></div></div></section><section id="works" class="case-lab" data-nav="works" aria-labelledby="caseTitle">
 <div class="wrap">
-  <p class="case-meta" id="caseMeta">SELECTED WORK · 2024—2026</p>
+  <p class="case-meta" id="caseMeta">SELECTED WORK · 2024—2026<span class="case-meta-pick" id="caseMetaPick"></span></p>
   <div class="case-lead">
     <h2 id="caseTitle"></h2>
     <div class="lead-note" id="caseLeadNote"></div>
@@ -928,7 +974,7 @@ const RESEARCH_DESK_SOURCE="\u003c!doctype html>\n\u003chtml lang=\"zh-CN\">\n\u
 const EDITORIAL_COVERS={"11": {"img": "img/cover-editorial-11.jpg", "original": "img/portfolio-collection-skill.png", "kind": "editorial"}, "12": {"img": "img/cover-editorial-12.jpg", "original": "img/portfolio-group-organizer.png", "kind": "editorial"}, "13": {"img": "img/cover-editorial-13.jpg", "original": "img/portfolio-co-creation-skill.png", "kind": "editorial"}, "14": {"img": "img/cover-editorial-14.jpg", "original": "img/portfolio-resume-skill.png", "kind": "editorial"}, "19": {"img": "img/cover-editorial-19.jpg", "original": "", "kind": "editorial"}, "20": {"img": "img/cover-editorial-20.jpg", "original": "", "kind": "editorial"}, "25": {"img": "img/cover-editorial-25.jpg", "original": "", "kind": "editorial"}, "26": {"img": "img/cover-editorial-26.jpg", "original": "", "kind": "editorial"}, "27": {"img": "img/cover-editorial-27.jpg", "original": "", "kind": "editorial"}, "28": {"img": "img/cover-editorial-28.jpg", "original": "", "kind": "editorial"}};
 for(const [id,v] of Object.entries(EDITORIAL_COVERS)){const i=+id;WORK[i].coverImg=v.img;if(!WORK[i].img)WORK[i].img=v.img;WORK[i].coverKind='editorial';}for(const w of WORK){if(!w.statusLabel){w.statusLabel='';w.statusEn='';}}
 const intro=['我的经历主要集中在产品市场营销、传播和增长。做过新品冷启动、品牌联名与名人合作，也参与了发布前的研究、官宣和复盘。我习惯先弄清用户的问题，再决定怎么讲、怎么做。工作之外，我也会自己设计网站、写脚本、拍摄和剪辑。','My experience focuses on product marketing, communications and growth. I have worked on product launches, co-branded campaigns and creator partnerships, as well as pre-launch research, announcements and review. I like to understand the user’s question before deciding how to communicate and what to make. Outside work, I also design websites, write scripts, film and edit.'];
-const strength=['能把抽象概念、产品能力等复杂的信息和真实的用户连接起来，形成可使用的成果。','I connect complex information, from abstract concepts to product capabilities, with real users and turn it into usable outcomes.'];
+const strength=['我把抽象的概念和产品能力，变成别人能看懂、能点开、能用上的东西。','I turn abstract ideas and product capabilities into things people can understand, open and actually use.'];
 const uiFrames={1:['img/portfolio-odyssey-ui-1.jpg','img/portfolio-odyssey-ui-2.jpg','img/portfolio-odyssey-ui-3.jpg'],8:['img/portfolio-rural-ui.png']};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const state={lastSwipe:-1000,lang:'zh',category:1,id:0,film:0,frame:0,paused:false};
@@ -1243,7 +1289,7 @@ var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(m){r
 var MQ=matchMedia('(hover:hover) and (pointer:fine)');
 var RM=matchMedia('(prefers-reduced-motion: reduce)');
 var S={lang:(document.documentElement.lang==='en'?'en':'zh'),lane:'publish',fi:0,expanded:false};
-var LANE_LIMIT=6;
+var LANE_LIMIT=3;
 var tx=function(a){return Array.isArray(a)?(S.lang==='en'?(a[1]||a[0]):a[0]):a};
 var T=function(zh,en){return S.lang==='en'?en:zh};
 
@@ -1428,6 +1474,28 @@ var FILMS=[
  {k:'hbn',cover:'img/cover-ai-video-hbn-ad.jpg',src:'img/ai-video-hbn-ad.mp4',t:['HBN · 实拍品牌广告','HBN · live-action commercial'],dur:'30s',live:true}
 ];
 
+
+var REAL_COVER={mcdonalds:'img/portfolio-mcdonalds-invite.jpg',launch:'img/cover-launch.jpg',codem:'img/cover-codem.jpg',summit:'img/cover-summit.jpg',contest:'img/cover-contest.jpg',live:'img/cover-live.jpg',library:'img/cover-site.jpg',rural:'img/cover-rural.jpg',odyssey:'img/cover-odyssey-demo.jpg',xiayuan:'img/portfolio-xiayuan.jpg'};
+var CAPMAP={
+ mcdonalds:['视觉 + 前端','一张可以撕开的邀请函'],
+ launch:['发布传播','一次发布，1000 万次观看'],
+ codem:['产品功能宣发','CodeM 发布'],
+ summit:['线下活动','三座城，一场 AI 绝活大会'],
+ contest:['活动策划','AI 先锋未来人才大赛'],
+ live:['直播策划','AI 直播周'],
+ library:['产品叙事','传播案例库'],
+ finance:['产品叙事','金融投研工作台'],
+ moka:['客户案例','招聘新解法'],
+ scenes:['场景化说明','七个真实场景'],
+ rural:['内容策划','乡村小学 25 年'],
+ workflow:['工作流设计','信息工作流水线'],
+ research:['交互原型','阅读桌 Demo'],
+ prompt:['互动设计','Prompt 段位测试'],
+ odyssey:['产品原型','Odyssey 人生坐标'],
+ xiayuan:['产品原型','下苑游客端'],
+ organizer:['效率工具','群聊整理器'],
+ cocreation:['Skill 设计','营销共创 Skill']
+};
 var FEATURED=['mcdonalds','launch','summit'];
 
 /* ---------------- helpers ---------------- */
@@ -1451,9 +1519,10 @@ function countOf(id){
 function renderLead(){
   $('#caseTitle').innerHTML=T('作品按我做事的方式分四类：<br><em>做宣发</em>、搭原型、办活动、拍影像。',
     'Work sorted by how it gets made: <em>launched</em>, built, staged, filmed.');
-  $('#caseLeadNote').innerHTML='<b>'+T('先看 3 个主线案例','Start with 3 flagship cases')+'</b>'+
-    T('每个案例只回答一件事：它证明我能做什么。往下按做法分成四类，'+CASES.length+' 件作品和 '+FILMS.length+' 部影像，每件都标了它证明的能力。',
-      'Each one answers a single question: what can I do. Below, four groups by the way it gets made — '+CASES.length+' projects and '+FILMS.length+' films, each tagged with the capability it proves.');
+  $('#caseLeadNote').innerHTML='<b>'+T('每件作品先标能力，再给作品名','Each card: capability first, then the work')+'</b>'+
+    T('共 '+CASES.length+' 件作品、'+FILMS.length+' 部影像。卡片左上角那行小字说明它证明了什么，下面才是作品本身；四类合起来，是一条从想清楚到推到人面前的完整链路。',
+      'Thirty-one pieces in all. The small line on each card names the capability; the rest is the work. Together the four groups form one chain, from thinking it through to putting it in front of people.');
+  $('#caseMetaPick').innerHTML=T('先看这三件：','Start here: ')+'CodeM 发布 · 麦当劳邀请函 · AI 绝活大会';
   $('#caseFoot').textContent=T('报道只留了毕业设计一件：数据、设计和开发都在里面。其余作品按「怎么做的」分组，数字都来自当时的复盘。',
     'Only one reporting piece survives — the thesis, where data, design and code sit together. The rest are grouped by how they were made, with figures from the original read-outs.');
   $('#caseFootLink').textContent=T('聊聊我还能做什么 ↗','Talk about what else I can do ↗');
@@ -1523,21 +1592,40 @@ function renderTabs(){
   }).join('');
   $('#laneCount').textContent=T('共 '+CASES.length+' 件作品 · '+FILMS.length+' 部影像',CASES.length+' projects · '+FILMS.length+' films');
 }
+var LANE_OPEN={};
+function caseCard(c,i){
+  var cap=CAPMAP[c.k]||['',''];
+  var shortTitle=cap[1]||tx(c.t);
+  var cover=REAL_COVER[c.k]
+    ? '<span class="case-cover">'+media(REAL_COVER[c.k],shortTitle,'cover','lazy')+'</span>'
+    : '<span class="case-cover case-cover--text"><b>'+esc(shortTitle)+'</b></span>';
+  return '<article class="case" style="--i:'+i+'"><button type="button" class="case-open" data-open="'+c.k+'" aria-label="'+esc(shortTitle)+'">'+cover+
+    '<span class="case-body"><span class="case-cap">'+esc(cap[0])+'</span><span class="case-title">'+esc(shortTitle)+'</span>'+
+    '<span class="case-value">'+esc(tx(c.value))+'</span>'+
+    '<span class="case-foot"><span class="case-metric">'+esc(tx(c.metric))+'</span><span class="case-more">'+T('详情','Details')+' ↗</span></span></span></button></article>';
+}
 function renderLane(){
-  var l=laneOf(S.lane);
-  $('#laneBrief').innerHTML=tx(l.brief);
+  $('#laneBrief').innerHTML='';
+  $('#laneBody').innerHTML=LANES.map(function(l){
+    if(l.id==='film'){
+      return '<section class="lane-sec" id="lane-film" data-sec="film">'+
+        '<div class="lane-sec-head"><b>'+l.num+'</b><h3>'+esc(tx(l.name))+'</h3><p>'+tx(l.brief)+'</p><span>'+FILMS.length+' 部</span></div>'+
+        filmMarkup()+'</section>';
+    }
+    var items=CASES.filter(function(c){return c.lane===l.id}).sort(function(a,b){
+      var ra=REAL_COVER[a.k]?0:1, rb=REAL_COVER[b.k]?0:1;
+      return ra-rb || (a.o||0)-(b.o||0);
+    });
+    var open=!!LANE_OPEN[l.id];
+    var shown=open?items:items.slice(0,LANE_LIMIT);
+    var more=items.length>LANE_LIMIT
+      ? '<button type="button" class="lane-expand" data-expand="'+l.id+'">'+(open?T('收起','Show less'):T('展开其余 '+(items.length-LANE_LIMIT)+' 件 →','Show the other '+(items.length-LANE_LIMIT)+' →'))+'</button>'
+      : '';
+    return '<section class="lane-sec" id="lane-'+l.id+'" data-sec="'+l.id+'">'+
+      '<div class="lane-sec-head"><b>'+l.num+'</b><h3>'+esc(tx(l.name))+'</h3><p>'+tx(l.brief)+'</p><span>'+items.length+' 件</span></div>'+
+      '<div class="lane-grid">'+shown.map(caseCard).join('')+'</div>'+more+'</section>';
+  }).join('');
   $$('.lane-tab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.lane===S.lane))});
-  if(S.lane==='film'){$('#laneBody').innerHTML=filmMarkup();return}
-  var items=CASES.filter(function(c){return c.lane===S.lane}).sort(function(a,b){return (a.o||0)-(b.o||0)});
-  var shown=S.expanded?items:items.slice(0,LANE_LIMIT);
-  $('#laneBody').innerHTML='<div class="lane-grid">'+shown.map(function(c,i){
-    var cover='<span class="case-cover">'+media(c.img,tx(c.t),'cover','lazy')+'</span>';
-    return '<article class="case tilt" style="--i:'+i+'"><button type="button" class="case-open" data-open="'+c.k+'" aria-label="'+esc(tx(c.t))+'">'+cover+
-      '<span class="case-body"><span class="case-org">'+esc(tx(c.org))+'</span><span class="case-title">'+esc(tx(c.t))+'</span>'+
-      '<span class="case-value">'+esc(tx(c.value))+'</span>'+
-      '<span class="case-foot"><span class="case-metric">'+esc(tx(c.metric))+'</span><span class="case-more">'+T('详情','Details')+' ↗</span></span></span></button></article>';
-  }).join('')+'</div>'+
-  (items.length>LANE_LIMIT?'<div class="lane-more-wrap"><button type="button" class="lane-more" id="laneMore">'+(S.expanded?T('收起','Show less'):T('展开其余 '+(items.length-LANE_LIMIT)+' 件','Show the other '+(items.length-LANE_LIMIT)))+'</button></div>':'');
 }
 function filmMarkup(){
   return '<div class="film-wrap"><div class="film-rail" id="filmRail">'+FILMS.map(function(f,i){
@@ -1645,11 +1733,20 @@ root.addEventListener('click',function(e){
   var film=e.target.closest('[data-film-key]');
   if(film){openFilm(film.dataset.filmKey);return}
   var jump=e.target.closest('[data-jump]');
-  if(jump){S.lane=jump.dataset.jump;S.expanded=false;renderLane();var blk=root.querySelector('.lane-block');window.scrollTo({top:blk.getBoundingClientRect().top+window.pageYOffset-70,behavior:RM.matches?'auto':'smooth'});return}
-  var more=e.target.closest('#laneMore');
-  if(more){S.expanded=!S.expanded;renderLane();return}
+  if(jump){S.lane=jump.dataset.jump;$$('.lane-tab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.lane===S.lane))});
+    var js=root.querySelector('#lane-'+jump.dataset.jump)||root.querySelector('.lane-block');
+    window.scrollTo({top:js.getBoundingClientRect().top+window.pageYOffset-84,behavior:RM.matches?'auto':'smooth'});return}
+
   var tab=e.target.closest('[data-lane]');
-  if(tab){S.lane=tab.dataset.lane;S.expanded=false;renderLane();return}
+  if(tab){S.lane=tab.dataset.lane;$$('.lane-tab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.lane===S.lane))});
+    var sec=root.querySelector('#lane-'+tab.dataset.lane);
+    if(sec)window.scrollTo({top:sec.getBoundingClientRect().top+window.pageYOffset-84,behavior:RM.matches?'auto':'smooth'});
+    return}
+  var exp=e.target.closest('[data-expand]');
+  if(exp){var id=exp.dataset.expand;LANE_OPEN[id]=!LANE_OPEN[id];renderLane();
+    var sc=root.querySelector('#lane-'+id);
+    if(sc)window.scrollTo({top:sc.getBoundingClientRect().top+window.pageYOffset-84,behavior:'auto'});
+    return}
   var dot=e.target.closest('[data-fi]');
   if(dot){goFeature(+dot.dataset.fi);return}
 });
