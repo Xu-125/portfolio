@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="clarity-20261225"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
+<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="lavender-20261225"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label { font-family: "Source Han Sans SC VF", "PingFang SC", sans-serif; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label,small,strong,b,article,footer,nav{font-family:"Source Han Sans SC VF","PingFang SC",sans-serif;font-style:normal}
 
@@ -701,6 +701,8 @@ canvas.cosmos{position:fixed;left:0;right:0;top:-20vh;width:100%;height:140vh;po
 #portfolio .case:hover{transform:translateY(-3px)!important;border-color:rgba(180,200,255,.26)!important}
 #portfolio .case-cover{display:block!important;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:4/3;min-height:0!important;max-height:none!important;border-radius:0!important;background:linear-gradient(180deg,#141B2E,#101627)!important;overflow:hidden!important}
 #portfolio .case-cover img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 50%!important;filter:brightness(.98);transform:none!important}
+#portfolio .case-cover img.wide{object-fit:contain!important;z-index:2}
+#portfolio .cover-blur{position:absolute;inset:-40%;background-size:cover;background-position:center;filter:blur(42px) saturate(1.1) brightness(.99);opacity:.92;z-index:1;transform:scale(1.4);box-shadow:inset 0 0 0 9999px rgba(236,228,247,.42)}
 #portfolio .lane-rail{display:none!important}
 #portfolio .lane-head{display:none!important}
 #portfolio .lane-count{font-size:11.5px!important;letter-spacing:.08em!important;color:#7E93B8!important}
@@ -741,16 +743,221 @@ canvas.cosmos{position:fixed;left:0;right:0;top:-20vh;width:100%;height:140vh;po
  background:radial-gradient(circle,rgba(150,180,255,.10),rgba(120,150,230,.05) 38%,transparent 66%);filter:blur(6px)}
 body.cosmos-on #starGlow{opacity:1}
 </style>
+
+<style id="lavenderDay">
+/* ===== 淡紫日间层：正文回到浅色，开屏保留星尘 ===== */
+html{background:#F6F2FB}
+body{
+  background:
+    radial-gradient(1600px 1400px at 88% -8%,rgba(186,166,240,.40),rgba(186,166,240,0) 76%),
+    radial-gradient(1400px 1300px at -4% 8%,rgba(206,192,246,.34),rgba(206,192,246,0) 78%),
+    radial-gradient(1200px 1200px at 50% 108%,rgba(198,180,244,.28),rgba(198,180,244,0) 76%),
+    linear-gradient(180deg,#F3ECFB 0%,#ECE3F8 46%,#F1EAF9 100%)!important;
+  color:#22304A!important;
+}
+#cosmosSite,#deepVignette,#starGlow{display:none!important}
+#portfolio{background:transparent!important;color:#22304A!important}
+#portfolio .home,#portfolio .hero-space,#portfolio .contact,#portfolio .footer,#portfolio .work-section,#portfolio .case-lab,#portfolio #works,#portfolio #story,#portfolio #top{background:transparent!important;box-shadow:none!important}
+#portfolio #heroSpace:after{background:linear-gradient(rgba(248,245,254,0),rgba(248,245,254,.72) 88%,rgba(248,245,254,0))!important}
+
+/* 导航 */
+#portfolio .top{background:linear-gradient(180deg,rgba(251,248,254,.92),rgba(251,248,254,.5) 64%,rgba(251,248,254,0))!important}
+#portfolio .brand{color:#1D2942!important}
+#portfolio .nav a{color:#6B7590!important}
+#portfolio .nav a[aria-current=location],#portfolio .nav a:hover{color:#4B3F9B!important;border-bottom-color:#A99BE8!important}
+#portfolio .top-github,#portfolio .tools button{color:#7C7498!important}
+
+/* 首屏 */
+#portfolio .name{color:#16203A!important}
+#portfolio .english-name,#portfolio .roles,#portfolio .identity-meta{color:#6E7791!important}
+#portfolio .hero-strength{color:#2C3854!important}
+#portfolio .primary{background:none!important;color:#3E3390!important;border-bottom:1px solid rgba(92,74,168,.5)!important;box-shadow:none!important;padding:8px 0!important}
+#portfolio .hero-github{background:none!important;color:#3E3390!important;border-bottom:1px solid rgba(92,74,168,.5)!important}
+#portfolio .secondary{color:#5A6382!important;border:0!important}
+#portfolio .entry-guide a{color:#6A7390!important;border-color:rgba(122,104,190,.2)!important}
+#portfolio .profile-photo,#portfolio .photo-block{background:transparent!important}
+#portfolio .home-highlights{border-top:1px solid rgba(122,104,190,.20)!important}
+#portfolio .home-highlights strong{color:#241F45!important}
+#portfolio .home-highlights span{color:#7A7499!important}
+#portfolio .avatar-caption,#portfolio .avatar-caption small{color:#6B6390!important}
+#portfolio .hero-space{background:linear-gradient(180deg,#F5EFFC 0%,#EDE5F8 62%,#F4EEFB 100%)!important}
+
+/* 作品区标题区 */
+#portfolio .case-meta{color:#8B84A8!important}
+#portfolio .case-meta-pick{color:#6F63AD!important}
+#portfolio #caseTitle{color:#1A2540!important}
+#portfolio #caseTitle em{color:#5B49A8!important;font-style:normal}
+#portfolio .lead-note{color:#5A647F!important}
+#portfolio .lead-note b{color:#2A3350!important}
+#portfolio .case-lead{border-bottom:1px solid rgba(122,104,190,.16)!important}
+
+/* 四段段头 */
+#portfolio .lane-sec-head{border-bottom:1px solid rgba(122,104,190,.18)!important}
+#portfolio .lane-sec-head>b{color:#8B7BB8!important}
+#portfolio .lane-sec-head>h3{color:#1A2540!important}
+#portfolio .lane-sec-head>p{color:#59637E!important}
+#portfolio .lane-sec-head>p b{color:#2C3654!important}
+#portfolio .lane-sec-head>span{color:#8B7BB8!important}
+#portfolio .lane-expand{color:#5C4AA8!important;border-bottom:1px solid rgba(92,74,168,.42)!important;background:none!important}
+#portfolio .lane-expand:hover{color:#3D2E86!important;border-bottom-color:rgba(61,46,134,.75)!important}
+
+/* 卡片：白玻璃 + 立体抬起 */
+#portfolio .case{
+  background:rgba(255,255,255,.86)!important;
+  border:1px solid rgba(122,104,190,.15)!important;
+  box-shadow:0 20px 44px -30px rgba(58,42,116,.38),0 2px 6px -4px rgba(58,42,116,.16),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transform:none!important;backdrop-filter:none!important;
+  transition:transform .45s cubic-bezier(.2,0,0,1),box-shadow .45s cubic-bezier(.2,0,0,1),border-color .3s!important;
+}
+#portfolio .case:hover{
+  transform:translateY(-6px)!important;
+  border-color:rgba(122,104,190,.34)!important;
+  box-shadow:0 40px 70px -34px rgba(58,42,116,.46),0 6px 14px -8px rgba(58,42,116,.22)!important;
+}
+#portfolio .case-cover{background:#EFEAF8!important}
+#portfolio .case-cover img{filter:none!important;transition:transform .7s cubic-bezier(.2,0,0,1)!important}
+#portfolio .case:hover .case-cover img{transform:scale(1.045)!important}
+#portfolio .case-cover--text{background:radial-gradient(125% 92% at 50% -6%,rgba(151,132,222,.18),rgba(255,255,255,0) 66%),linear-gradient(180deg,#F8F5FE,#F2EDFA)!important}
+#portfolio .case-cover--text b{color:#3B3358!important;font-weight:300}
+#portfolio .case-cap{color:#8A78BC!important}
+#portfolio .case-title{color:#1C2740!important}
+#portfolio .case-value{color:#586279!important}
+#portfolio .case-foot{border-top:1px solid rgba(122,104,190,.16)!important}
+#portfolio .case-metric{color:#4C5872!important}
+#portfolio .case-more{color:#8A93AB!important}
+#portfolio .case:hover .case-more{color:#5C4AA8!important}
+
+/* 影像 */
+#portfolio .film-meta b{color:#1C2740!important}
+#portfolio .film-meta em{color:#79839C!important}
+#portfolio .cd-note{color:#79839C!important}
+
+/* 故事三段 */
+#portfolio .story-act{border-top:1px solid rgba(122,104,190,.16)!important}
+#portfolio .act-index{color:#ADA1CB!important}
+#portfolio .act-copy h3{color:#1A2540!important}
+#portfolio .act-copy p{color:#4E5975!important}
+#portfolio .act-do{color:#7C73A0!important}
+#portfolio .story-out{color:#46516C!important}
+#portfolio .story-title{color:#16203A!important}
+
+/* 了解我 / 实习 */
+#portfolio .reading-section{background:transparent!important}
+#portfolio .reading-heading{color:#1A2540!important}
+#portfolio .reading-label,.reading-label{color:#8B84A8!important}
+#portfolio .intro{color:#3D4762!important}
+#portfolio .education-area .school,#portfolio .school p{color:#4E5975!important}
+#portfolio .experience-rail{background:transparent!important}
+#portfolio .exp-card{
+  background:rgba(255,255,255,.82)!important;border:1px solid rgba(122,104,190,.15)!important;
+  box-shadow:0 20px 46px -32px rgba(58,42,116,.36)!important;
+  transition:transform .45s cubic-bezier(.2,0,0,1),box-shadow .45s cubic-bezier(.2,0,0,1)!important;
+}
+#portfolio .exp-card:hover{transform:translateY(-5px)!important;box-shadow:0 36px 62px -34px rgba(58,42,116,.44)!important}
+#portfolio .exp-card *{color:#4C5872}
+#portfolio .exp-card h3,#portfolio .exp-card b,#portfolio .exp-card strong{color:#1C2740!important}
+#portfolio .exp-card .exp-metric,#portfolio .exp-card .exp-number{color:#5C4AA8!important}
+
+#portfolio .section-head h2{color:#1A2540!important}
+#portfolio .reading-heading{color:#16203A!important;text-shadow:none!important;filter:none!important}
+#portfolio .reading-heading *{text-shadow:none!important}
+#portfolio .education-title{color:#7C86A0!important}
+#portfolio .school b{color:#2B3A55!important}
+#portfolio .school p,#portfolio .language-score{color:#7B87A1!important}
+#portfolio .reading-word{color:#454F6B!important;text-shadow:none!important}
+#portfolio .intro{color:#4A5570!important}
+#portfolio .story-title{color:#16203A!important}
+#portfolio .case-cover{background:#EFE8F8!important}
+#portfolio .contact-value,#portfolio .contact-row b,#portfolio .contact-row span:not(.contact-label){color:#2C3550!important}
+#portfolio .contact-label{color:#7C86A0!important}
+#portfolio .copy-btn,#portfolio [data-copy]{color:#5B4CA8!important;border:0!important;border-bottom:1px solid rgba(122,104,190,.45)!important;background:none!important;padding:2px 0!important;font-size:12px!important;letter-spacing:.06em!important}
+#portfolio .footer-big{color:rgba(58,44,116,.30)!important}
+#portfolio .foot-mark{color:rgba(64,52,120,.12)!important}
+#portfolio .footer-note,#portfolio .foot-meta,#portfolio .back-top{color:#6B7390!important}
+#portfolio .case-value{color:#5C6478!important}
+#portfolio .case-foot{color:#6E7690!important}
+#portfolio .lane-desc{color:#5C6478!important}
+#portfolio .lane-num{color:#6A5AC0!important}
+#portfolio .case-detail{color:#5B4CA8!important}
+#portfolio .expand-btn{color:#5B4CA8!important;border-color:rgba(122,104,190,.4)!important}
+#portfolio .nav a,#portfolio .nav button{color:#4B5470!important}
+#portfolio .nav a.active,#portfolio .nav button.active{color:#3E3390!important}
+#portfolio .status-pill,#portfolio .hero-note{color:#7C86A0!important;border-color:rgba(122,104,190,.25)!important}
+#portfolio .avatar-note,#portfolio .avatar-sub{color:#7C86A0!important}
+/* 联系 / 页脚 */
+#portfolio .contact h2{color:#16203A!important}
+#portfolio .contact a,#portfolio .contact p{color:#4C5872!important}
+
+/* ===== 立体与交互 ===== */
+#portfolio .case{position:relative!important;transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease!important;transform-style:preserve-3d!important;will-change:transform}
+#portfolio .case:hover{--ty:-10px}
+#portfolio .case:hover{box-shadow:0 34px 60px -30px rgba(74,56,140,.34),0 10px 22px -14px rgba(74,56,140,.22)!important}
+#portfolio .case::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;opacity:0;transition:opacity .45s ease;background:radial-gradient(460px circle at var(--mx,50%) var(--my,0%),rgba(160,140,235,.5),rgba(160,140,235,0) 62%)}
+#portfolio .case:hover::after{opacity:.42}
+#portfolio .case-cover img{transform-origin:50% 60%}
+#portfolio .case:hover .case-cover img{transform:scale(1.06) translateY(-2px)!important}
+#portfolio .case-cap{transform:translateZ(18px)}
+#portfolio .case-title{transform:translateZ(26px)}
+/* 故事区图片立体 */
+#portfolio .story-visual,#portfolio .story figure{perspective:1100px}
+#portfolio .story-visual img,#portfolio .story figure img{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease;box-shadow:0 26px 54px -34px rgba(74,56,140,.42)}
+#portfolio .story-visual:hover img,#portfolio .story figure:hover img{transform:rotateY(-3.5deg) rotateX(1.6deg) translateY(-4px) scale(1.012);box-shadow:0 40px 72px -38px rgba(74,56,140,.5)}
+/* 首屏手绘卡 */
+#portfolio .avatar-card,#portfolio .hero-portrait{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease}
+#portfolio .avatar-card:hover,#portfolio .hero-portrait:hover{transform:translateY(-8px) rotate(-1.2deg);box-shadow:0 40px 70px -36px rgba(74,56,140,.42)!important}
+</style>
+
+<style id="mobileFix">
+@media(max-width:650px){
+ #portfolio .profile-grid{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:26px!important;padding-top:132px!important;min-height:0!important}
+ #portfolio .photo-block{position:static!important;top:auto!important;margin:0!important;padding:0!important;align-self:auto!important;justify-self:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:20px!important;width:100%!important}
+ #portfolio .profile-photo{width:124px!important;flex:none!important}
+ #portfolio .avatar-caption{position:static!important;transform:none!important;margin-top:8px!important;display:block!important;white-space:normal!important;text-align:center!important;font-size:10px!important}
+ #portfolio .home-highlights{display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important;padding:0 0 0 18px!important;border:0!important;border-left:1px solid rgba(122,104,190,.28)!important;width:auto!important;flex:1 1 auto!important;min-width:0!important}
+ #portfolio .home-highlights span{flex-direction:row!important;align-items:baseline!important;gap:8px!important;font-size:10.5px!important;letter-spacing:.04em!important}
+ #portfolio .home-highlights strong{font-size:18px!important;flex:none!important}
+ #portfolio .lane-sec-head{display:block!important;padding-bottom:15px!important;margin-bottom:20px!important}
+ #portfolio .lane-sec-head>b{display:inline-block!important;margin-right:8px!important;font-size:10px!important}
+ #portfolio .lane-sec-head>h3{display:inline!important;font-size:22px!important;line-height:1.4!important}
+ #portfolio .lane-sec-head>p{display:block!important;margin-top:9px!important;font-size:12px!important;line-height:1.75!important}
+ #portfolio .lane-sec-head>span{display:block!important;margin-top:7px!important;font-size:10px!important;opacity:.75}
+ #portfolio .lane-grid{grid-template-columns:1fr!important;gap:22px!important}
+ #portfolio .hero-actions{gap:20px!important}
+}
+
+/* 白底手绘图融入淡紫底 */
+#portfolio .avatar-film{isolation:auto!important}
+#portfolio .profile-photo img{mix-blend-mode:multiply!important;filter:contrast(1.02) saturate(1.02)!important}
+#portfolio .profile-photo{filter:drop-shadow(0 18px 26px rgba(84,66,150,.18))}
+#portfolio .avatar-film{animation:avatarFloat 7s ease-in-out infinite}
+@keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){#portfolio .avatar-film{animation:none}}
+#portfolio .tea img{mix-blend-mode:multiply}
+
+/* 手绘卡＝拍立得 */
+#portfolio .profile-photo{width:176px!important;background:#fff!important;padding:9px!important;border-radius:13px!important;box-shadow:0 26px 46px -26px rgba(72,52,132,.45),0 2px 0 rgba(255,255,255,.9) inset!important;transform:rotate(-2.2deg)!important;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease!important}
+#portfolio .profile-photo:hover{transform:rotate(0deg) translateY(-6px) scale(1.02)!important;box-shadow:0 38px 62px -30px rgba(72,52,132,.5)!important}
+#portfolio .profile-photo img{mix-blend-mode:normal!important;filter:none!important;border-radius:7px!important}
+#portfolio .avatar-caption{bottom:-38px!important;left:0!important;right:0!important;transform:none!important;text-align:center!important;font-size:10.5px!important;letter-spacing:.06em!important;color:#7A6EBB!important;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+#portfolio .avatar-play{right:-12px!important;bottom:22px!important;width:36px!important;height:36px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 8px 20px rgba(50,36,110,.26)!important;border:1px solid rgba(150,130,220,.35)!important}
+#portfolio .avatar-film{animation:none!important}
+#portfolio .tea img{mix-blend-mode:multiply!important}
+
+#portfolio .hero-space:after{display:none!important}
+#portfolio .home-env{opacity:.45!important;mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.25) 94%,transparent 100%)!important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,rgba(0,0,0,.25) 94%,transparent 100%)!important}
+#portfolio .hero-space{background:transparent!important}
+#portfolio .home{background:transparent!important}
+</style>
 </head><body><section id="flowerIntro" aria-label="点击进入个人主页"><canvas class="cosmos" id="cosmosIntro" aria-hidden="true"></canvas><header class="flower-header"><span class="flower-brand">Hazel Xu<small>徐皓萱</small></span><div class="flower-tools"><button type="button" id="flowerMotion" aria-pressed="false">减少动效</button></div></header><button id="daylily" class="daylily" type="button" aria-label="拖动观察，点击进入"><img class="flower-fallback" src="img/daylily-night.png" alt="通透微光萱草"><canvas class="cosmos" id="cosmosIntro" aria-hidden="true"></canvas><canvas id="bloomCanvas" aria-hidden="true"></canvas></button><button id="flowerEnter" class="flower-enter" type="button"><span id="flowerEnterLabel">点击</span><span class="flower-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><p class="orbit-hint" id="orbitHint"></p></section><canvas class="cosmos" id="cosmosSite" aria-hidden="true"></canvas><div id="starGlow" aria-hidden="true"></div><div data-canvas-root id="portfolio"><header class="top wrap"><a class="brand" href="#top">Hazel Xu</a><nav class="nav" id="nav" aria-label="页面导航"></nav><a class="top-github" id="topGithub" href="https://github.com/Xu-125" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.7-2.2 2.3-.3 4.7-1.1 4.7-5a4 4 0 0 0-1.1-2.8c.1-.7.2-1.8-.2-2.7-1-.2-2.3.7-2.8 1a10 10 0 0 0-6 0c-.5-.3-1.8-1.2-2.8-1-.4.9-.3 2-.2 2.7A4 4 0 0 0 5 11c0 3.9 2.4 4.7 4.7 5-.5.5-.7 1.2-.7 2.2V22"/></svg><span>GitHub</span></a><div class="tools"><button id="flowerReturn" class="flower-return" type="button">开场</button><button id="motion" aria-pressed="false">暂停动效</button><button id="lang" aria-label="Switch to English">EN</button></div></header><main><section id="top" class="home" data-nav="top"><div class="hero-space" id="heroSpace"><img class="home-env" src="img/daylily-paper.png" alt="" aria-hidden="true"><div class="wrap"><div class="profile-grid"><div class="profile-copy"><p class="identity-meta">HAZEL XU / PORTFOLIO</p><div class="name-group"><h1 id="name" class="name">徐皓萱</h1><p id="englishName" class="english-name">Hazel Xu</p><p class="roles" id="roles"></p></div><p class="hero-strength" id="strength"></p><div class="copy-detail"><div class="hero-actions"><a id="heroWork" class="primary" href="#works">查看代表作品 ↗</a><a class="hero-github" id="heroGithub" href="https://github.com/Xu-125" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.7-2.2 2.3-.3 4.7-1.1 4.7-5a4 4 0 0 0-1.1-2.8c.1-.7.2-1.8-.2-2.7-1-.2-2.3.7-2.8 1a10 10 0 0 0-6 0c-.5-.3-1.8-1.2-2.8-1-.4.9-.3 2-.2 2.7A4 4 0 0 0 5 11c0 3.9 2.4 4.7 4.7 5-.5.5-.7 1.2-.7 2.2V22"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a><a id="heroContact" class="secondary" href="#contact">联系我 ↗</a></div><nav class="entry-guide" aria-label="个人资料栏目"><a id="entryEducation" href="#education">教育背景 ↗</a><a id="entryExperience" href="#experience">实习经历 ↗</a><a id="entrySelected" href="#works">代表作品 ↗</a></nav><a class="secondary read-more" id="readMore" href="#reading">往下了解我 ↓</a></div></div><div class="photo-block"><figure class="profile-photo"><button class="avatar-film" id="portrait" type="button" aria-label="播放个人形象概念片"><span class="avatar-orbit" aria-hidden="true"></span><img src="img/hazel-tea.png" alt="徐皓萱的镂空喝茶卡通形象"><span class="avatar-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7Z"/></svg></span><span class="avatar-caption"><span id="portraitLabel">形象概念片</span><small id="conceptDuration">30s</small></span></button></figure><div class="home-highlights" id="highlights"></div></div></div></div></div>
 <section class="story" id="story" data-nav="story">
 <div class="wrap">
 <p class="story-meta">How I work</p>
-<h2 class="story-title">我对很多事都感兴趣。<br>下面三条线索，能让你更快知道我是谁。</h2>
+<h2 class="story-title">我对很多事都感兴趣。<br>这些兴趣最后落成了三件事，也就是下面这三段。</h2>
 <div class="story-acts">
   <article class="story-act">
     <p class="act-index">01</p>
     <div class="act-copy">
-      <h3>线索一：把复杂的事，讲成人能听懂的话</h3>
+      <h3>我写：把产品讲成别人看得懂的话</h3>
       <p>传播学的训练没教我怎么画海报，教的是先想明白：这句话说给谁听，他凭什么往下看。所以做发布、写案例、讲场景，我都是从这句话开始，不是从版式开始。</p>
       <p class="act-do">豆包工作发布 · CodeM 发布 · 传播案例库 · 金融投研模板</p>
     </div>
@@ -759,7 +966,7 @@ body.cosmos-on #starGlow{opacity:1}
   <article class="story-act">
     <p class="act-index">02</p>
     <div class="act-copy">
-      <h3>线索二：把想法，先做成能点开的东西</h3>
+      <h3>我做：把想法做成能点开的东西</h3>
       <p>方案写完，我总想自己搭一个出来。不会写代码，就用 AI 写：从一张海报到一个能走完全流程的原型，中间卡住的地方，只有真点一遍才会发现。</p>
       <p class="act-do">下苑游客端 · Odyssey 人生坐标 · 群聊整理器 · Prompt 段位测试</p>
     </div>
@@ -768,14 +975,14 @@ body.cosmos-on #starGlow{opacity:1}
   <article class="story-act">
     <p class="act-index">03</p>
     <div class="act-copy">
-      <h3>线索三：让它真的发生在现场</h3>
+      <h3>我推：让它真的发生在现场</h3>
       <p>一次发布会、一场联名、三个城市的线下活动，是检验前两步的地方：文案会不会被转发，原型陌生人能不能用，现场会不会冷。这些数字不是我编的，是后台和现场给的。</p>
       <p class="act-do">麦当劳 × 豆包工作 · AI 绝活大会三城 · AI 先锋大赛 · AI 直播周</p>
     </div>
     <figure class="act-art"><img src="img/cover-summit.jpg" alt="AI 绝活大会封面"><figcaption>03 / 三座城 · 一场 AI 绝活大会</figcaption></figure>
   </article>
 </div>
-<p class="story-out">这三条线索合起来，大概就是我能做的事：把一件事想清楚、做出来、推到人面前。现在我在字节做豆包工作的市场与品牌传播，一边写稿，一边把稿子做成能跑的东西。</p>
+<p class="story-out">写清楚、做出来、推到人前——这三件事我都是自己动手的。现在我在字节做豆包工作的市场与品牌传播，白天写稿，晚上把稿子做成能跑的东西。</p>
 </div>
 </section>
 <div class="wrap"><div class="reading-section" id="reading"><h2 class="reading-heading" id="readingHeading">了解我</h2><p class="reading-label" id="readingLabel"></p><div class="reading-copy"><p class="intro" id="intro"></p><div class="education-area" id="education" data-nav="education"></div></div></div><div class="experience" id="experience" data-nav="experience"><div class="section-head"><h2 id="experienceTitle">实习经历</h2><span class="line" aria-hidden="true"></span><div class="exp-controls"><button id="expPrev" aria-label="查看较近经历">←</button><button id="expNext" aria-label="查看较早经历">→</button></div></div><div class="experience-rail" id="experienceRail" tabindex="0" aria-label="实习经历"></div></div></div></section><section id="works" class="case-lab" data-nav="works" aria-labelledby="caseTitle">
@@ -1604,6 +1811,16 @@ function caseCard(c,i){
     '<span class="case-value">'+esc(tx(c.value))+'</span>'+
     '<span class="case-foot"><span class="case-metric">'+esc(tx(c.metric))+'</span><span class="case-more">'+T('详情','Details')+' ↗</span></span></span></button></article>';
 }
+function markWide(){document.querySelectorAll('.case-cover img').forEach(function(im){function f(){
+  if(!(im.naturalWidth&&im.naturalHeight&&im.naturalWidth/im.naturalHeight>1.7))return;
+  im.classList.add('wide');
+  var box=im.parentNode;
+  if(box&&!box.querySelector('.cover-blur')){
+    var d=document.createElement('i');d.className='cover-blur';
+    d.style.backgroundImage='url("'+(im.getAttribute('src')||'')+'")';
+    box.insertBefore(d,box.firstChild);
+  }
+}if(im.complete)f();else im.addEventListener('load',f)})}
 function renderLane(){
   $('#laneBrief').innerHTML='';
   $('#laneBody').innerHTML=LANES.map(function(l){
@@ -1626,6 +1843,7 @@ function renderLane(){
       '<div class="lane-grid">'+shown.map(caseCard).join('')+'</div>'+more+'</section>';
   }).join('');
   $$('.lane-tab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.lane===S.lane))});
+  markWide();
 }
 function filmMarkup(){
   return '<div class="film-wrap"><div class="film-rail" id="filmRail">'+FILMS.map(function(f,i){
@@ -1835,7 +2053,7 @@ renderAll();
     }
     build(){
       this.stars=[];const n=this.o.stars;
-      const tiers=[{share:.79,r:[.13,.40],a:[.028,.105]},{share:.185,r:[.40,1.0],a:[.10,.36]},{share:.025,r:[.95,1.75],a:[.35,.85]}];
+      const tiers=[{share:.74,r:[.13,.40],a:[.035,.13]},{share:.205,r:[.40,1.05],a:[.14,.46]},{share:.055,r:[.95,1.95],a:[.46,1.0]}];
       const tint=['236,242,255','204,220,255','255,236,210','190,208,255','255,246,232'];
       for(const T of tiers){
         const m=Math.round(n*T.share);
@@ -1843,7 +2061,7 @@ renderAll();
           const inb=Math.random()<this.o.bandRatio;
           const p=inb?this.bandPoint():[Math.random()*1.16-.08,Math.random()*1.16-.08];
           this.stars.push({x:p[0],y:p[1],r:rnd(T.r[0],T.r[1]),a:rnd(T.a[0],T.a[1])*(inb?1:.82),
-            tw:rnd(0,6.283),sp:rnd(.04,.2),tint:tint[(Math.random()*tint.length)|0],glow:T.share<.1,spike:Math.random()<.3});
+            tw:rnd(0,6.283),sp:rnd(.04,.2),tint:tint[(Math.random()*tint.length)|0],glow:T.share<.1,spike:Math.random()<.55});
         }
       }
       this.nebs=[];const cols=['70,96,186','112,80,150','44,104,142','196,170,128','92,104,182','158,128,150'];
@@ -1907,7 +2125,7 @@ renderAll();
           c.fillStyle=g;c.beginPath();c.arc(x,y,s.r*9,0,6.283);c.fill();
         }
         if(s.spike&&s.r>1.5){
-          const L=s.r*16;
+          const L=s.r*21;
           for(let k=0;k<4;k++){
             const ang=k*Math.PI/2+0.12;
             const gg=c.createLinearGradient(x-Math.cos(ang)*L,y-Math.sin(ang)*L,x+Math.cos(ang)*L,y+Math.sin(ang)*L);
@@ -1924,7 +2142,7 @@ renderAll();
       if(this.grain){c.save();c.globalCompositeOperation='overlay';c.globalAlpha=.055;c.fillStyle=this.grain;c.fillRect(0,0,w,h);c.restore();}
     }
   }
-  const intro=new Sky(document.getElementById('cosmosIntro'),{stars:3400,nebs:9,alpha:1.0,bg:[.5,.28],center:[.53,.44],band:{ang:-.30,y:0,w:.22,len:1.3},drift:1,bandRatio:.66});
+  const intro=new Sky(document.getElementById('cosmosIntro'),{stars:7200,nebs:9,alpha:1.12,bg:[.5,.24],center:[.53,.44],band:{ang:-.30,y:0,w:.22,len:1.3},drift:1,bandRatio:.66});
   const site =new Sky(document.getElementById('cosmosSite'),{stars:5600,nebs:13,alpha:1.0,bg:[.66,.04],center:[.66,.16],band:{ang:-.44,y:0,w:.30,len:1.5},drift:.5,bandRatio:.52});
   const glow=document.getElementById('starGlow');
   let raf=null,last=0;
@@ -1946,4 +2164,27 @@ renderAll();
 })();
 </script>
 
+
+<script>
+(function(){
+  var tilt=function(e){
+    var c=e.target.closest&&e.target.closest('#portfolio .case');
+    if(!c)return;
+    var r=c.getBoundingClientRect();
+    var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+    c.style.setProperty('--ry',(px*7).toFixed(2)+'deg');
+    c.style.setProperty('--rx',(-py*7).toFixed(2)+'deg');
+    c.style.setProperty('--mx',((px+.5)*100).toFixed(1)+'%');
+    c.style.setProperty('--my',((py+.5)*100).toFixed(1)+'%');
+  };
+  var reset=function(e){
+    var c=e.target.closest&&e.target.closest('#portfolio .case');
+    if(!c)return;
+    c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg');
+  };
+  document.addEventListener('pointermove',tilt,{passive:true});
+  document.addEventListener('pointerout',reset,true);
+  window.__tiltOn=true;
+})();
+</script>
 </body></html>
