@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="plain2-20261225"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
+<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="rollback-20261225"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label { font-family: "Source Han Sans SC VF", "PingFang SC", sans-serif; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label,small,strong,b,article,footer,nav{font-family:"Source Han Sans SC VF","PingFang SC",sans-serif;font-style:normal}
 
@@ -983,53 +983,18 @@ body{
 /* 轮转卡：纯色底，不用模糊层 */
 #portfolio .cf3d-cover::before{display:none!important}
 #portfolio .cf3d-item .cf3d-cover{background-color:#F2EDFA!important;background-image:none!important}
-
-/* 浅色补充说明 */
-#portfolio .aside-note{margin-top:26px;padding-left:18px;border-left:2px solid #DCD4F0;max-width:56ch}
-#portfolio .aside-note p{font-size:13px;line-height:1.95;color:#8B84A8;margin:0 0 12px;letter-spacing:.01em}
-#portfolio .aside-note p:last-child{margin-bottom:0}
-#portfolio .aside-note b{font-weight:600;color:#756C99}
-@media(max-width:760px){#portfolio .aside-note{max-width:none}}
-
-/* 封面铺满，去掉上下灰白留白 */
-#portfolio .case-cover{aspect-ratio:4/3!important;background:#EFE8F8!important}
-#portfolio .case-cover img{object-fit:cover!important;object-position:center 26%!important;transform:none!important}
-#portfolio .case-cover img.wide{object-fit:cover!important;object-position:center!important}
-#portfolio .cf3d-cover{aspect-ratio:4/3!important;background:#EFE8F8!important}
-#portfolio .cf3d-cover img{object-fit:cover!important;object-position:center!important}
-#portfolio .cf3d-row{overflow:hidden}
-#portfolio .cf3d-item .cf3d-meta{padding:12px 16px 15px}
-
-/* 三块内容归位：introduction 与浅色说明留在左列，教育背景占右列 */
-#portfolio .reading-copy>.intro{grid-column:1;grid-row:1}
-#portfolio .reading-copy>.aside-note{grid-column:1;grid-row:2}
-#portfolio .reading-copy>.education-area{grid-column:2;grid-row:1 / span 2;align-self:start}
-@media(max-width:760px){
- #portfolio .reading-copy>.intro,#portfolio .reading-copy>.aside-note,#portfolio .reading-copy>.education-area{grid-column:auto;grid-row:auto}
-}
-
-/* 封面按原图比例显示，不裁切不留白 */
-#portfolio .case-cover{aspect-ratio:var(--ar,1.78)!important;height:auto!important;background:#F7F4FD!important}
-#portfolio .case-cover img{object-fit:cover!important;object-position:center!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
-#portfolio .case-cover.case-cover--wide img{object-fit:contain!important;background:#fff!important}
-#portfolio .cf3d-cover{aspect-ratio:var(--ar,1.78)!important;background:#F7F4FD!important}
-#portfolio .cf3d-cover img{object-fit:cover!important;object-position:center!important}
-#portfolio .cf3d-item .cf3d-cover img[src*="codem"]{object-fit:contain!important;background:#fff}
-
-#portfolio .cf3d-item{top:50%!important}
-@media(max-width:925px){#portfolio .cf3d-item{top:0!important;transform:none!important;opacity:1!important}}
 </style>
 </head><body><section id="flowerIntro" aria-label="点击进入个人主页"><canvas class="cosmos" id="cosmosIntro" aria-hidden="true"></canvas><header class="flower-header"><span class="flower-brand">Hazel Xu<small>徐皓萱</small></span><div class="flower-tools"><button type="button" id="flowerMotion" aria-pressed="false">减少动效</button></div></header><button id="daylily" class="daylily" type="button" aria-label="拖动观察，点击进入"><img class="flower-fallback" src="img/daylily-night.png" alt="通透微光萱草"><canvas class="cosmos" id="cosmosIntro" aria-hidden="true"></canvas><canvas id="bloomCanvas" aria-hidden="true"></canvas></button><button id="flowerEnter" class="flower-enter" type="button"><span id="flowerEnterLabel">点击</span><span class="flower-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><p class="orbit-hint" id="orbitHint"></p></section><canvas class="cosmos" id="cosmosSite" aria-hidden="true"></canvas><div id="starGlow" aria-hidden="true"></div><div data-canvas-root id="portfolio"><header class="top wrap"><a class="brand" href="#top">Hazel Xu</a><nav class="nav" id="nav" aria-label="页面导航"></nav><a class="top-github" id="topGithub" href="https://github.com/Xu-125" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.7-2.2 2.3-.3 4.7-1.1 4.7-5a4 4 0 0 0-1.1-2.8c.1-.7.2-1.8-.2-2.7-1-.2-2.3.7-2.8 1a10 10 0 0 0-6 0c-.5-.3-1.8-1.2-2.8-1-.4.9-.3 2-.2 2.7A4 4 0 0 0 5 11c0 3.9 2.4 4.7 4.7 5-.5.5-.7 1.2-.7 2.2V22"/></svg><span>GitHub</span></a><div class="tools"><button id="flowerReturn" class="flower-return" type="button">开场</button><button id="motion" aria-pressed="false">暂停动效</button><button id="lang" aria-label="Switch to English">EN</button></div></header><main><section id="top" class="home" data-nav="top"><div class="hero-space" id="heroSpace"><img class="home-env" src="img/daylily-paper.png" alt="" aria-hidden="true"><div class="wrap"><div class="profile-grid"><div class="profile-copy"><p class="identity-meta">HAZEL XU / PORTFOLIO</p><div class="name-group"><h1 id="name" class="name">徐皓萱</h1><p id="englishName" class="english-name">Hazel Xu</p><p class="roles" id="roles"></p></div><p class="hero-strength" id="strength"></p><div class="copy-detail"><div class="hero-actions"><a id="heroWork" class="primary" href="#works">查看代表作品 ↗</a><a class="hero-github" id="heroGithub" href="https://github.com/Xu-125" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.7-2.2 2.3-.3 4.7-1.1 4.7-5a4 4 0 0 0-1.1-2.8c.1-.7.2-1.8-.2-2.7-1-.2-2.3.7-2.8 1a10 10 0 0 0-6 0c-.5-.3-1.8-1.2-2.8-1-.4.9-.3 2-.2 2.7A4 4 0 0 0 5 11c0 3.9 2.4 4.7 4.7 5-.5.5-.7 1.2-.7 2.2V22"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a><a id="heroContact" class="secondary" href="#contact">联系我 ↗</a></div><nav class="entry-guide" aria-label="个人资料栏目"><a id="entryEducation" href="#education">教育背景 ↗</a><a id="entryExperience" href="#experience">实习经历 ↗</a><a id="entrySelected" href="#works">代表作品 ↗</a></nav><a class="secondary read-more" id="readMore" href="#reading">往下了解我 ↓</a></div></div><div class="photo-block"><figure class="profile-photo"><button class="avatar-film" id="portrait" type="button" aria-label="播放个人形象概念片"><span class="avatar-orbit" aria-hidden="true"></span><img src="img/hazel-tea.png" alt="徐皓萱的镂空喝茶卡通形象"><span class="avatar-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7Z"/></svg></span><span class="avatar-caption"><span id="portraitLabel">形象概念片</span><small id="conceptDuration">30s</small></span></button></figure><div class="home-highlights" id="highlights"></div></div></div></div></div>
 <section class="story" id="story" data-nav="story">
 <div class="wrap">
-<p class="story-meta">Capabilities</p>
-<h2 class="story-title">产品宣发、自己做原型、线下现场。<br>三块能力，作品都在下面。</h2>
+<p class="story-meta">How I work</p>
+<h2 class="story-title">我做的事，说到底是三步：<br>讲清楚，做出来，推到人面前。</h2>
 <div class="story-acts">
   <article class="story-act">
     
     <div class="act-copy">
-      <h3>产品宣发与增长</h3>
-      <p>豆包工作发布、CodeM 发布、传播案例库都是在这里写的：先弄清谁会看、为什么要看，再决定讲什么。</p>
+      <h3>我先把它讲清楚</h3>
+      <p>一个新产品、一个新功能，最怕的是别人看完还是不知道它能干嘛。我的活儿就是把它翻译成人话：谁会用、用来解决什么、凭什么信。发布文案、客户案例、场景说明都是这么写出来的。</p>
       <p class="act-do">豆包工作发布 · CodeM 发布 · 传播案例库 · 金融投研模板</p>
     </div>
     <figure class="act-art"><img src="img/cover-site.jpg" alt="传播案例库封面"><figcaption>传播案例库</figcaption></figure>
@@ -1037,8 +1002,8 @@ body{
   <article class="story-act">
     
     <div class="act-copy">
-      <h3>自己把想法做成能点的东西</h3>
-      <p>不会写代码，用 AI 写。从一张海报做到能从头点到尾的原型，限时抢票这类流程也真的跑通过。</p>
+      <h3>讲完，我自己做一个能点的</h3>
+      <p>写完我还是不放心，得自己做一个出来试试。我不会写代码，就让 AI 帮我写：从一张海报，到能从头点到尾的原型。很多问题只有真上手点一遍才会暴露，光看方案看不出来。</p>
       <p class="act-do">下苑游客端 · Odyssey 人生坐标 · 群聊整理器 · Prompt 段位测试</p>
     </div>
     <figure class="act-art"><img src="img/portfolio-xiayuan.jpg" alt="下苑游客端封面"><figcaption>下苑 · 游客端应用</figcaption></figure>
@@ -1046,17 +1011,17 @@ body{
   <article class="story-act">
     
     <div class="act-copy">
-      <h3>线下活动与现场</h3>
-      <p>发布会、品牌联名、三城大会。文案会不会被转发、现场会不会冷，到那一步才见分晓。</p>
+      <h3>最后推到人面前，看它管不管用</h3>
+      <p>最后一步最难：把它真的推到现场。一场发布会、一次联名、三个城市的线下活动，文案会不会被转发、陌生人会不会用、现场会不会冷，全在那一刻见分晓。下面这些数字不是我编的，是后台和现场给的。</p>
       <p class="act-do">麦当劳 × 豆包工作 · AI 绝活大会三城 · AI 先锋大赛 · AI 直播周</p>
     </div>
     <figure class="act-art"><img src="img/cover-summit.jpg" alt="AI 绝活大会封面"><figcaption>三座城 · 一场 AI 绝活大会</figcaption></figure>
   </article>
 </div>
-<p class="story-out">现在在字节做豆包工作的市场与品牌传播。</p>
+<p class="story-out">这三步我都是自己动手的。现在我在字节做豆包工作的市场与品牌传播：白天写稿，晚上把稿子做成能点开的东西。</p>
 </div>
 </section>
-<div class="wrap"><div class="reading-section" id="reading"><h2 class="reading-heading" id="readingHeading">了解我</h2><p class="reading-label" id="readingLabel"></p><div class="reading-copy"><p class="intro" id="intro"></p><div class="aside-note"><p><b>传播学出身。</b>本科新闻学，现在在交大读传播学硕士。六年学的是怎么把复杂的事讲明白，这几年把这套本事挪到了产品和增长上。</p><p><b>习惯先用一遍。</b>写代码、搭原型、剪片、做数据，都是自己上手。工具换得快，我的办法是先拿它做完一件真事。</p><p><b>想去的方向。</b>AI 产品，或者 FDE——离用户近、能直接动手的那种活。</p></div><div class="education-area" id="education" data-nav="education"></div></div></div><div class="experience" id="experience" data-nav="experience"><div class="section-head"><h2 id="experienceTitle">实习经历</h2><span class="line" aria-hidden="true"></span><div class="exp-controls"><button id="expPrev" aria-label="查看较近经历">←</button><button id="expNext" aria-label="查看较早经历">→</button></div></div><div class="experience-rail" id="experienceRail" tabindex="0" aria-label="实习经历"></div></div></div></section><section id="works" class="case-lab" data-nav="works" aria-labelledby="caseTitle">
+<div class="wrap"><div class="reading-section" id="reading"><h2 class="reading-heading" id="readingHeading">了解我</h2><p class="reading-label" id="readingLabel"></p><div class="reading-copy"><p class="intro" id="intro"></p><div class="education-area" id="education" data-nav="education"></div></div></div><div class="experience" id="experience" data-nav="experience"><div class="section-head"><h2 id="experienceTitle">实习经历</h2><span class="line" aria-hidden="true"></span><div class="exp-controls"><button id="expPrev" aria-label="查看较近经历">←</button><button id="expNext" aria-label="查看较早经历">→</button></div></div><div class="experience-rail" id="experienceRail" tabindex="0" aria-label="实习经历"></div></div></div></section><section id="works" class="case-lab" data-nav="works" aria-labelledby="caseTitle">
 <div class="wrap">
   <p class="case-meta" id="caseMeta">SELECTED WORK · 2024—2026<span class="case-meta-pick" id="caseMetaPick"></span></p>
   <div class="case-lead">
@@ -1254,7 +1219,7 @@ const RESEARCH_DESK_SOURCE="\u003c!doctype html>\n\u003chtml lang=\"zh-CN\">\n\u
 
 const EDITORIAL_COVERS={"11": {"img": "img/cover-editorial-11.jpg", "original": "img/portfolio-collection-skill.png", "kind": "editorial"}, "12": {"img": "img/cover-editorial-12.jpg", "original": "img/portfolio-group-organizer.png", "kind": "editorial"}, "13": {"img": "img/cover-editorial-13.jpg", "original": "img/portfolio-co-creation-skill.png", "kind": "editorial"}, "14": {"img": "img/cover-editorial-14.jpg", "original": "img/portfolio-resume-skill.png", "kind": "editorial"}, "19": {"img": "img/cover-editorial-19.jpg", "original": "", "kind": "editorial"}, "20": {"img": "img/cover-editorial-20.jpg", "original": "", "kind": "editorial"}, "25": {"img": "img/cover-editorial-25.jpg", "original": "", "kind": "editorial"}, "26": {"img": "img/cover-editorial-26.jpg", "original": "", "kind": "editorial"}, "27": {"img": "img/cover-editorial-27.jpg", "original": "", "kind": "editorial"}, "28": {"img": "img/cover-editorial-28.jpg", "original": "", "kind": "editorial"}};
 for(const [id,v] of Object.entries(EDITORIAL_COVERS)){const i=+id;WORK[i].coverImg=v.img;if(!WORK[i].img)WORK[i].img=v.img;WORK[i].coverKind='editorial';}for(const w of WORK){if(!w.statusLabel){w.statusLabel='';w.statusEn='';}}
-const intro=['做过 AI 产品增长，也做过国际传播。新品冷启动、品牌联名与名人合作、发布会和复盘，这些从前期研究一直做到最后写出结论。工作之外，我自己设计网站、写脚本、拍摄和剪辑。','My experience focuses on product marketing, communications and growth. I have worked on product launches, co-branded campaigns and creator partnerships, as well as pre-launch research, announcements and review. I like to understand the user’s question before deciding how to communicate and what to make. Outside work, I also design websites, write scripts, film and edit.'];
+const intro=['我的经历主要集中在产品市场营销、传播和增长。做过新品冷启动、品牌联名与名人合作，也参与了发布前的研究、官宣和复盘。我习惯先弄清用户的问题，再决定怎么讲、怎么做。工作之外，我也会自己设计网站、写脚本、拍摄和剪辑。','My experience focuses on product marketing, communications and growth. I have worked on product launches, co-branded campaigns and creator partnerships, as well as pre-launch research, announcements and review. I like to understand the user’s question before deciding how to communicate and what to make. Outside work, I also design websites, write scripts, film and edit.'];
 const strength=['我把抽象的概念和产品能力，变成别人能看懂、能点开、能用上的东西。','I turn abstract ideas and product capabilities into things people can understand, open and actually use.'];
 const uiFrames={1:['img/portfolio-odyssey-ui-1.jpg','img/portfolio-odyssey-ui-2.jpg','img/portfolio-odyssey-ui-3.jpg'],8:['img/portfolio-rural-ui.png']};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1798,11 +1763,11 @@ function countOf(id){
 
 /* ---------------- lead ---------------- */
 function renderLead(){
-  $('#caseTitle').innerHTML=T('作品分四类，<br><em>做宣发</em>、搭原型、办活动、拍影像。',
-    'Four groups: <em>launched</em>, built, staged, filmed.');
+  $('#caseTitle').innerHTML=T('作品按我做事的方式分四类：<br><em>做宣发</em>、搭原型、办活动、拍影像。',
+    'Work sorted by how it gets made: <em>launched</em>, built, staged, filmed.');
   $('#caseLeadNote').innerHTML='<b>'+T('每件作品先标能力，再给作品名','Each card: capability first, then the work')+'</b>'+
-    T('共 '+CASES.length+' 件作品、'+FILMS.length+' 部影像。每件先标它证明了什么能力，再给作品名。',
-      'Each card names the capability first, then the work itself.');
+    T('共 '+CASES.length+' 件作品、'+FILMS.length+' 部影像。卡片左上角那行小字说明它证明了什么，下面才是作品本身；四类合起来，是一条从想清楚到推到人面前的完整链路。',
+      'Thirty-one pieces in all. The small line on each card names the capability; the rest is the work. Together the four groups form one chain, from thinking it through to putting it in front of people.');
   $('#caseMetaPick').innerHTML=T('先轮一遍这六件：','Rotate through six: ')+'邀请函 · 发布会 · CodeM · 三城大会 · 游客端 · 案例库';
   $('#caseFoot').textContent=T('报道只留了毕业设计一件：数据、设计和开发都在里面。其余作品按「怎么做的」分组，数字都来自当时的复盘。',
     'Only one reporting piece survives — the thesis, where data, design and code sit together. The rest are grouped by how they were made, with figures from the original read-outs.');
@@ -1874,12 +1839,11 @@ function renderTabs(){
   $('#laneCount').textContent=T('共 '+CASES.length+' 件作品 · '+FILMS.length+' 部影像',CASES.length+' projects · '+FILMS.length+' films');
 }
 var LANE_OPEN={};
-var COVER_AR={mcdonalds:1.81,launch:1.33,codem:2.35,summit:1.33,contest:1.33,live:1.33,library:1.33,rural:1.33,odyssey:1.78,xiayuan:1.33};
 function caseCard(c,i){
   var cap=CAPMAP[c.k]||['',''];
   var shortTitle=cap[1]||tx(c.t);
   var cover=REAL_COVER[c.k]
-    ? '<span class="case-cover'+(c.k==='codem'?' case-cover--wide':'')+'" style="--ar:'+(COVER_AR[c.k]||1.78)+'">'+media(REAL_COVER[c.k],shortTitle,'cover','lazy')+'</span>'
+    ? '<span class="case-cover">'+media(REAL_COVER[c.k],shortTitle,'cover','lazy')+'</span>'
     : '<span class="case-cover case-cover--text"><b>'+esc(shortTitle)+'</b></span>';
   return '<article class="case" style="--i:'+i+'"><button type="button" class="case-open" data-open="'+c.k+'" aria-label="'+esc(shortTitle)+'">'+cover+
     '<span class="case-body"><span class="case-cap">'+esc(cap[0])+'</span><span class="case-title">'+esc(shortTitle)+'</span>'+
@@ -2267,24 +2231,23 @@ renderAll();
 (function(){
   var CF=['mcdonalds','launch','codem','summit','xiayuan','library'];
   var CF_CAP={mcdonalds:['视觉 + 前端','一张可以撕开的邀请函'],launch:['发布传播','一次发布，1000 万次观看'],codem:['产品功能宣发','CodeM 发布'],summit:['线下活动','三座城，一场 AI 绝活大会'],xiayuan:['产品原型','下苑 · 游客端应用'],library:['产品叙事','传播案例库']};
-  var CF_AR={mcdonalds:1.81,launch:1.33,codem:2.35,summit:1.33,xiayuan:1.33,library:1.33};
   var CF_SRC={mcdonalds:'img/portfolio-mcdonalds-invite.jpg',launch:'img/cover-launch.jpg',codem:'img/cover-codem.jpg',summit:'img/cover-summit.jpg',xiayuan:'img/portfolio-xiayuan.jpg',library:'img/cover-site.jpg'};
   var cur=0, box=document.getElementById('cf3d');
   if(!box)return;
   box.innerHTML=CF.map(function(k,i){
     var cap=CF_CAP[k]||['',''];
     return '<button type="button" class="cf3d-item" data-k="'+k+'" data-i="'+i+'">'+
-      '<span class="cf3d-cover" style="--ar:'+(CF_AR[k]||1.78)+'"><img src="'+CF_SRC[k]+'" alt="'+cap[1]+'" loading="lazy"></span>'+
+      '<span class="cf3d-cover" style="background-image:url('+CF_SRC[k]+')"><img src="'+CF_SRC[k]+'" alt="'+cap[1]+'" loading="lazy"></span>'+
       '<span class="cf3d-meta"><i>'+cap[0]+'</i><b>'+cap[1]+'</b></span></button>';
   }).join('');
   var items=[].slice.call(box.querySelectorAll('.cf3d-item'));
   function layout(){
     items.forEach(function(it,i){
       var n=CF.length, o=((i-cur+n/2+n)%n)-n/2, ao=Math.abs(o);
-      var tx=o*56, ry=Math.max(-40,Math.min(40,o*-22)), sc=1-Math.min(ao,3)*0.1;
+      var tx=o*48, ry=Math.max(-42,Math.min(42,o*-26)), sc=1-Math.min(ao,3)*0.075;
       var tz=ao===0?0:-140-Math.min(ao,3)*45;
-      it.style.transform='translate(-50%,-50%) translateX('+tx+'%) translateZ('+tz+'px) rotateY('+ry+'deg) scale('+sc+')';
-      it.style.opacity=ao>2?0:(ao>1?0.3:1);
+      it.style.transform='translate(-50%,0) translateX('+tx+'%) translateZ('+tz+'px) rotateY('+ry+'deg) scale('+sc+')';
+      it.style.opacity=ao>2?0:(ao>1?0.5:1);
       it.style.zIndex=String(20-ao);
       it.style.pointerEvents=ao>2?'none':'auto';
       it.style.filter=ao===0?'none':'saturate(.9)';
