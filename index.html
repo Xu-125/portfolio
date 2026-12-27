@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="arc-20261227a"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
+<!doctype html><html lang="zh-CN" data-canvas-width="1280" data-canvas-height="3400"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="徐皓萱 Hazel Xu 的个人作品集：产品营销、Vibe Coding、产品传播与 AIGC 影像创作。"><meta name="portfolio-build" content="arc-20261227b"><link rel="icon" type="image/png" href="img/hazel-tea.png"><title>徐皓萱 · 个人作品集</title><style>@font-face { font-family: "Source Han Sans SC VF"; src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype"); font-weight: 250 900; font-style: normal; font-display: swap; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label { font-family: "Source Han Sans SC VF", "PingFang SC", sans-serif; }
 html,body,button,a,input,textarea,h1,h2,h3,p,span,div,label,small,strong,b,article,footer,nav{font-family:"Source Han Sans SC VF","PingFang SC",sans-serif;font-style:normal}
 
@@ -990,7 +990,7 @@ body{
 #portfolio .lane-sec .lane-sec-head{padding-bottom:16px!important;margin-bottom:14px!important}
 #portfolio .lane-sec .lane-sec-head>p{display:none!important}
 #portfolio .lane-wheel{height:clamp(352px,29vw,424px);margin:6px 0 0}
-#portfolio .lane-wheel .cf3d-item{width:clamp(286px,35%,424px)}
+#portfolio .lane-wheel .cf3d-item{width:clamp(252px,32%,366px)}
 #portfolio .lane-wheel .cf3d-cover{aspect-ratio:4/3}
 #portfolio .lane-wheel .cf3d-meta{padding:13px 16px 16px}
 #portfolio .lane-wheel .cf3d-meta b{font-size:16px;margin-top:6px}
@@ -1080,36 +1080,46 @@ body{background-color:#EFE9F9!important;background-image:
 }
 #portfolio .case-dialog{background:#FCFAFE!important}
 #portfolio .case-dialog .cd-copy{background:linear-gradient(180deg,#FCFAFE,#FAF7FD)!important}
+<style id="v4WheelGo">
+#portfolio .cf3d-meta{position:relative}
+#portfolio .cf3d-go{position:absolute;right:-2px;top:-1px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:12px;color:#7A64B4;background:#F4EFFB;border:1px solid #E3D8F3;transition:background .25s var(--e),transform .25s var(--e),color .25s var(--e);line-height:1}
+#portfolio .cf3d-go:hover{background:#EBE2F8;color:#5B45A0;transform:translateY(-1px)}
+#portfolio .cf3d-item:hover .cf3d-go{background:#EFE6FA}
+@media(max-width:720px){#portfolio .cf3d-go{width:24px;height:24px;font-size:11px}}
+</style>
 <style id="v3Timeline">
-#portfolio .exp-controls{display:none!important}
-#portfolio .experience-rail.timeline{display:block!important;overflow:visible!important;padding:4px 0 0!important;position:relative;scroll-snap-type:none;max-width:920px}
-#portfolio .experience-rail.timeline::before{content:'';position:absolute;left:108px;top:12px;bottom:22px;width:1px;background:linear-gradient(180deg,#D9CFE6,#E8E1F0 72%,transparent)}
-#portfolio .tl-item{display:grid!important;grid-template-columns:108px minmax(0,1fr);gap:0 22px;padding:0!important;border:0!important;position:relative;background:none;flex:none!important}
-#portfolio .tl-item .date{grid-column:1;text-align:right;font-size:10.5px;line-height:1.8;color:#8B7E9E;padding-top:3px;letter-spacing:.01em;white-space:nowrap}
-#portfolio .tl-body{grid-column:2;position:relative;padding:0 0 15px 24px;border-bottom:1px solid #E8E1F1}
-#portfolio .tl-item:last-child .tl-body{border-bottom:0;padding-bottom:0}
-#portfolio .tl-body::before{content:'';position:absolute;left:-4.5px;top:7px;width:9px;height:9px;border-radius:50%;background:#FCF9FF;border:1px solid #B6A6CC;box-shadow:0 0 0 4px #F7F2FC}
-#portfolio .tl-head{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
-#portfolio .tl-head h3{font-size:17px;font-weight:550;color:#4A3F5C;line-height:1.45;margin:0}
-#portfolio .tl-head .exp-role{font-size:12px;color:#8B7EA0;margin:0}
-#portfolio .tl-metric{display:flex;align-items:baseline;gap:7px;margin:0 0 0 auto}
-#portfolio .tl-metric strong{font-size:19px;font-weight:450;color:#7A6795}
-#portfolio .tl-metric span{font-size:11px;color:#9A90A4}
-#portfolio .tl-body details{margin-top:4px}
-#portfolio .tl-body summary{font-size:11px;color:#9A8FAC;cursor:pointer;padding:3px 0;width:max-content;list-style:none}
+#portfolio .exp-controls{display:flex!important}
+#portfolio .experience-rail.timeline{display:flex!important;align-items:stretch;gap:16px;overflow-x:auto!important;overflow-y:hidden!important;padding:6px 2px 12px!important;position:relative;max-width:none;scroll-snap-type:x proximity;scroll-behavior:smooth;cursor:grab;touch-action:pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 46px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 46px),transparent 100%)}
+#portfolio .experience-rail.timeline::-webkit-scrollbar{display:none}
+#portfolio .experience-rail.timeline.is-drag{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+#portfolio .experience-rail.timeline::before{content:'';position:absolute;left:0;right:0;top:44px;height:1px;background:#DCD2E8;opacity:.8}
+#portfolio .tl-item{display:flex!important;flex-direction:column;flex:0 0 272px!important;position:relative;scroll-snap-align:start;padding:0!important;border:0!important;background:none;margin:0}
+#portfolio .tl-item::before{content:'';position:absolute;left:0;top:39px;width:10px;height:10px;border-radius:50%;background:#FCF9FF;border:1px solid #B6A6CC;box-shadow:0 0 0 4px #FAF6FE;z-index:2}
+#portfolio .tl-item .date{display:block;text-align:left!important;font-size:10.5px;line-height:1.5;height:26px;color:#8B7E9E;padding:0 0 0 19px!important;letter-spacing:.01em;white-space:nowrap;grid-column:auto!important;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#portfolio .tl-body{flex:1 1 auto;display:flex!important;flex-direction:column;margin-top:14px;grid-column:auto!important;padding:16px 17px 15px!important;border:1px solid #E9E1F3!important;border-bottom:1px solid #E9E1F3!important;border-radius:15px;background:linear-gradient(168deg,#FFFFFFF5,#FBF7FFEB);box-shadow:0 12px 30px -22px #6B4E9626,0 0 0 1px #FFFFFF99 inset;min-height:176px;transition:transform .35s var(--e),box-shadow .35s var(--e),border-color .35s var(--e)}
+#portfolio .tl-item:hover .tl-body{transform:translateY(-3px);box-shadow:0 20px 40px -24px #6B4E9638,0 0 0 1px #FFFFFFB3 inset;border-color:#DCCFEC!important}
+#portfolio .tl-body::before{display:none}
+#portfolio .tl-head{display:block!important}
+#portfolio .tl-head h3{font-size:16px;font-weight:550;color:#4A3F5C;line-height:1.4;margin:0}
+#portfolio .tl-head .exp-role{display:block;font-size:11.5px;color:#8B7EA0;margin:5px 0 0!important;line-height:1.5}
+#portfolio .tl-metric{display:flex!important;align-items:baseline;gap:6px;margin:14px 0 0!important;flex-basis:auto!important}
+#portfolio .tl-metric strong{font-size:20px;font-weight:450;color:#7A6795;line-height:1.25}
+#portfolio .tl-metric span{font-size:11px;color:#9A90A4;line-height:1.4}
+#portfolio .tl-body details{margin-top:9px;border-top:1px solid #F0EAF7;padding-top:2px}
+#portfolio .tl-body summary{font-size:10.5px;color:#9A8FAC;cursor:pointer;padding:6px 0 3px;width:max-content;list-style:none}
 #portfolio .tl-body summary::-webkit-details-marker{display:none}
-#portfolio .tl-body summary:after{content:' ▾';font-size:9px}
-#portfolio .tl-body details[open] summary:after{content:' ▴'}
-#portfolio .tl-body details p{font-size:12px;line-height:1.75;color:#7E7590;padding-top:5px;max-width:660px}
+#portfolio .tl-body summary:after{content:' +';font-size:10px}
+#portfolio .tl-body details[open] summary:after{content:' −'}
+#portfolio .tl-body details p{font-size:11.5px;line-height:1.75;color:#7E7590;padding-top:4px;max-width:620px}
 @media(max-width:720px){
- #portfolio .experience-rail.timeline::before{left:4px}
- #portfolio .tl-item{grid-template-columns:1fr!important;gap:0}
- #portfolio .tl-item .date{text-align:left;padding:0 0 3px 21px;grid-column:1}
- #portfolio .tl-body{grid-column:1;padding-left:21px}
- #portfolio .tl-body::before{left:0}
- #portfolio .tl-metric{margin-left:0;flex-basis:100%;gap:6px}
- #portfolio .tl-metric strong{font-size:17px}
- #portfolio .tl-head h3{font-size:16px}
+ #portfolio .experience-rail.timeline{padding:18px 2px 10px!important;gap:12px}
+ #portfolio .experience-rail.timeline::before{top:27px}
+ #portfolio .tl-item{flex:0 0 236px!important;padding-top:30px!important}
+ #portfolio .tl-item::before{top:22px;width:9px;height:9px}
+ #portfolio .tl-item .date{padding-bottom:9px!important}
+ #portfolio .tl-body{min-height:0;padding:14px 14px 13px!important}
+ #portfolio .tl-head h3{font-size:15px}
+ #portfolio .tl-metric strong{font-size:18px}
 }
 </style></head><body><section id="flowerIntro" aria-label="点击进入个人主页"><canvas class="cosmos" id="cosmosIntro" aria-hidden="true"></canvas><header class="flower-header"><span class="flower-brand">Hazel Xu<small>徐皓萱</small></span><div class="flower-tools"><button type="button" id="flowerMotion" aria-pressed="false">减少动效</button></div></header><button id="daylily" class="daylily" type="button" aria-label="拖动观察，点击进入"><img class="flower-fallback" src="img/daylily-night.png" alt="通透微光萱草"><canvas class="cosmos" id="cosmosIntro" aria-hidden="true"></canvas><canvas id="bloomCanvas" aria-hidden="true"></canvas></button><button id="flowerEnter" class="flower-enter" type="button"><span id="flowerEnterLabel">点击</span><span class="flower-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><p class="orbit-hint" id="orbitHint"></p></section><canvas class="cosmos" id="cosmosSite" aria-hidden="true"></canvas><div id="starGlow" aria-hidden="true"></div><div data-canvas-root id="portfolio"><canvas id="particleField" aria-hidden="true"></canvas><header class="top wrap"><a class="brand" href="#top">Hazel Xu</a><nav class="nav" id="nav" aria-label="页面导航"></nav><a class="top-github" id="topGithub" href="https://github.com/Xu-125" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.7-2.2 2.3-.3 4.7-1.1 4.7-5a4 4 0 0 0-1.1-2.8c.1-.7.2-1.8-.2-2.7-1-.2-2.3.7-2.8 1a10 10 0 0 0-6 0c-.5-.3-1.8-1.2-2.8-1-.4.9-.3 2-.2 2.7A4 4 0 0 0 5 11c0 3.9 2.4 4.7 4.7 5-.5.5-.7 1.2-.7 2.2V22"/></svg><span>GitHub</span></a><div class="tools"><button id="flowerReturn" class="flower-return" type="button">开场</button><button id="motion" aria-pressed="false">暂停动效</button><button id="lang" aria-label="Switch to English">EN</button></div></header><main><section id="top" class="home" data-nav="top"><div class="hero-space" id="heroSpace"><img class="home-env" src="img/daylily-paper.png" alt="" aria-hidden="true"><div class="wrap"><div class="profile-grid"><div class="profile-copy"><p class="identity-meta">HAZEL XU / PORTFOLIO</p><div class="name-group"><h1 id="name" class="name">徐皓萱</h1><p id="englishName" class="english-name">Hazel Xu</p><p class="roles" id="roles"></p></div><p class="hero-strength" id="strength"></p><div class="copy-detail"><div class="hero-actions"><a id="heroWork" class="primary" href="#works">查看代表作品 ↗</a><a class="hero-github" id="heroGithub" href="https://github.com/Xu-125" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.7-2.2 2.3-.3 4.7-1.1 4.7-5a4 4 0 0 0-1.1-2.8c.1-.7.2-1.8-.2-2.7-1-.2-2.3.7-2.8 1a10 10 0 0 0-6 0c-.5-.3-1.8-1.2-2.8-1-.4.9-.3 2-.2 2.7A4 4 0 0 0 5 11c0 3.9 2.4 4.7 4.7 5-.5.5-.7 1.2-.7 2.2V22"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a><a id="heroContact" class="secondary" href="#contact">联系我 ↗</a></div><nav class="entry-guide" aria-label="个人资料栏目"><a id="entryEducation" href="#education">教育背景 ↗</a><a id="entryExperience" href="#experience">实习经历 ↗</a><a id="entrySelected" href="#works">代表作品 ↗</a></nav><a class="secondary read-more" id="readMore" href="#reading">往下了解我 ↓</a></div></div><div class="photo-block"><figure class="profile-photo"><button class="avatar-film" id="portrait" type="button" aria-label="播放个人形象概念片"><span class="avatar-orbit" aria-hidden="true"></span><img src="img/hazel-tea.png" alt="徐皓萱的镂空喝茶卡通形象"><span class="avatar-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7Z"/></svg></span><span class="avatar-caption"><span id="portraitLabel">形象概念片</span><small id="conceptDuration">30s</small></span></button></figure><div class="home-highlights" id="highlights"></div></div></div></div></div>
 
@@ -1508,7 +1518,14 @@ function motionLabel(){const off=state.paused||reduced.matches;$('#motion').text
 let navRaf=0;function track(){navRaf=0;let active='top';$$('[data-nav]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.38)active=s.id});$$('#nav a').forEach(a=>a.getAttribute('href')==='#'+active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));}
 function queue(){if(!navRaf)navRaf=requestAnimationFrame(track)}addEventListener('scroll',queue,{passive:true});reduced.addEventListener('change',motionLabel);
 $('#expPrev').onclick=()=>$('#experienceRail').scrollBy({left:-310,behavior:state.paused||reduced.matches?'instant':'smooth'});$('#expNext').onclick=()=>$('#experienceRail').scrollBy({left:310,behavior:state.paused||reduced.matches?'instant':'smooth'});
-$('#workBackTop').onclick=()=>step(-1);$('#workNextTop').onclick=()=>step(1);
+(function(){var rail=document.getElementById('experienceRail');if(!rail)return;var down=false,sx=0,sy=0,sl=0,moved=0,axis='';
+rail.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('summary,a,button,input,label'))return;down=true;moved=0;axis='';sx=e.clientX;sy=e.clientY;sl=rail.scrollLeft;rail.classList.add('is-drag');});
+window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!axis){if(Math.abs(dx)>5||Math.abs(dy)>5){axis=Math.abs(dx)>=Math.abs(dy)?'x':'y';}}if(axis==='x'){moved=Math.max(moved,Math.abs(dx));rail.scrollLeft=sl-dx;if(e.cancelable&&Math.abs(dx)>6)e.preventDefault();}},{passive:false});
+function end(e){if(!down)return;down=false;axis='';rail.classList.remove('is-drag');window.setTimeout(function(){moved=0;},80);}
+window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+rail.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();}},true);
+rail.addEventListener('dragstart',function(e){e.preventDefault();});
+rail.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){rail.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});})();$('#workBackTop').onclick=()=>step(-1);$('#workNextTop').onclick=()=>step(1);
 $('#previewPrev').onclick=()=>step(-1);$('#previewNext').onclick=()=>step(1);
 $('#portrait').onclick=e=>playView('profile',e.currentTarget);$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#works').onkeydown=e=>{if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest('input,textarea')){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
 $('#lang').onclick=()=>{hidePeek();state.lang=t('en','zh');if($('#viewer').open)$('#viewer').close();renderProfile()};$('#motion').onclick=()=>{state.paused=!state.paused;motionLabel()};
@@ -1652,12 +1669,12 @@ var T=function(zh,en){return S.lang==='en'?en:zh};
 
 /* ---------------- data ---------------- */
 var LANES=[
- {id:'publish',num:'01',name:['产品传播','Launch & comms'],
-  brief:['<b>把一次发布讲清楚。</b>主视觉、官宣文案、渠道分发到数据复盘，一个人跑完；也写客户案例和场景文。',
-         '<b>Makes a launch legible.</b> Key visual, announcement copy, distribution and the read-out — end to end. Plus customer cases and scenario pieces.']},
- {id:'proto',num:'02',name:['互动与原型','Interactive & prototypes'],
+ {id:'proto',num:'01',name:['互动与原型','Interactive & prototypes'],
   brief:['<b>把想法做成能点开的东西。</b>会设计、会写前端，也会把重复的事拆成一套跑得起来的流程。',
          '<b>Turns ideas into things you can open.</b> Design, front end, and turning repetitive work into a process that runs.']},
+ {id:'publish',num:'02',name:['产品传播','Launch & comms'],
+  brief:['<b>把一次发布讲清楚。</b>主视觉、官宣文案、渠道分发到数据复盘，一个人跑完；也写客户案例和场景文。',
+         '<b>Makes a launch legible.</b> Key visual, announcement copy, distribution and the read-out — end to end. Plus customer cases and scenario pieces.']},
  {id:'event',num:'03',name:['活动与现场','Events & live'],
   brief:['<b>把一场活动办成能传播的内容。</b>三城大会、高校赛事、四晚连播，策划、招募和复盘都在里面。',
          '<b>Turns an event into content that travels.</b> A three-city summit, a campus competition, four nights of live streaming — planning, recruiting and review.']},
@@ -2629,11 +2646,12 @@ function buildWheel(box){
   box.dataset.built='1';
   var cur=0,n=keys.length;
   box.innerHTML=keys.map(function(k,i){
-    var cap=CAPMAP[k]||['',''],src=REAL_COVER[k],title=cap[1]||k;
+    var cap=CAPMAP[k]||['',''],cd=byKey(k),src=REAL_COVER[k]||(cd&&cd.img)||'',title=cap[1]||k;
+    var ext='';if(cd&&cd.links){for(var li=0;li<cd.links.length;li++){var u=cd.links[li]&&cd.links[li][2];if(u&&u.indexOf('http')===0){ext=u;break;}}}
     return '<button type="button" class="cf3d-item" data-k="'+esc(k)+'" data-i="'+i+'" aria-label="'+esc(title)+'">'+
       '<span class="cf3d-cover"'+(src?' style="background-image:url('+esc(src)+')"':'')+'>'+
       (src?'<img src="'+esc(src)+'" alt="'+esc(title)+'" loading="lazy">':'<b class="wheel-text">'+esc(title)+'</b>')+
-      '</span><span class="cf3d-meta"><i>'+esc(cap[0])+'</i><b>'+esc(title)+'</b></span></button>';
+      '</span><span class="cf3d-meta"><i>'+esc(cap[0])+'</i><b>'+esc(title)+'</b>'+(ext?'<span class="cf3d-go" role="link" tabindex="0" data-ext="'+esc(ext)+'" aria-label="'+T('打开作品','Open work')+'">↗</span>':'')+'</span></button>';
   }).join('');
   var items=[].slice.call(box.querySelectorAll('.cf3d-item'));
   var nav=box.parentNode?box.parentNode.querySelector('.wheel-nav'):null;
@@ -2641,10 +2659,10 @@ function buildWheel(box){
   function layout(){
     items.forEach(function(it,i){
       var o=((i-cur+n/2+n)%n)-n/2,ao=Math.abs(o);
-      var tx=o*58,ry=Math.max(-34,Math.min(34,o*-26)),sc=1-Math.min(ao,3)*0.085;
-      var tz=ao===0?0:-180-Math.min(ao,3)*46;
+      var tx=o*104,ry=Math.max(-26,Math.min(26,o*-21)),sc=1-Math.min(ao,3)*0.06;
+      var tz=ao===0?0:-140-Math.min(ao,3)*54;
       it.style.transform='translate(-50%,0) translateX('+tx+'%) translateZ('+tz+'px) rotateY('+ry+'deg) scale('+sc+')';
-      it.style.opacity=ao>2?0:(ao>1?0.5:1);
+      it.style.opacity=ao>1?0:(ao===0?1:0.62);
       it.style.zIndex=String(20-ao);
       it.style.pointerEvents=ao>2?'none':'auto';
       it.classList.toggle('is-center',ao===0);
@@ -2654,6 +2672,8 @@ function buildWheel(box){
   }
   function go(x){cur=(x+n)%n;layout();}
   box.addEventListener('click',function(e){
+    var goEl=e.target.closest('.cf3d-go');
+    if(goEl&&goEl.dataset.ext){e.preventDefault();e.stopPropagation();window.open(goEl.dataset.ext,'_blank','noopener');return;}
     var it=e.target.closest('.cf3d-item');if(!it)return;
     if(+it.dataset.i===cur)return;
     go(+it.dataset.i);
@@ -2663,6 +2683,7 @@ function buildWheel(box){
     go(cur+(+b.dataset.dir));
   });
   box.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cf3d-go')&&e.target.dataset.ext){e.preventDefault();window.open(e.target.dataset.ext,'_blank','noopener');return;}
     if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}
     if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}
   });
@@ -3076,25 +3097,42 @@ body.is-still #particleField{opacity:0}
     if(p<0.82) return 3;
     return 4;
   }
+  var sway=0;
   function target(t,n){
     var big=W>900;
     var cx=anchor.x, cy=anchor.y;
-    var Rx=big?336:236, Ry=big?118:92;
+    var Rx=big?332:236, Ry=big?132:100;
     var k=Math.min(n-1,Math.floor(t*n));
     var u=t*n-k;
     var sh=h=>h*(big?30:20);
-    var a=Math.PI*(1.10*u-0.05);
-    return {x:cx+Math.cos(a)*Rx*(1-0.045*k), y:(cy-sh(k))-Math.sin(a)*Ry*(1-0.03*k)};
+    var a=Math.PI*(1.10*u-0.05)+sway;
+    var co=Math.cos(a), si=Math.sin(a);
+    return {x:cx+co*Rx*(1-0.045*k), y:(cy-sh(k))-si*Ry*(1-0.03*k), nx:co, ny:-si};
   }
   function build(){
     pts=[];
     for(var i=0;i<N;i++){
       var t=(i+0.5)/N;
+      t=Math.min(0.999,Math.max(0.001,t+0.028*Math.sin(t*14.3+1.1)+(Math.random()-0.5)*0.016));
       var tg=target(t,arcCount(scrollP));
+      var rv=Math.random();
       pts.push({t:t,ox:tg.x,oy:tg.y,x:tg.x,y:tg.y,vx:0,vy:0,
-        s:0.65+Math.random()*1.2,ph:Math.random()*6.28,
-        warm:Math.random()<0.3,
+        s:(rv<0.10?1.45+Math.random()*0.8:0.55+Math.random()*0.62),
+        ph:Math.random()*6.28,
+        warm:rv>=0.74&&rv<0.93, white:rv>=0.94, glow:rv<0.09,
+        th:0.35+Math.random()*0.95, no:(Math.random()*2-1), nws:0.22+Math.random()*0.55,
         rx:0.06+Math.random()*0.88, ry:0.08+Math.random()*0.84});
+    }
+    var H2=Math.round(N*0.22);
+    for(var h2=0;h2<H2;h2++){
+      var th2=Math.random();
+      var th3=Math.min(0.999,Math.max(0.001,th2+0.02*Math.sin(th2*9.1)));
+      var tg2=target(th3,arcCount(scrollP));
+      pts.push({t:th3,halo:true,ox:tg2.x,oy:tg2.y,x:tg2.x,y:tg2.y,vx:0,vy:0,
+        s:0.45+Math.random()*0.55,ph:Math.random()*6.28,
+        warm:Math.random()<0.22,white:false,glow:false,
+        th:0.6+Math.random()*1.5,no:(Math.random()*2-1),nws:0.16+Math.random()*0.4,
+        rx:0.06+Math.random()*0.88,ry:0.08+Math.random()*0.84});
     }
   }
   function resize(){
@@ -3119,16 +3157,21 @@ body.is-still #particleField{opacity:0}
     var arcN=arcCount(scrollP);
     var coh=Math.min(1,0.80+scrollP*3.0);
     var time=performance.now()*0.001;
+    sway=Math.sin(time*0.072)*0.026+Math.sin(time*0.029+1.7)*0.011;
     ctx.clearRect(0,0,W,H);
     for(var i=0;i<pts.length;i++){
       var p=pts[i];
       var tg=target(p.t,arcN);
       var sxp=(p.rx==null?0.5:p.rx)*W, syp=(p.ry==null?0.5:p.ry)*H;
-      var gx=tg.x+(sxp-tg.x)*0.13*(1-coh), gy=tg.y+(syp-tg.y)*0.15*(1-coh);
+      var q=p.no<0?-1:1; q=q*Math.pow(Math.abs(p.no),2.3);
+      var off=p.halo?(q*0.6+0.5)*(72+54*p.th):q*(17+21*p.th);
+      off+=Math.sin(time*p.nws+p.ph)*5.5;
+      var tgx=tg.x+tg.nx*off, tgy=tg.y+tg.ny*off;
+      var gx=tgx+(sxp-tgx)*0.13*(1-coh), gy=tgy+(syp-tgy)*0.15*(1-coh);
 
       p.ox+=(gx-p.ox)*0.05;
       p.oy+=(gy-p.oy)*0.05;
-      var bx=p.ox+Math.sin(time*0.5+p.ph)*3.2, by=p.oy+Math.cos(time*0.42+p.ph*1.3)*3;
+      var bx=p.ox+Math.sin(time*0.43+p.ph)*4.2+Math.sin(time*0.17+p.ph*2.1)*2.2, by=p.oy+Math.cos(time*0.37+p.ph*1.3)*3.6;
       var fx=(bx-p.x)*0.045, fy=(by-p.y)*0.045;
       if(mouse.on){
         var dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy, R2=155*155;
@@ -3153,11 +3196,15 @@ body.is-still #particleField{opacity:0}
         var mdx=p.x-mouse.x, mdy=p.y-mouse.y, md=Math.sqrt(mdx*mdx+mdy*mdy);
         prox=Math.max(0,1-Math.abs(md-106)/128);
       }
-      var al=((0.10+0.26*(1-Math.min(1,Math.abs(p.t-0.5)*1.5)))*(0.8+0.3*coh)+prox*0.4)*0.82;
+      var al=((0.075+0.24*(1-Math.min(1,Math.abs(p.t-0.5)*1.4)))*(0.78+0.32*coh)+prox*0.44)*(p.glow?1.3:0.92)*(1-0.32*Math.abs(q))*(1-0.34*Math.pow(Math.abs(p.t-0.5)*2,2))*(p.halo?0.4:1);
       ctx.beginPath();
       ctx.arc(p.x,p.y,p.s,0,6.2832);
-      ctx.fillStyle=p.warm?'rgba(196,150,66,'+(al*0.92).toFixed(3)+')':'rgba(118,90,178,'+al.toFixed(3)+')';
+      if(p.white) ctx.fillStyle='rgba(253,250,255,'+Math.min(0.58,al*1.15).toFixed(3)+')';
+      else if(p.warm) ctx.fillStyle='rgba(199,153,70,'+(al*0.92).toFixed(3)+')';
+      else ctx.fillStyle='rgba(112,86,176,'+al.toFixed(3)+')';
+      if(p.glow){ctx.shadowBlur=7;ctx.shadowColor=p.warm?'rgba(216,170,86,.72)':'rgba(140,110,204,.7)';}
       ctx.fill();
+      if(p.glow) ctx.shadowBlur=0;
     }
     if(false&&W>700){
       for(var a1=0;a1<pts.length;a1++){
