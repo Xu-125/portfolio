@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": "desktop-zh",
+    "counts": {
+      "projects": 11,
+      "enProjects": 11,
+      "films": 9,
+      "roles": 6,
+      "sections": 3
+    },
+    "questions": [
+      "做过哪些产品传播？",
+      "有哪些独立作品？",
+      "做过哪些用户运营？",
+      "能用英文工作吗？"
+    ],
+    "evidenceLinks": [
+      "https://mp.weixin.qq.com/s/YG4UPmy3M-zaJZjFrTSo0w",
+      "https://bytedance.feishuapp.com/app/app_17bcrm8gj31",
+      "https://xu-125.github.io/odyssey-guide/",
+      "#ai-video-gallery"
+    ],
+    "consoleErrors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "viewport": "mobile-zh",
+    "counts": {
+      "projects": 11,
+      "enProjects": 11,
+      "films": 9,
+      "roles": 6,
+      "sections": 3
+    },
+    "questions": [
+      "做过哪些产品传播？",
+      "有哪些独立作品？",
+      "做过哪些用户运营？",
+      "能用英文工作吗？"
+    ],
+    "evidenceLinks": [
+      "https://mp.weixin.qq.com/s/YG4UPmy3M-zaJZjFrTSo0w",
+      "https://bytedance.feishuapp.com/app/app_17bcrm8gj31",
+      "https://xu-125.github.io/odyssey-guide/",
+      "#ai-video-gallery"
+    ],
+    "consoleErrors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "viewport": "desktop-en",
+    "counts": {
+      "projects": 11,
+      "enProjects": 11,
+      "films": 9,
+      "roles": 6,
+      "sections": 3
+    },
+    "questions": [
+      "What product communications have I done?",
+      "What have I created independently?",
+      "What user-growth work have I done?",
+      "Can I work in English?"
+    ],
+    "evidenceLinks": [
+      "https://mp.weixin.qq.com/s/YG4UPmy3M-zaJZjFrTSo0w",
+      "https://bytedance.feishuapp.com/app/app_17bcrm8gj31",
+      "https://xu-125.github.io/odyssey-guide/",
+      "#ai-video-gallery"
+    ],
+    "consoleErrors": [],
+    "horizontalOverflow": false
+  }
+]

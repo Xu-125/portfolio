@@ -1,0 +1,301 @@
+{
+  "checks": [
+    {
+      "viewport": "desktop-zh",
+      "count": 9,
+      "first": [
+        {
+          "zh": "小镇上的一天",
+          "en": "A Day in the Town",
+          "src": "img/ai-video-town-day.mp4"
+        },
+        {
+          "zh": "阴影的价格",
+          "en": "The Price of a Shadow",
+          "src": "img/ai-video-shadow-price.mp4"
+        },
+        {
+          "zh": "发条之梦",
+          "en": "The Clockwork Dream",
+          "src": "img/ai-video-clockwork-dream.mp4"
+        },
+        {
+          "zh": "玛德琳的秘密",
+          "en": "Madeleine’s Secret",
+          "src": "img/ai-video-madeleine-secret.mp4"
+        }
+      ],
+      "cardIndex": 1,
+      "status": "01 / 09",
+      "overflow": false,
+      "posterOK": true,
+      "galleryTitle": "AI 影像创作",
+      "playback": [
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-town-day.mp4",
+          "duration": 30.066667,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "01 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-shadow-price.mp4",
+          "duration": 30.066667,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "02 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-clockwork-dream.mp4",
+          "duration": 30.048005,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "03 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-madeleine-secret.mp4",
+          "duration": 30.048,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "04 / 09"
+        }
+      ],
+      "consoleErrors": [],
+      "resourceErrors": [],
+      "lastItemReachable": true,
+      "closeWorks": true
+    },
+    {
+      "viewport": "mobile-zh",
+      "count": 9,
+      "first": [
+        {
+          "zh": "小镇上的一天",
+          "en": "A Day in the Town",
+          "src": "img/ai-video-town-day.mp4"
+        },
+        {
+          "zh": "阴影的价格",
+          "en": "The Price of a Shadow",
+          "src": "img/ai-video-shadow-price.mp4"
+        },
+        {
+          "zh": "发条之梦",
+          "en": "The Clockwork Dream",
+          "src": "img/ai-video-clockwork-dream.mp4"
+        },
+        {
+          "zh": "玛德琳的秘密",
+          "en": "Madeleine’s Secret",
+          "src": "img/ai-video-madeleine-secret.mp4"
+        }
+      ],
+      "cardIndex": 1,
+      "status": "01 / 09",
+      "overflow": false,
+      "posterOK": true,
+      "galleryTitle": "AI 影像创作",
+      "playback": [
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-town-day.mp4",
+          "duration": 30.066667,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "01 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-shadow-price.mp4",
+          "duration": 30.066667,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "02 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-clockwork-dream.mp4",
+          "duration": 30.048005,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "03 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-madeleine-secret.mp4",
+          "duration": 30.048,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "04 / 09"
+        }
+      ],
+      "consoleErrors": [],
+      "resourceErrors": [],
+      "lastItemReachable": true,
+      "closeWorks": true
+    },
+    {
+      "viewport": "desktop-en",
+      "count": 9,
+      "first": [
+        {
+          "zh": "小镇上的一天",
+          "en": "A Day in the Town",
+          "src": "img/ai-video-town-day.mp4"
+        },
+        {
+          "zh": "阴影的价格",
+          "en": "The Price of a Shadow",
+          "src": "img/ai-video-shadow-price.mp4"
+        },
+        {
+          "zh": "发条之梦",
+          "en": "The Clockwork Dream",
+          "src": "img/ai-video-clockwork-dream.mp4"
+        },
+        {
+          "zh": "玛德琳的秘密",
+          "en": "Madeleine’s Secret",
+          "src": "img/ai-video-madeleine-secret.mp4"
+        }
+      ],
+      "cardIndex": 1,
+      "status": "01 / 09",
+      "overflow": false,
+      "posterOK": true,
+      "galleryTitle": "AI Video & Motion",
+      "playback": [
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-town-day.mp4",
+          "duration": 30.066667,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "01 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-shadow-price.mp4",
+          "duration": 30.066667,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "02 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-clockwork-dream.mp4",
+          "duration": 30.048005,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "03 / 09"
+        },
+        {
+          "src": "http://127.0.0.1:41671/img/ai-video-madeleine-secret.mp4",
+          "duration": 30.048,
+          "width": 1280,
+          "height": 720,
+          "error": null,
+          "status": "04 / 09"
+        }
+      ],
+      "consoleErrors": [],
+      "resourceErrors": [],
+      "lastItemReachable": true,
+      "closeWorks": true
+    }
+  ],
+  "files": [
+    {
+      "slug": "town-day",
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "30.067000",
+          "size": "5733249"
+        }
+      }
+    },
+    {
+      "slug": "shadow-price",
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "30.067000",
+          "size": "6092451"
+        }
+      }
+    },
+    {
+      "slug": "clockwork-dream",
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "30.049000",
+          "size": "7585729"
+        }
+      }
+    },
+    {
+      "slug": "madeleine-secret",
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "30.048000",
+          "size": "9605586"
+        }
+      }
+    }
+  ]
+}

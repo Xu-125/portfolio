@@ -1,0 +1,743 @@
+{
+  "src": "/home/user/Doubao/chats/38444415053004802/portfolio/index.html",
+  "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/index.html",
+  "outdir": "/home/user/Doubao/chats/38444415053004802/portfolio/_shots-work-cleanup-en",
+  "include": [
+    "lint",
+    "screenshots",
+    "structure"
+  ],
+  "shots": {
+    "desktop": {
+      "revealed": 0,
+      "eval": {
+        "executed": true,
+        "result": {
+          "aiTitle": "AI Video & Motion",
+          "lastTitle": "Lark CodeM Product Launch",
+          "tag": "4 focus areas · 10 projects",
+          "count": "10 / 10",
+          "hasAily": false,
+          "hasModel": false
+        }
+      },
+      "screenshot": "/home/user/Doubao/chats/38444415053004802/portfolio/_shots-work-cleanup-en/index_desktop.jpg",
+      "screenshotBytes": 34750,
+      "truncated": false,
+      "structure": {
+        "title": "Hazel Xu | Portfolio",
+        "firstH1": "Hazel Xu",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "fullpage": {
+          "w": 1440,
+          "h": 900
+        },
+        "counts": {
+          "section": 3,
+          "h1": 1,
+          "h2": 5,
+          "img": 28,
+          "canvas": 0,
+          "svg": 30,
+          "links": 12,
+          "buttons": 39
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "horizontalOverflow": [],
+      "resourceErrors": [
+        {
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-handdrawn-girl.mp4",
+          "resourceType": "media",
+          "status": null,
+          "reason": "network_error"
+        }
+      ],
+      "localImageWarnings": [
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-odyssey-demo.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-rusty-character.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-handdrawn-girl.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-rusty-menu.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-sunset-fragrance.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-harry-potter.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/logo-sjtu.png"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/logo-ouc.png"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/portrait.png"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-launch.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-live.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-contest.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-summit.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-rural.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-rmw.jpg"
+        },
+        {
+          "tag": "img",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-codem.jpg"
+        },
+        {
+          "tag": "source",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/odyssey-demo.mp4"
+        },
+        {
+          "tag": "source",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-rusty-character.mp4"
+        },
+        {
+          "tag": "source",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-handdrawn-girl.mp4"
+        },
+        {
+          "tag": "source",
+          "attr": "src",
+          "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-rusty-menu.mp4"
+        }
+      ],
+      "localImageHint": "含义：页面里存在 file:// 本地图片引用。云电脑交付的 HTML 不能包含文件系统引用。 | 修法：对每张图跑 `lark-cli drive +html-image-upload --file <图片路径>`，把返回里 data.url 的链接换进 <img src>；图片文件本身保留在 assets/ 里不要删。 | 豁免：本地电脑（Computer OS 为 Windows / Mac）不报此项——那里用 assets/ 相对路径引用是规定做法。本规则只匹配 file://，http(s)/data URI 都不会报。",
+      "duplicateImagesWarning": [
+        {
+          "count": 2,
+          "contentImageTotal": 7,
+          "sameRenderedSize": false,
+          "distinctAlts": 1,
+          "sizes": [
+            "259x261",
+            "184x447"
+          ],
+          "alts": [
+            "徐皓萱 Hazel Xu",
+            "徐皓萱 Hazel Xu"
+          ],
+          "src": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/portrait.png"
+        }
+      ],
+      "duplicateImagesHint": "info · 同一图片资源在多处使用；count 是次数，contentImageTotal 是内容图总数。尺寸和 alt 差异仅供参考，不代表使用错误；总览、局部探索和详情可以复用同图。本项不要求换图、减少展示数量或修改布局。"
+    }
+  },
+  "engine": "playwright",
+  "chromiumExec": "/opt/vm/preinstall/ms-playwright/chromium-1169/chrome-linux/chrome",
+  "publishBrokenAssets": [
+    {
+      "file": "img/cover-codem.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": true,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-contest.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": true,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-doubao.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": false,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-launch.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": true,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-live.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": true,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-profile-coded-motion.jpg",
+      "reason": "non-src-attr:poster",
+      "severity": "error",
+      "loadedAtRuntime": false,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-rmw.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": true,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-rural.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": true,
+      "onDisk": true
+    },
+    {
+      "file": "img/cover-summit.jpg",
+      "reason": "js-literal",
+      "severity": "error",
+      "loadedAtRuntime": true,
+      "onDisk": true
+    }
+  ],
+  "publishBrokenAssetsHint": "含义：发布链路靠静态扫描 HTML 源码决定上传哪些图片文件，**只认 `src` 属性和 CSS `url()` 两个位置**（线上实测）。写在别处的路径不会被上传，发布后 404 裂图。本地打开和自检截图都看不出来——文件真实存在，浏览器照样加载。 | severity=error 的逐条改，改法都是同一个：把路径挪到 `<img src=\"assets/x.png\">` 或 CSS `url('assets/x.png')`。reason=js-literal 路径写在 JS 字符串里（`const g=['assets/x.png']` 这种常量数组也算，照样裂）；reason=js-concat 路径由 JS 拼接（`'assets/img'+i+'.png'`）；reason=non-src-attr 路径写在 `data-src`、`srcset`、`poster` 等非 `src` 属性上——**这类即便静态写在 HTML 属性里也会裂**，懒加载写法要在 `src` 上放真实路径。 | severity=warning（reason=unreferenced-file）是提醒不是错误：`assets/` 里有这个文件，但源码和运行时都没引用到它。可能是没用上的多余素材（删掉即可），也可能是路径拼接且当前视口没渲染到的图（那就是会裂的，按 error 处理）。**这一条只在本地电脑（macOS / Windows）检测**——云电脑图片走 `lark-cli drive +html-image-upload`，HTML 引用外链、`assets/` 里的原图本就该保留且不被引用，在那儿报是纯误报，所以直接不报；**别因为这条去删云电脑上的原图**。自行判断，别的规则不受它影响。",
+  "elapsedSec": 6.82,
+  "schemaVersion": 2,
+  "status": "fail",
+  "engineInfo": {
+    "name": "playwright",
+    "degraded": false,
+    "degradedReasons": []
+  },
+  "input": {
+    "original": "/home/user/Doubao/chats/38444415053004802/portfolio/index.html",
+    "resolvedPath": "/home/user/Doubao/chats/38444415053004802/portfolio/index.html",
+    "baseUrl": "file:///home/user/Doubao/chats/38444415053004802/portfolio/index.html",
+    "protocol": "file",
+    "cwd": "/home/user/Doubao/chats/38444415053004802",
+    "mediaMode": {
+      "reducedMotion": false
+    }
+  },
+  "artifacts": {
+    "screenshots": [
+      {
+        "viewport": "desktop",
+        "path": "/home/user/Doubao/chats/38444415053004802/portfolio/_shots-work-cleanup-en/index_desktop.jpg",
+        "size": 34750,
+        "visualCoverage": {
+          "complete": true,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "summary": {
+    "blocker": 0,
+    "error": 10,
+    "warning": 20,
+    "info": 1
+  },
+  "findings": [
+    {
+      "ruleId": "resourceErrors",
+      "severity": "error",
+      "kind": "network",
+      "viewport": "desktop",
+      "selector": null,
+      "evidence": {
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-handdrawn-girl.mp4",
+        "resourceType": "media",
+        "status": null,
+        "reason": "network_error"
+      },
+      "dedupeKey": "resourceErrors|desktop||0"
+    },
+    {
+      "ruleId": "duplicateImagesWarning",
+      "severity": "info",
+      "kind": "content",
+      "viewport": "desktop",
+      "selector": null,
+      "evidence": {
+        "count": 2,
+        "contentImageTotal": 7,
+        "sameRenderedSize": false,
+        "distinctAlts": 1,
+        "sizes": [
+          "259x261",
+          "184x447"
+        ],
+        "alts": [
+          "徐皓萱 Hazel Xu",
+          "徐皓萱 Hazel Xu"
+        ],
+        "src": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/portrait.png"
+      },
+      "dedupeKey": "duplicateImagesWarning|desktop||0"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-odyssey-demo.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|0"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-rusty-character.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|1"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-handdrawn-girl.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|2"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-rusty-menu.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|3"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-sunset-fragrance.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|4"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-ai-video-harry-potter.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|5"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/logo-sjtu.png"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|6"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/logo-ouc.png"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|7"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/portrait.png"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|8"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-launch.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|9"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-live.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|10"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-contest.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|11"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-summit.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|12"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-rural.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|13"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-rmw.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|14"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "img",
+      "evidence": {
+        "tag": "img",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/cover-codem.jpg"
+      },
+      "dedupeKey": "localImageWarnings|desktop|img|15"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "source",
+      "evidence": {
+        "tag": "source",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/odyssey-demo.mp4"
+      },
+      "dedupeKey": "localImageWarnings|desktop|source|16"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "source",
+      "evidence": {
+        "tag": "source",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-rusty-character.mp4"
+      },
+      "dedupeKey": "localImageWarnings|desktop|source|17"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "source",
+      "evidence": {
+        "tag": "source",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-handdrawn-girl.mp4"
+      },
+      "dedupeKey": "localImageWarnings|desktop|source|18"
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "kind": "publish",
+      "viewport": "desktop",
+      "selector": "source",
+      "evidence": {
+        "tag": "source",
+        "attr": "src",
+        "url": "file:///home/user/Doubao/chats/38444415053004802/portfolio/img/ai-video-rusty-menu.mp4"
+      },
+      "dedupeKey": "localImageWarnings|desktop|source|19"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-codem.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": true,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||0"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-contest.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": true,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||1"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-doubao.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": false,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||2"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-launch.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": true,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||3"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-live.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": true,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||4"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-profile-coded-motion.jpg",
+        "reason": "non-src-attr:poster",
+        "severity": "error",
+        "loadedAtRuntime": false,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||5"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-rmw.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": true,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||6"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-rural.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": true,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||7"
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "kind": "publish",
+      "viewport": null,
+      "selector": null,
+      "evidence": {
+        "file": "img/cover-summit.jpg",
+        "reason": "js-literal",
+        "severity": "error",
+        "loadedAtRuntime": true,
+        "onDisk": true
+      },
+      "dedupeKey": "publishBrokenAssets|top||8"
+    }
+  ],
+  "prioritizedActions": [
+    {
+      "ruleId": "resourceErrors",
+      "severity": "error",
+      "viewport": "desktop",
+      "selector": null
+    },
+    {
+      "ruleId": "publishBrokenAssets",
+      "severity": "error",
+      "viewport": null,
+      "selector": null
+    },
+    {
+      "ruleId": "localImageWarnings",
+      "severity": "warning",
+      "viewport": "desktop",
+      "selector": "img"
+    }
+  ],
+  "reportPath": "/home/user/Doubao/chats/38444415053004802/portfolio/_shots-work-cleanup-en/report.json"
+}
