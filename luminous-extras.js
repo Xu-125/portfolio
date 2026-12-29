@@ -44,94 +44,132 @@
     });
   }
 
-  /* ---------------- Whisper-light cursor glints & subtle click sparkles (time-based fade) ---------------- */
-  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (finePointer) {
+  /* ---------------- Floating daylily petal drift on cursor (sparse, max 11 petals) ---------------- */
+  (() => {
     const canvas = document.createElement('canvas');
-    canvas.id = 'glintCanvas';
+    canvas.id = 'petalCanvas';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
-    const palette = ['rgba(139,109,214,', 'rgba(214,154,176,', 'rgba(110,152,204,', 'rgba(204,168,102,'];
-    const glows = palette.map(col => {
-      const c = document.createElement('canvas'); c.width = 32; c.height = 32;
-      const x = c.getContext('2d');
-      const g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
-      g.addColorStop(0, 'rgba(255,255,255,0.85)');
-      g.addColorStop(0.3, col + '0.5)');
-      g.addColorStop(1, col + '0)');
-      x.fillStyle = g; x.fillRect(0, 0, 32, 32);
-      return c;
-    });
-    let particles = [], raf = 0, dpr = 1, last = null, lastSpawnT = 0, prevT = 0;
+    let W = 0, H = 0, dpr = 1, petals = [], raf = 0, lastT = 0, lastSpawnT = 0, lastX = -999, lastY = -999, pxVx = 0, pxVy = 0, prevMoveT = 0;
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(innerWidth * dpr);
-      canvas.height = Math.round(innerHeight * dpr);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     addEventListener('resize', resize, { passive: true });
 
-    function spawn(x, y, count, burst) {
-      if (motionPaused() || document.hidden) return;
-      const intro = document.getElementById('flowerIntro');
-      if (intro && !intro.hidden) return; // keep opening pure flowing stardust, no cursor star trail
-      for (let i = 0; i < count; i++) {
-        const a = burst ? (Math.PI * 2 * i / count) + Math.random() * 0.5 : Math.random() * Math.PI * 2;
-        const sp = burst ? (30 + Math.random() * 80) : (6 + Math.random() * 14);
-        const life = burst ? (0.55 + Math.random() * 0.35) : (0.32 + Math.random() * 0.18);
-        particles.push({
-          x, y,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (burst ? 14 : 4),
-          size: burst ? (5 + Math.random() * 4) : (4.5 + Math.random() * 3),
-          sprite: glows[(Math.random() * glows.length) | 0],
-          life, max: life
-        });
-      }
-      if (particles.length > 28) particles = particles.slice(-28);
-      if (!raf) { prevT = performance.now(); raf = requestAnimationFrame(tick); }
+    // Translucent petal palettes (base, mid, tip)
+    const pals = [
+      [[232, 212, 250], [202, 162, 240], [244, 226, 250]],
+      [[250, 220, 232], [234, 158, 196], [252, 234, 240]],
+      [[238, 224, 252], [214, 188, 246], [248, 240, 255]],
+      [[250, 228, 214], [236, 186, 204], [246, 220, 238]]
+    ];
+
+    function spawnPetal(x, y, burst) {
+      if (motionPaused() || document.hidden || reducedMq.matches) return;
+      const pal = pals[(Math.random() * pals.length) | 0];
+      const L = burst ? (22 + Math.random() * 12) : (26 + Math.random() * 15);
+      petals.push({
+        x, y,
+        vx: burst ? (Math.random() - 0.5) * 90 : (pxVx * 0.18 + (Math.random() - 0.5) * 36),
+        vy: burst ? (-20 - Math.random() * 30) : (pxVy * 0.12 + 8),
+        fall: 28 + Math.random() * 22,
+        L, W: L * (0.38 + Math.random() * 0.1),
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 1.3,
+        phase: Math.random() * Math.PI * 2,
+        flip0: Math.random() * Math.PI * 2,
+        flipSpd: 1.8 + Math.random() * 1.3,
+        age: 0, life: burst ? 2.6 + Math.random() : (3.6 + Math.random() * 1.2),
+        pal
+      });
+      if (petals.length > 11) petals = petals.slice(-11);
+      if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+
+    function drawOne(p) {
+      const fadeIn = Math.min(1, p.age / 0.3);
+      const fadeOut = Math.max(0, Math.min(1, (p.life - p.age) / 1.1));
+      const alpha = fadeIn * fadeOut;
+      if (alpha <= 0.01) return;
+      const onIntro = !document.getElementById('flowerIntro')?.hidden;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(Math.cos(p.age * p.flipSpd + p.flip0), 1);
+      ctx.globalAlpha = alpha * (onIntro ? 0.92 : 0.86);
+      if (onIntro) { ctx.shadowBlur = 12; ctx.shadowColor = 'rgba(198,158,255,0.45)'; }
+      const [c0, c1, c2] = p.pal;
+      const L = p.L, Wd = p.W;
+      const gr = ctx.createLinearGradient(0, -L * 0.5, 0, L * 0.5);
+      gr.addColorStop(0, `rgba(${c2[0]},${c2[1]},${c2[2]},0.45)`);
+      gr.addColorStop(0.42, `rgba(${c1[0]},${c1[1]},${c1[2]},0.85)`);
+      gr.addColorStop(1, `rgba(${c0[0]},${c0[1]},${c0[2]},0.9)`);
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.moveTo(0, -L * 0.52);
+      ctx.bezierCurveTo(Wd * 0.88, -L * 0.22, Wd * 0.72, L * 0.28, 0, L * 0.5);
+      ctx.bezierCurveTo(-Wd * 0.64, L * 0.24, -Wd * 0.72, -L * 0.24, 0, -L * 0.52);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(0, -L * 0.38);
+      ctx.quadraticCurveTo(Wd * 0.12, 0, 0, L * 0.38);
+      ctx.stroke();
+      ctx.restore();
     }
 
     function tick(now) {
       raf = 0;
-      const dt = Math.min(0.06, Math.max(0.004, (now - prevT) / 1000));
-      prevT = now;
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      particles = particles.filter(p => p.life > 0);
-      for (const p of particles) {
-        p.life -= dt;
-        if (p.life <= 0) continue;
+      const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
+      lastT = now;
+      ctx.clearRect(0, 0, W, H);
+      const alive = [];
+      for (const p of petals) {
+        p.age += dt;
+        if (p.age >= p.life) continue;
+        p.vx += (Math.sin(p.age * 2.6 + p.phase) * 34 - p.vx * 1.5) * dt;
+        p.vy += (p.fall - p.vy) * 1.7 * dt;
         p.x += p.vx * dt; p.y += p.vy * dt;
-        p.vx *= Math.pow(0.2, dt); p.vy = p.vy * Math.pow(0.2, dt) + 6 * dt;
-        const t = p.life / p.max;
-        ctx.globalAlpha = Math.min(1, t * 1.5) * 0.65;
-        const s = p.size * (0.5 + 0.5 * t);
-        ctx.drawImage(p.sprite, p.x - s, p.y - s, s * 2, s * 2);
+        p.rot += p.vrot * dt;
+        drawOne(p);
+        alive.push(p);
       }
-      ctx.globalAlpha = 1;
-      if (particles.length && !document.hidden) raf = requestAnimationFrame(tick);
-      else ctx.clearRect(0, 0, innerWidth, innerHeight);
+      petals = alive;
+      if (petals.length && !document.hidden) raf = requestAnimationFrame(tick);
+      else { petals = []; ctx.clearRect(0, 0, W, H); }
     }
 
     window.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       const now = performance.now();
-      if (now - lastSpawnT < 48) return;
-      if (last) {
-        const dx = e.clientX - last.x, dy = e.clientY - last.y;
-        if (dx * dx + dy * dy < 34 * 34) return;
+      const dtEv = prevMoveT ? Math.max(0.008, (now - prevMoveT) / 1000) : 0.016;
+      if (prevMoveT && dtEv < 0.2) {
+        pxVx = Math.max(-500, Math.min(500, (e.clientX - lastX) / dtEv));
+        pxVy = Math.max(-500, Math.min(500, (e.clientY - lastY) / dtEv));
       }
-      last = { x: e.clientX, y: e.clientY };
-      lastSpawnT = now;
-      spawn(e.clientX, e.clientY, 1, false);
+      prevMoveT = now;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (now - lastSpawnT < 120 || dx * dx + dy * dy < 26 * 26) { lastX = e.clientX; lastY = e.clientY; return; }
+      lastX = e.clientX; lastY = e.clientY; lastSpawnT = now;
+      spawnPetal(e.clientX, e.clientY, false);
     }, { passive: true });
 
-    window.addEventListener('click', e => {
-      spawn(e.clientX, e.clientY, 6, true);
+    window.addEventListener('pointerdown', e => {
+      for (let i = 0; i < 4; i++) spawnPetal(e.clientX + (Math.random() - 0.5) * 24, e.clientY + (Math.random() - 0.5) * 18, true);
     }, { passive: true });
-  }
+
+    window.__petalDebug = { count: () => petals.length };
+  })();
+
 })();
 
 /* Round 7.2 · Spread 3D lane coverflow positions slightly so side cards never tuck under neighbors' titles */
@@ -199,7 +237,7 @@
     x.fillStyle = g; x.fillRect(0,0,32,32);
     return c;
   });
-  const N = 250;
+  const N = 64;
   const px = new Float32Array(N), py = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), ph = new Float32Array(N);
   for (let i = 0; i < N; i++) ph[i] = Math.random() * 30;
 
@@ -275,16 +313,9 @@
     }
     if (!drawIt) return;
     ctx.clearRect(0, 0, W, H);
-    ctx.lineCap = 'round';
-    ctx.lineCap = 'round';
-    for (let c = 0; c < 4; c++) {
-      ctx.beginPath();
-      for (let i = c; i < N; i += 4) { ctx.moveTo(px[i] - Math.max(-4, Math.min(4, vx[i]*0.05)), py[i] - Math.max(-4, Math.min(4, vy[i]*0.05))); ctx.lineTo(px[i] + 0.3, py[i] + 0.3); }
-      ctx.strokeStyle = `rgba(${cols[c]},0.24)`; ctx.lineWidth = 1.3; ctx.stroke();
-    }
     for (let i = 0; i < N; i++) {
-      const s = (i % 6 === 0 ? 4.4 : 3.0);
-      ctx.globalAlpha = i % 6 === 0 ? 0.55 : 0.8;
+      const s = (i % 5 === 0 ? 16 : 11);
+      ctx.globalAlpha = i % 5 === 0 ? 0.34 : 0.24;
       ctx.drawImage(glowSprites[i % 4], px[i] - s, py[i] - s, s*2, s*2);
     }
     ctx.globalAlpha = 1;

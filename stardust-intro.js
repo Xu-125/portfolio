@@ -172,14 +172,13 @@
     const r = intro.getBoundingClientRect();
     const nx = e.clientX - r.left, ny = e.clientY - r.top;
     const now = performance.now();
-    const dtEv = mouse.lastT ? Math.max(0.005, Math.min(0.05, (now - mouse.lastT) / 1000)) : 0.0167;
+    const dtEv = mouse.lastT ? Math.max(0.006, Math.min(0.05, (now - mouse.lastT) / 1000)) : 0.0167;
     if (mouse.active) {
-      const ivx = Math.max(-42, Math.min(42, (nx - mouse.x) / (dtEv * 60)));
-      const ivy = Math.max(-42, Math.min(42, (ny - mouse.y) / (dtEv * 60)));
+      const ivx = Math.max(-1400, Math.min(1400, (nx - mouse.x) / dtEv));
+      const ivy = Math.max(-1400, Math.min(1400, (ny - mouse.y) / dtEv));
       mouse.vx = mouse.vx * 0.35 + ivx * 0.65;
       mouse.vy = mouse.vy * 0.35 + ivy * 0.65;
-      // Inject pointer motion into fluid velocity field (strength scaled for wake persistence)
-      splat(nx, ny, mouse.vx * 0.95, mouse.vy * 0.95, 2.5);
+      splat(nx, ny, mouse.vx * 0.34, mouse.vy * 0.34, 2.6);
     }
     mouse.x = nx; mouse.y = ny; mouse.lastT = now; mouse.active = true;
   }, { passive: true });
@@ -236,41 +235,49 @@
   let running = false, rafId = 0, lastT = 0, clock = 0, staticDrawn = false, frameCount = 0;
 
   function stepSim(dt) {
-    const d = Math.min(1.8, Math.max(0.25, dt * 60)), t = clock;
+    const d = Math.min(2.0, Math.max(0.25, dt * 60)), t = clock;
     stepGrid(d);
+    // Clamp & frame-rate-independent grid decay in px/s
+    for (let k = 0; k < gu.length; k++) {
+      gu[k] = Math.max(-340, Math.min(340, gu[k] * Math.pow(0.945, d)));
+      gv[k] = Math.max(-340, Math.min(340, gv[k] * Math.pow(0.945, d)));
+    }
 
-    // Nebula gas advection (fluid field + curl currents + gentle swirl around flower)
+    // Nebula gas: continuous autonomous drift + fluid pointer wakes
     for (let i = 0; i < M_N; i++) {
       const x = mx[i], y = my[i];
       const cv = curlVel(x, y, t);
       const gv2 = sampleGrid(x, y);
       const ox = x - lcx, oy = y - lcy, od = Math.hypot(ox, oy) + 1;
-      const swirl = Math.exp(-od / (lrx * 1.7)) * 10;
-      const vx = cv[0] * 0.32 + gv2[0] * 34 + (-oy / od) * swirl;
-      const vy = cv[1] * 0.32 + gv2[1] * 34 + (ox / od) * swirl;
+      const swirl = Math.exp(-od / (lrx * 1.7)) * 16;
+      const vx = cv[0] * 1.8 + Math.sin(t * 0.14 + i) * 9 + gv2[0] * 0.85 + (-oy / od) * swirl;
+      const vy = cv[1] * 1.8 - 5 + Math.cos(t * 0.12 + i * 0.7) * 8 + gv2[1] * 0.85 + (ox / od) * swirl;
       mx[i] += vx * dt; my[i] += vy * dt;
-      svxM[i] = svxM[i] * 0.8 + vx * 0.2; svyM[i] = svyM[i] * 0.8 + vy * 0.2;
-      // Torus wrap keeps continuous cosmic circulation
+      svxM[i] = svxM[i] * Math.pow(0.85, d) + vx * (1 - Math.pow(0.85, d));
+      svyM[i] = svyM[i] * Math.pow(0.85, d) + vy * (1 - Math.pow(0.85, d));
       const pad = msz[i] * 1.4;
       if (mx[i] < -pad) mx[i] = W + pad; if (mx[i] > W + pad) mx[i] = -pad;
       if (my[i] < -pad) my[i] = H + pad; if (my[i] > H + pad) my[i] = -pad;
     }
 
-    // Stardust advection
+    // Stardust: always levitating & drifting in curl currents (even with mouse completely still)
+    const kSmooth = 1 - Math.pow(0.90, d);
     for (let i = 0; i < S_N; i++) {
       const x = sx[i], y = sy[i];
       const cv = curlVel(x, y, t);
       const gv2 = sampleGrid(x, y);
       const ox = x - lcx, oy = y - lcy, od = Math.hypot(ox, oy) + 1;
       const band = Math.exp(-od / (lrx * 2.2));
-      const swirl = band * 16;
-      // Inward gentle confinement far out so galaxy stays centered around flower
-      const conf = od > lrx * 3.4 ? (od - lrx * 3.4) * 0.06 : 0;
-      const vx = cv[0] * 0.55 + gv2[0] * 62 + (-oy / od) * swirl - (ox / od) * conf;
-      const vy = cv[1] * 0.55 + gv2[1] * 62 + (ox / od) * swirl - (oy / od) * conf;
-      svx[i] = svx[i] * 0.78 + vx * 0.22;
-      svy[i] = svy[i] * 0.78 + vy * 0.22;
-      sx[i] += svx[i] * dt * 2.4; sy[i] += svy[i] * dt * 2.4;
+      const swirl = band * 26;
+      const conf = od > lrx * 3.5 ? (od - lrx * 3.5) * 0.45 : 0;
+      // Buoyant levitation bob per particle (~16-24 px/s) + curl flow (~50-80 px/s) + pointer fluid wake
+      const floatX = Math.sin(t * 0.95 + sph[i]) * 18 + Math.cos(t * 0.52 + sph[i] * 1.7) * 10;
+      const floatY = -18 - Math.cos(t * 0.85 + sph[i] * 1.2) * 14 + Math.sin(t * 0.4 + sph[i]) * 8;
+      const tvx = cv[0] * 5.2 + floatX + gv2[0] * 1.05 + (-oy / od) * swirl - (ox / od) * conf;
+      const tvy = cv[1] * 5.2 + floatY + gv2[1] * 1.05 + (ox / od) * swirl - (oy / od) * conf;
+      svx[i] += (tvx - svx[i]) * kSmooth;
+      svy[i] += (tvy - svy[i]) * kSmooth;
+      sx[i] += svx[i] * dt; sy[i] += svy[i] * dt;
       if (sx[i] < -20) sx[i] = W + 16; if (sx[i] > W + 20) sx[i] = -16;
       if (sy[i] < -20) sy[i] = H + 16; if (sy[i] > H + 20) sy[i] = -16;
     }
@@ -285,7 +292,7 @@
     for (let c = 0; c < 5; c++) {
       ctx.beginPath();
       for (let i = c; i < S_N; i += 5) {
-        const tx = sx[i] - Math.max(-5, Math.min(5, svx[i] * 0.04)), ty = sy[i] - Math.max(-5, Math.min(5, svy[i] * 0.04));
+        const tx = sx[i] - Math.max(-13, Math.min(13, svx[i] * 0.045)), ty = sy[i] - Math.max(-13, Math.min(13, svy[i] * 0.045));
         ctx.moveTo(tx, ty);
         ctx.lineTo(sx[i] + 0.4, sy[i] + 0.4);
       }
@@ -344,7 +351,7 @@
       canvas.style.display = 'block';
       lilyCenter();
       // Settle fluid currents briefly so stardust spiral is lush on first paint
-      for (let k = 0; k < 45; k++) { clock += 0.016; stepSim(0.016); }
+      for (let k = 0; k < 50; k++) { clock += 0.03; stepSim(0.03); }
       start();
     } else {
       mistCanvas.style.display = 'none';
