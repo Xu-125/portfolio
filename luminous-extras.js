@@ -320,3 +320,15 @@
   lastT = performance.now();
   raf = requestAnimationFrame(tick);
 })();
+
+/* Sync hero résumé CTA label with page language */
+(() => {
+  function syncResumeLabel() {
+    const el = document.getElementById('heroResumeLabel');
+    if (!el) return;
+    el.textContent = document.documentElement.lang === 'en' ? 'View my résumé' : '查看我的个人简历';
+  }
+  syncResumeLabel();
+  new MutationObserver(syncResumeLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.getElementById('lang')?.addEventListener('click', () => setTimeout(syncResumeLabel, 60));
+})();

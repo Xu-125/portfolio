@@ -18,13 +18,11 @@
   wrap.id = 'exp3dWrap';
   wrap.innerHTML = `
     <div class="t3-scroll"><div class="t3-track"></div></div>
-    <p class="t3-hint"></p>
   `;
   rail.insertAdjacentElement('afterend', wrap);
 
   const scroller = $('.t3-scroll', wrap);
   const track = $('.t3-track', wrap);
-  const hint = $('.t3-hint', wrap);
   let curIdx = 0;
 
   const meta = [
@@ -102,10 +100,7 @@
         </div>
       </div>`;
     }).join('');
-    const narrow = window.innerWidth <= 600;
-    hint.textContent = narrow
-      ? (en ? 'Swipe · Tap a card to flip for details' : '左右滑动浏览 · 点击卡片翻转查看职责')
-      : (en ? 'Drag or use arrows to explore · Hover for depth · Click a card to flip' : '左右拖动或使用箭头浏览 · 悬停感受立体层次 · 点击卡片翻转详情');
+
 
     $$('.t3-card', track).forEach(card => {
       card.addEventListener('pointermove', e => {

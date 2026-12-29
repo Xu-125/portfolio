@@ -2343,3 +2343,55 @@ html, body { overflow-x: clip !important; }
   z-index: 1 !important;
 }
 #portfolio .hero-space > .wrap { position: relative; z-index: 2 !important; }
+
+/* Content update: visible lane intro notes, resume CTA, no experience hint line */
+#portfolio .lane-sec-desc {
+  margin: 4px 0 12px !important;
+  max-width: 840px;
+  font-size: 14.5px !important;
+  line-height: 1.82 !important;
+  color: #5a5170 !important;
+  letter-spacing: 0.01em;
+}
+#portfolio .lane-sec-desc b {
+  color: #3d2f86 !important;
+  font-weight: 600 !important;
+}
+#portfolio .t3-wrap { margin-top: 10px !important; }
+
+#portfolio .hero-actions .resume-cta {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(246,241,255,.92)) !important;
+  border: 1px solid rgba(112, 84, 190, 0.48) !important;
+  border-radius: 999px !important;
+  padding: 13px 20px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #3d2c87 !important;
+  text-decoration: none !important;
+  box-shadow: 0 12px 26px -16px rgba(80, 52, 150, 0.32) !important;
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+#portfolio .hero-actions .resume-cta:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(96, 68, 184, 0.78) !important;
+  box-shadow: 0 16px 30px -16px rgba(80, 52, 150, 0.42) !important;
+}
+#portfolio .resume-pdf-tag {
+  display: inline-block;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.4;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #5b3fa8 !important;
+  color: #ffffff !important;
+}
+@media (max-width: 600px) {
+  #portfolio .hero-actions .resume-cta { padding: 11px 16px !important; font-size: 12.5px !important; }
+  #portfolio .lane-sec-desc { font-size: 13.5px !important; line-height: 1.75 !important; }
+}
