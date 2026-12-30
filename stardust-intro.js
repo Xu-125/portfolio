@@ -68,7 +68,7 @@
         tv[k] = (gv[k] * 0.78 + lv * 0.22) * Math.pow(0.955, d);
       }
     }
-    for (let k = 0; k < gu.length; k++) { gu[k] = Math.max(-20, Math.min(20, tu[k])); gv[k] = Math.max(-20, Math.min(20, tv[k])); }
+    for (let k = 0; k < gu.length; k++) { gu[k] = Math.max(-420, Math.min(420, tu[k])); gv[k] = Math.max(-420, Math.min(420, tv[k])); }
   }
 
   function sampleGrid(x, y) {
@@ -153,7 +153,9 @@
 
   function resize() {
     const r = intro.getBoundingClientRect();
-    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    const newW = Math.max(1, Math.round(r.width)), newH = Math.max(1, Math.round(r.height));
+    const oldW = W, oldH = H;
+    W = newW; H = newH;
     const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     for (const c of [mistCanvas, canvas]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -162,9 +164,14 @@
     buf.width = BW; buf.height = BH;
     bctx.setTransform(BW / W, 0, 0, BH / H, 0, 0);
     lilyCenter();
-    seedClouds();
+    if (!window.__sdSeeded) {
+      seedClouds(); window.__sdSeeded = true;
+    } else {
+      const fx = W / Math.max(1, oldW), fy = H / Math.max(1, oldH);
+      for (let i = 0; i < S_N; i++) { sx[i] *= fx; sy[i] *= fy; }
+      for (let i = 0; i < M_N; i++) { mx[i] *= fx; my[i] *= fy; }
+    }
     staticDrawn = false;
-    if (paused() && visible()) drawStatic();
   }
 
   const mouse = { x: -999, y: -999, vx: 0, vy: 0, active: false, lastT: 0 };
@@ -338,7 +345,7 @@
       for (let i = c; i < S_N; i += 5) {
         const r = ssz[i] * 0.82;
         ctx.moveTo(sx[i] + r, sy[i]);
-        ctx.arc(sx[i], sy[i], r, 0, 6.2832);
+        ctx.rect(sx[i] - r, sy[i] - r, r * 1.8, r * 1.8);
       }
       ctx.fillStyle = `rgba(${starRgb[c]},0.78)`;
       ctx.fill();
@@ -372,45 +379,45 @@
     rafId = requestAnimationFrame(frame);
   }
 
-  function visible() { return canvas.style.display !== 'none'; }
+  function visible() { return !intro.hidden; }
 
   function setActive(on) {
     if (on) {
-      intro.classList.remove('es-particle-stage');
-      intro.style.removeProperty('--mp-lily-op');
       mistCanvas.style.display = 'block';
       canvas.style.display = 'block';
       lilyCenter();
-      // Settle fluid currents briefly so stardust spiral is lush on first paint
-      for (let k = 0; k < 50; k++) { clock += 0.03; stepSim(0.03); }
-      start();
-    } else {
-      mistCanvas.style.display = 'none';
-      canvas.style.display = 'none';
-      running = false; staticDrawn = false;
+      if (!running) {
+        running = true;
+        if (!paused()) { clock += 0.016; stepSim(0.016); }
+        render();
+        lastT = 0;
+        if (!paused()) rafId = requestAnimationFrame(frame);
+      }
+    } else if (running) {
+      running = false;
       cancelAnimationFrame(rafId);
     }
   }
 
   function isOpeningReady() {
-    return !intro.hidden && (!intro.dataset.stage || intro.dataset.stage === 'closed') && !intro.classList.contains('flower-opening');
+    return !intro.hidden;
   }
 
+  let syncRaf = 0;
   function sync() {
-    if (isOpeningReady()) {
-      if (!running) setActive(true);
-      else if (paused()) drawStatic();
-    } else if (running || visible()) {
-      setActive(false);
-    }
+    if (syncRaf) return;
+    syncRaf = requestAnimationFrame(() => {
+      syncRaf = 0;
+      const want = !intro.hidden;
+      if (want && !running) setActive(true);
+      else if (!want && running) setActive(false);
+    });
   }
 
-  new MutationObserver(sync).observe(intro, { attributes: true, attributeFilter: ['data-stage', 'hidden', 'class'] });
-  new MutationObserver(() => { if (isOpeningReady()) sync(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(intro, { attributes: true, attributeFilter: ['hidden'] });
   const motionBtn = document.getElementById('flowerMotion');
-  if (motionBtn) motionBtn.addEventListener('click', () => setTimeout(sync, 40));
-  if (reducedMq.addEventListener) reducedMq.addEventListener('change', sync);
-  window.addEventListener('resize', () => resize(), { passive: true });
+  if (motionBtn) motionBtn.addEventListener('click', () => setTimeout(() => { if (paused()) { running = false; cancelAnimationFrame(rafId); drawStatic(); } else if (!running && !intro.hidden) setActive(true); }, 40));
+  if (reducedMq.addEventListener) reducedMq.addEventListener('change', () => { running = false; cancelAnimationFrame(rafId); setActive(true); });
 
   window.__stardustDebug = {
     getFrames: () => frameCount,

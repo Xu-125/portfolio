@@ -2979,3 +2979,17 @@ body {
   color: #361b96 !important;
 }
 #portfolio .intro .bel-lead { margin-top: 0 !important; }
+
+/* ================= Richer, clearly visible flowing pastel gradient ================= */
+html { background: #f6f0ff !important; }
+body {
+  background-color: #f5eeff !important;
+  background-image:
+    radial-gradient(75vw 65vw at 6% 4%, rgba(158, 120, 250, 0.46), rgba(158, 120, 250, 0) 68%),
+    radial-gradient(70vw 60vw at 96% 10%, rgba(255, 132, 192, 0.42), rgba(255, 132, 192, 0) 70%),
+    radial-gradient(65vw 60vw at 18% 88%, rgba(255, 184, 136, 0.32), rgba(255, 184, 136, 0) 72%),
+    radial-gradient(80vw 70vw at 92% 92%, rgba(104, 178, 255, 0.40), rgba(104, 178, 255, 0) 72%),
+    linear-gradient(135deg, #ede3ff 0%, #f5e4ff 22%, #ffe2f0 44%, #fff0e6 64%, #e2f0ff 84%, #ebe4ff 100%) !important;
+  background-attachment: fixed !important;
+}
+.is-still body, .is-still .bel-hl-link { transition: none !important; }

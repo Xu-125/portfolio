@@ -978,6 +978,11 @@ function boot() {
     if (!off) t += dt;
 
     if (mode === 'intro') {
+      if (intro.dataset.nebulaPainted === '1') {
+        const szKey = canvas.width + 'x' + canvas.height;
+        if (intro.dataset.nebulaSize === szKey) { last = now; return; }
+        delete intro.dataset.nebulaPainted;
+      }
       smoothPtr.lerp(ptr, 0.06);
       nebulaMat.uniforms.uTime.value = t;
       nebulaMat.uniforms.uMouse.value.copy(smoothPtr);
@@ -1015,6 +1020,7 @@ function boot() {
       if (intro.dataset.nebulaPainted !== '1') {
         composer.render();
         intro.dataset.nebulaPainted = '1';
+        intro.dataset.nebulaSize = canvas.width + 'x' + canvas.height;
       }
     } else {
       // Hero mode: only render while hero is inside viewport
