@@ -3058,3 +3058,49 @@ body {
   color: #7e35d8 !important;
   text-decoration-color: rgba(126, 53, 216, 0.85) !important;
 }
+
+/* ================= Harmonious purple / light-lilac / light-pink background & sampled gradient text ================= */
+html { background: #f2ecfa !important; }
+body {
+  background-color: #f2ecfa !important;
+  background-image:
+    radial-gradient(78vw 68vw at 8% 4%, rgba(178, 148, 232, 0.28), rgba(178, 148, 232, 0) 70%),
+    radial-gradient(72vw 64vw at 96% 10%, rgba(246, 188, 216, 0.30), rgba(246, 188, 216, 0) 72%),
+    radial-gradient(76vw 68vw at 16% 92%, rgba(196, 172, 238, 0.24), rgba(196, 172, 238, 0) 72%),
+    radial-gradient(80vw 72vw at 88% 92%, rgba(240, 192, 222, 0.22), rgba(240, 192, 222, 0) 72%),
+    linear-gradient(135deg, #f5f0fc 0%, #ece3f9 32%, #f0e9f8 62%, #faeef6 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Reference-sampled gradient text (berry purple -> violet -> indigo blue), box-free */
+#portfolio .intro .bel-lead b,
+#portfolio .intro .hl,
+#portfolio .intro b.hl,
+#portfolio .intro .c-grape,
+#portfolio .intro b.c-grape {
+  font-weight: 700 !important;
+  background: linear-gradient(105deg, #ab4598 0%, #824095 34%, #594599 67%, #3b52a1 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#portfolio .intro a.bel-hl-link {
+  font-weight: 700 !important;
+  color: #5a439c !important;
+  background: none !important;
+  background-image: none !important;
+  text-decoration-color: rgba(130, 64, 149, 0.30) !important;
+}
+#portfolio .intro a.bel-hl-link:hover {
+  color: #ab4598 !important;
+  text-decoration-color: rgba(171, 69, 152, 0.7) !important;
+}
+/* Keep primary button in a soft harmonious violet-lilac tone */
+#portfolio .hero-actions .primary,
+#portfolio .hero-actions .primary:hover {
+  background: linear-gradient(120deg, #8a6fe0, #a388e8, #ba96dc) !important;
+  background-size: 160% 160% !important;
+}
