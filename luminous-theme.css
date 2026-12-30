@@ -2906,3 +2906,46 @@ body {
 /* Wider breathing room on arc showcase */
 #portfolio .arc-carousel { margin: 26px -46px 0 !important; width: calc(100% + 92px) !important; }
 @media (max-width: 760px) { #portfolio .arc-carousel { margin: 22px -14px 0 !important; width: calc(100% + 28px) !important; } }
+
+/* About Me: personal AI-era belief statement */
+#portfolio .intro .bel-tags { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin: 0 0 4px !important; }
+#portfolio .intro .bel-tag {
+  font-size: 11.5px !important; font-weight: 500 !important; color: #755bc2 !important;
+  padding: 4px 11px !important; border-radius: 999px !important;
+  background: linear-gradient(120deg, rgba(236,228,255,0.92), rgba(255,234,244,0.92)) !important;
+  border: 1px solid rgba(168, 138, 225, 0.2) !important;
+}
+#portfolio .intro .bel-lead {
+  display: block !important;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif !important;
+  font-size: 22px !important; line-height: 1.68 !important; font-weight: 600 !important;
+  color: #241d3d !important; letter-spacing: 0.01em !important; margin: 2px 0 8px !important;
+}
+#portfolio .intro .bel-lead b {
+  font-weight: 600 !important;
+  background: linear-gradient(115deg, #6b4bd0, #b6609e) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important;
+}
+#portfolio .intro .bel-rows { display: block !important; }
+#portfolio .intro .bel-row {
+  display: grid !important; grid-template-columns: 104px minmax(0, 1fr) !important;
+  gap: 14px !important; align-items: start !important;
+  padding: 14px 0 !important; border-top: 1px solid rgba(136, 112, 195, 0.13) !important;
+}
+#portfolio .intro .bel-k {
+  font-size: 12.5px !important; font-weight: 600 !important; color: #765bb8 !important;
+  line-height: 1.95 !important; letter-spacing: 0.02em !important;
+}
+#portfolio .intro .bel-v {
+  font-size: 14px !important; line-height: 1.92 !important; color: #4f4766 !important;
+  font-weight: 400 !important; text-align: left !important;
+}
+#portfolio .intro .bel-v b { font-weight: 600 !important; color: #342a54 !important; }
+#portfolio .intro .bel-v .intro-link { color: #5b3fd1 !important; }
+#portfolio .intro > .intro-jump { margin-top: 6px !important; }
+
+@media (max-width: 650px) {
+  #portfolio .intro .bel-lead { font-size: 19px !important; line-height: 1.65 !important; }
+  #portfolio .intro .bel-row { grid-template-columns: 1fr !important; gap: 4px !important; padding: 12px 0 !important; }
+}
