@@ -2953,3 +2953,29 @@ body {
 /* Slightly wider label column for punchier belief labels */
 #portfolio .intro .bel-row { grid-template-columns: 116px minmax(0, 1fr) !important; }
 @media (max-width: 650px) { #portfolio .intro .bel-row { grid-template-columns: 1fr !important; } }
+
+/* Inline highlighter marks and highlighted jump links in belief statement */
+#portfolio .intro .hl {
+  font-weight: 600 !important;
+  color: #4b2da8 !important;
+  padding: 0 2px !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, rgba(228,214,255,0) 30%, rgba(218,198,255,0.58) 100%) !important;
+}
+#portfolio .intro a.bel-hl-link {
+  font-weight: 600 !important;
+  color: #4b2da8 !important;
+  text-decoration: none !important;
+  padding: 1px 5px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(120deg, rgba(234,224,255,0.95), rgba(255,232,244,0.95)) !important;
+  border: 1px solid rgba(168, 138, 228, 0.28) !important;
+  transition: background .25s ease, border-color .25s ease, color .25s ease !important;
+  white-space: nowrap !important;
+}
+#portfolio .intro a.bel-hl-link:hover {
+  background: linear-gradient(120deg, #e2d4ff, #ffdcec) !important;
+  border-color: rgba(138, 102, 216, 0.5) !important;
+  color: #361b96 !important;
+}
+#portfolio .intro .bel-lead { margin-top: 0 !important; }
