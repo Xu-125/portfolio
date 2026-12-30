@@ -3151,3 +3151,4 @@ body {
     linear-gradient(125deg, #f7f3fd 0%, #eee7fa 30%, #f3eefb 56%, #ebe4f8 82%, #f5f1fc 100%) !important;
   background-attachment: fixed !important;
 }
+#portfolio .intro a.bel-hl-link { white-space: nowrap !important; }
