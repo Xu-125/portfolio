@@ -3153,3 +3153,20 @@ body {
 }
 #portfolio .intro a.bel-hl-link { white-space: nowrap !important; }
 #portfolio .intro .hl, #portfolio .intro .c-grape { white-space: nowrap !important; }
+
+
+/* About hierarchy: judgment lead is dominant, supporting detail smaller & quieter */
+#portfolio .intro .bel-lead {
+  font-size: 25.5px !important;
+  line-height: 1.62 !important;
+  font-weight: 600 !important;
+  margin: 0 0 16px !important;
+  color: #231c3b !important;
+}
+#portfolio .intro .bel-lead b { font-weight: 700 !important; }
+#portfolio .intro .bel-row { padding: 11px 0 !important; }
+#portfolio .intro .bel-k { font-size: 12px !important; color: #8671b5 !important; }
+#portfolio .intro .bel-v { font-size: 13.5px !important; line-height: 1.88 !important; color: #554d6d !important; }
+@media (max-width: 650px) {
+  #portfolio .intro .bel-lead { font-size: 21px !important; line-height: 1.6 !important; margin-bottom: 12px !important; }
+}
