@@ -168,9 +168,11 @@
   }
 
   const mouse = { x: -999, y: -999, vx: 0, vy: 0, active: false, lastT: 0 };
-  intro.addEventListener('pointermove', e => {
+  window.addEventListener('pointermove', e => {
+    if (intro.hidden) return;
     const r = intro.getBoundingClientRect();
     const nx = e.clientX - r.left, ny = e.clientY - r.top;
+    if (nx < -40 || ny < -40 || nx > r.width + 40 || ny > r.height + 40) { mouse.active = false; return; }
     const now = performance.now();
     const dtEv = mouse.lastT ? Math.max(0.006, Math.min(0.05, (now - mouse.lastT) / 1000)) : 0.0167;
     if (mouse.active) {
@@ -178,7 +180,7 @@
       const ivy = Math.max(-1400, Math.min(1400, (ny - mouse.y) / dtEv));
       mouse.vx = mouse.vx * 0.35 + ivx * 0.65;
       mouse.vy = mouse.vy * 0.35 + ivy * 0.65;
-      splat(nx, ny, mouse.vx * 0.34, mouse.vy * 0.34, 2.6);
+      splat(nx, ny, mouse.vx * 0.45, mouse.vy * 0.45, 3.2);
     }
     mouse.x = nx; mouse.y = ny; mouse.lastT = now; mouse.active = true;
   }, { passive: true });
@@ -189,7 +191,14 @@
     // Radial shockwave ring impulse into fluid field
     for (let k = 0; k < 48; k++) {
       const a = (k / 48) * Math.PI * 2;
-      splat(px + Math.cos(a) * 70, py + Math.sin(a) * 70, Math.cos(a) * 18, Math.sin(a) * 18, 1.6);
+      splat(px + Math.cos(a) * 70, py + Math.sin(a) * 70, Math.cos(a) * 24, Math.sin(a) * 24, 1.8);
+    }
+    for (let i = 0; i < S_N; i++) {
+      const dx = sx[i] - px, dy = sy[i] - py, dd = Math.hypot(dx, dy) + 0.1;
+      if (dd < 300) {
+        const imp = (1 - dd / 300) * 1150;
+        svx[i] += (dx / dd) * imp; svy[i] += (dy / dd) * imp;
+      }
     }
   }, { passive: true });
 
@@ -239,9 +248,14 @@
     stepGrid(d);
     // Clamp & frame-rate-independent grid decay in px/s
     for (let k = 0; k < gu.length; k++) {
-      gu[k] = Math.max(-340, Math.min(340, gu[k] * Math.pow(0.945, d)));
-      gv[k] = Math.max(-340, Math.min(340, gv[k] * Math.pow(0.945, d)));
+      gu[k] = Math.max(-420, Math.min(420, gu[k] * Math.pow(0.962, d)));
+      gv[k] = Math.max(-420, Math.min(420, gv[k] * Math.pow(0.962, d)));
     }
+    const mAge = mouse.active ? (performance.now() - mouse.lastT) / 1000 : 99;
+    const mLive = Math.max(0, 1 - mAge / 0.42);
+    const mCurVx = Math.max(-1700, Math.min(1700, mouse.vx)) * mLive;
+    const mCurVy = Math.max(-1700, Math.min(1700, mouse.vy)) * mLive;
+    const R_PART = 195;
 
     // Nebula gas: continuous autonomous drift + fluid pointer wakes
     for (let i = 0; i < M_N; i++) {
@@ -250,8 +264,13 @@
       const gv2 = sampleGrid(x, y);
       const ox = x - lcx, oy = y - lcy, od = Math.hypot(ox, oy) + 1;
       const swirl = Math.exp(-od / (lrx * 1.7)) * 16;
-      const vx = cv[0] * 1.8 + Math.sin(t * 0.14 + i) * 9 + gv2[0] * 0.85 + (-oy / od) * swirl;
-      const vy = cv[1] * 1.8 - 5 + Math.cos(t * 0.12 + i * 0.7) * 8 + gv2[1] * 0.85 + (ox / od) * swirl;
+      let mpvx = 0, mpvy = 0;
+      if (mLive > 0.01) {
+        const mdx = x - mouse.x, mdy = y - mouse.y, md = Math.hypot(mdx, mdy) + 0.1, MR = 240;
+        if (md < MR) { const f = 1 - md / MR; mpvx = (mdx / md) * f * f * 130 * mLive; mpvy = (mdy / md) * f * f * 130 * mLive; }
+      }
+      const vx = cv[0] * 1.8 + Math.sin(t * 0.14 + i) * 9 + gv2[0] * 0.9 + (-oy / od) * swirl + mpvx;
+      const vy = cv[1] * 1.8 - 5 + Math.cos(t * 0.12 + i * 0.7) * 8 + gv2[1] * 0.9 + (ox / od) * swirl + mpvy;
       mx[i] += vx * dt; my[i] += vy * dt;
       svxM[i] = svxM[i] * Math.pow(0.85, d) + vx * (1 - Math.pow(0.85, d));
       svyM[i] = svyM[i] * Math.pow(0.85, d) + vy * (1 - Math.pow(0.85, d));
@@ -260,8 +279,8 @@
       if (my[i] < -pad) my[i] = H + pad; if (my[i] > H + pad) my[i] = -pad;
     }
 
-    // Stardust: always levitating & drifting in curl currents (even with mouse completely still)
-    const kSmooth = 1 - Math.pow(0.90, d);
+    // Stardust: always levitating & drifting; strong local "parting" field under cursor
+    const kAmb = 1 - Math.pow(0.91, d), kPart = 1 - Math.pow(0.80, d);
     for (let i = 0; i < S_N; i++) {
       const x = sx[i], y = sy[i];
       const cv = curlVel(x, y, t);
@@ -270,13 +289,25 @@
       const band = Math.exp(-od / (lrx * 2.2));
       const swirl = band * 26;
       const conf = od > lrx * 3.5 ? (od - lrx * 3.5) * 0.45 : 0;
-      // Buoyant levitation bob per particle (~16-24 px/s) + curl flow (~50-80 px/s) + pointer fluid wake
       const floatX = Math.sin(t * 0.95 + sph[i]) * 18 + Math.cos(t * 0.52 + sph[i] * 1.7) * 10;
       const floatY = -18 - Math.cos(t * 0.85 + sph[i] * 1.2) * 14 + Math.sin(t * 0.4 + sph[i]) * 8;
-      const tvx = cv[0] * 5.2 + floatX + gv2[0] * 1.05 + (-oy / od) * swirl - (ox / od) * conf;
-      const tvy = cv[1] * 5.2 + floatY + gv2[1] * 1.05 + (ox / od) * swirl - (oy / od) * conf;
-      svx[i] += (tvx - svx[i]) * kSmooth;
-      svy[i] += (tvy - svy[i]) * kSmooth;
+      let pvx = 0, pvy = 0, inField = false;
+      if (mLive > 0.005) {
+        const mdx = x - mouse.x, mdy = y - mouse.y, md = Math.hypot(mdx, mdy) + 0.1;
+        if (md < R_PART) {
+          inField = true;
+          const f = 1 - md / R_PART;
+          const push = Math.pow(f, 1.35) * 820 * mLive;
+          const eddy = f * 115 * mLive;
+          pvx = (mdx / md) * push + (-mdy / md) * eddy + mCurVx * 0.36 * f;
+          pvy = (mdy / md) * push + (mdx / md) * eddy + mCurVy * 0.36 * f;
+        }
+      }
+      const tvx = cv[0] * 5.2 + floatX + gv2[0] * 1.05 + (-oy / od) * swirl - (ox / od) * conf + pvx;
+      const tvy = cv[1] * 5.2 + floatY + gv2[1] * 1.05 + (ox / od) * swirl - (oy / od) * conf + pvy;
+      const ks = inField ? kPart : kAmb;
+      svx[i] += (tvx - svx[i]) * ks;
+      svy[i] += (tvy - svy[i]) * ks;
       sx[i] += svx[i] * dt; sy[i] += svy[i] * dt;
       if (sx[i] < -20) sx[i] = W + 16; if (sx[i] > W + 20) sx[i] = -16;
       if (sy[i] < -20) sy[i] = H + 16; if (sy[i] > H + 20) sy[i] = -16;
@@ -384,7 +415,8 @@
   window.__stardustDebug = {
     getFrames: () => frameCount,
     particleCount: S_N + M_N,
-    sample: () => Array.from({ length: 40 }, (_, k) => [Math.round(sx[k]), Math.round(sy[k])])
+    sample: () => Array.from({ length: 40 }, (_, k) => [Math.round(sx[k]), Math.round(sy[k])]),
+    countNear: (cx, cy, r) => { let n = 0; for (let i = 0; i < S_N; i++) if (Math.hypot(sx[i] - cx, sy[i] - cy) <= r) n++; return n; }
   };
   resize();
   setActive(true);

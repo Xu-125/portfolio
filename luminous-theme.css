@@ -2436,3 +2436,184 @@ html, body { overflow-x: clip !important; }
 @media (max-width: 600px) {
   #portfolio .hero-actions .resume-cta { padding: 11px 15px !important; font-size: 12px !important; }
 }
+
+/* ================= Storytelling & airy gradient polish ================= */
+html { background: #fdfcff !important; }
+body {
+  background-color: #fcfaff !important;
+  background-image:
+    radial-gradient(85vw 75vw at 4% -8%, rgba(188, 158, 246, 0.28), rgba(188, 158, 246, 0) 68%),
+    radial-gradient(78vw 70vw at 97% 5%, rgba(255, 188, 216, 0.25), rgba(255, 188, 216, 0) 70%),
+    radial-gradient(80vw 65vw at 48% 104%, rgba(168, 202, 252, 0.22), rgba(168, 202, 252, 0) 72%),
+    linear-gradient(130deg, #fefdff 0%, #f8f4ff 28%, #fff6fb 58%, #f3f8ff 86%, #fcf9ff 100%) !important;
+  background-attachment: fixed !important;
+}
+.photo-bubbles, .photo-bubble { display: none !important; }
+
+/* Softer gradient buttons instead of heavy solid purple */
+#portfolio .hero-actions .primary {
+  background: linear-gradient(120deg, #7f66d8 0%, #a985e6 50%, #d88ec4 100%) !important;
+  background-size: 160% 160% !important;
+  color: #ffffff !important;
+  box-shadow: 0 18px 34px -16px rgba(134, 98, 210, 0.48), inset 0 1px 0 rgba(255,255,255,0.32) !important;
+  animation: btn-sheen 9s ease-in-out infinite alternate !important;
+}
+#portfolio .hero-actions .primary:hover {
+  background: linear-gradient(120deg, #7358d2 0%, #9d77e3 50%, #d17fbd 100%) !important;
+  background-size: 160% 160% !important;
+  box-shadow: 0 22px 40px -16px rgba(128, 90, 206, 0.55), inset 0 1px 0 rgba(255,255,255,0.4) !important;
+}
+@keyframes btn-sheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+#caseDialog .cd-links .solid, #caseDialog .solid, #portfolio .solid {
+  background: linear-gradient(120deg, #8268da, #b07cd8 60%, #cf8ec3) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: 0 12px 24px -14px rgba(128, 92, 206, 0.45) !important;
+}
+#portfolio .t3-case-btn:not(.t3-alt) {
+  background: linear-gradient(120deg, rgba(238, 230, 255, 0.95), rgba(255, 234, 245, 0.95)) !important;
+  color: #5b45a0 !important;
+  border: 1px solid rgba(158, 130, 222, 0.3) !important;
+}
+#portfolio .t3-case-btn:not(.t3-alt):hover {
+  background: linear-gradient(120deg, rgba(228, 217, 255, 1), rgba(255, 224, 240, 1)) !important;
+  color: #47328e !important;
+}
+#portfolio .t3-case-btn.t3-alt {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #5b4d80 !important;
+  border: 1px solid rgba(158, 130, 222, 0.24) !important;
+}
+#portfolio .filter[aria-pressed=true] {
+  background: linear-gradient(120deg, #8268da, #b987d4) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+#portfolio .petal-cover-open {
+  background: linear-gradient(120deg, #8b72dc, #c28ad2) !important;
+  color: #fff !important;
+}
+
+/* Story lane headers & descriptions */
+#portfolio .lane-sec-head { flex-wrap: wrap !important; row-gap: 6px !important; }
+#portfolio .lane-tagline { color: #8d7da8 !important; font-size: 13px !important; }
+#portfolio .lane-sec-desc {
+  font-size: 14px !important;
+  line-height: 1.9 !important;
+  color: #675f7d !important;
+  max-width: 860px !important;
+  margin: 6px 0 4px !important;
+}
+#portfolio .lane-sec-desc b {
+  color: #574399 !important;
+  font-weight: 600 !important;
+}
+
+/* 3D lane cards: full-bleed 16:10 covers + work description + proof stat */
+#portfolio .lane-wheel .cf3d-item {
+  width: 296px !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+}
+#portfolio .lane-wheel .cf3d-cover {
+  aspect-ratio: 16/10 !important;
+  background: #f7f3fc !important;
+}
+#portfolio .lane-wheel .cf3d-cover img { object-fit: contain !important; }
+#portfolio .lane-wheel .cf3d-meta {
+  padding: 13px 16px 15px !important;
+  position: relative !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfbff 100%) !important;
+}
+#portfolio .lane-wheel .cf3d-meta i { font-size: 10px !important; letter-spacing: 0.12em !important; color: #9480c4 !important; }
+#portfolio .lane-wheel .cf3d-meta b {
+  font-size: 15.5px !important; font-weight: 600 !important; color: #28213f !important;
+  margin-top: 5px !important; line-height: 1.35 !important; padding-right: 22px !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+#portfolio .cf3d-desc {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+  font-size: 12px !important;
+  line-height: 1.62 !important;
+  color: #6d6482 !important;
+  margin-top: 7px !important;
+  min-height: 39px !important;
+}
+#portfolio .cf3d-stat {
+  display: block !important;
+  font-size: 11px !important;
+  color: #8468c2 !important;
+  margin-top: 9px !important;
+  padding-right: 30px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#portfolio .lane-wheel .cf3d-go {
+  top: auto !important; bottom: 11px !important; right: 12px !important;
+  width: 25px !important; height: 25px !important;
+  background: linear-gradient(135deg, rgba(238, 230, 255, 0.96), rgba(255, 234, 245, 0.96)) !important;
+  border: 1px solid rgba(172, 146, 226, 0.3) !important;
+  color: #6b52b8 !important;
+}
+
+/* Film cards with individual story descriptions */
+#portfolio .film-meta .film-desc {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  color: #6e6582 !important;
+  margin-top: 6px !important;
+  min-height: 38px !important;
+}
+
+@media (max-width: 760px) {
+  #portfolio .lane-wheel .cf3d-item { width: 82% !important; max-width: 320px !important; }
+  #portfolio .cf3d-desc { font-size: 12.5px !important; }
+  #portfolio .lane-sec-desc { font-size: 13.5px !important; line-height: 1.8 !important; }
+}
+
+/* Modal & wheel layout final polish */
+#caseDialog #cdTitle {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  clip: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  margin: 2px 0 8px !important;
+  font-size: 24px !important;
+  line-height: 1.38 !important;
+  font-weight: 600 !important;
+  color: #241d3d !important;
+}
+#caseDialog .cd-copy { padding: 30px 30px 28px 28px !important; }
+#caseDialog .cd-media { flex: 1 1 52% !important; width: 52% !important; max-width: 52% !important; }
+#caseDialog .cd-copy { flex: 1 1 48% !important; width: 48% !important; max-width: 48% !important; }
+#caseDialog .cd-facts div { grid-template-columns: 76px minmax(0, 1fr) !important; gap: 14px !important; }
+#caseDialog .cd-facts dt { white-space: nowrap !important; font-size: 11.5px !important; letter-spacing: 0.08em !important; color: #8d7db5 !important; }
+#caseDialog .cd-facts dd { font-size: 12.8px !important; line-height: 1.85 !important; color: #463f5c !important; }
+#caseDialog .cd-value { font-size: 13.5px !important; line-height: 1.9 !important; color: #554b6e !important; }
+
+#portfolio .lane-wheel.cf3d, #portfolio .cf3d.lane-wheel {
+  height: 356px !important;
+  margin-top: 20px !important;
+}
+@media (max-width: 760px) {
+  #portfolio .lane-wheel.cf3d, #portfolio .cf3d.lane-wheel {
+    height: auto !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #caseDialog .cd-media { flex: none !important; width: 100% !important; max-width: 100% !important; }
+  #caseDialog .cd-copy { flex: none !important; width: 100% !important; max-width: 100% !important; padding: 22px 20px !important; }
+}

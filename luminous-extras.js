@@ -24,11 +24,6 @@
   const avatarBtn = $('#portrait');
   if (photoBlock && avatarBtn) {
     photoBlock.style.position = 'relative';
-    const bubbles = document.createElement('div');
-    bubbles.className = 'photo-bubbles';
-    bubbles.setAttribute('aria-hidden', 'true');
-    bubbles.innerHTML = '<span class="photo-bubble b1"></span><span class="photo-bubble b2"></span><span class="photo-bubble b3"></span><span class="photo-bubble b4"></span>';
-    photoBlock.appendChild(bubbles);
 
     photoBlock.addEventListener('pointermove', e => {
       if (motionPaused() || e.pointerType === 'touch') return;
@@ -237,7 +232,7 @@
     x.fillStyle = g; x.fillRect(0,0,32,32);
     return c;
   });
-  const N = 64;
+  const N = 56;
   const px = new Float32Array(N), py = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), ph = new Float32Array(N);
   for (let i = 0; i < N; i++) ph[i] = Math.random() * 30;
 
@@ -313,10 +308,47 @@
     }
     if (!drawIt) return;
     ctx.clearRect(0, 0, W, H);
+    const starCols = ['168,134,232', '228,142,184', '112,172,222', '214,172,96'];
+    const petalCols = [['#f8c8dc', '#e49abb'], ['#d7c2f7', '#a98be2'], ['#c6e2f7', '#8cbbe6']];
     for (let i = 0; i < N; i++) {
-      const s = (i % 5 === 0 ? 16 : 11);
-      ctx.globalAlpha = i % 5 === 0 ? 0.34 : 0.24;
-      ctx.drawImage(glowSprites[i % 4], px[i] - s, py[i] - s, s*2, s*2);
+      const phv = ph[i];
+      if (i < 44) {
+        // Crisp 4-point starlight glint (no fuzzy blobs)
+        const tw = 0.5 + 0.5 * Math.sin(clock * 1.7 + phv * 4);
+        const outer = 3.2 + (i % 4) * 0.9 + tw * 1.4;
+        const inner = outer * 0.27;
+        ctx.save();
+        ctx.translate(px[i], py[i]);
+        ctx.rotate(phv * 0.3 + clock * 0.12);
+        ctx.globalAlpha = 0.26 + tw * 0.5;
+        ctx.fillStyle = `rgba(${starCols[i % 4]},1)`;
+        ctx.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4, r = (k % 2 === 0) ? outer : inner;
+          const xx = Math.cos(a) * r, yy = Math.sin(a) * r;
+          if (k === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else {
+        // Tiny drifting petals around polaroid
+        const idx = i - 44, pal = petalCols[idx % 3];
+        const L = 11 + (idx % 4) * 2, Wp = L * 0.56;
+        ctx.save();
+        ctx.translate(px[i], py[i]);
+        ctx.rotate(clock * 0.35 + phv + Math.sin(clock * 0.8 + phv) * 0.5);
+        ctx.scale(Math.cos(clock * 1.6 + phv), 1);
+        ctx.globalAlpha = 0.72;
+        const g = ctx.createLinearGradient(0, -L * 0.5, 0, L * 0.5);
+        g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, -L * 0.5);
+        ctx.bezierCurveTo(Wp, -L * 0.22, Wp * 0.9, L * 0.32, 0, L * 0.5);
+        ctx.bezierCurveTo(-Wp * 0.9, L * 0.32, -Wp, -L * 0.22, 0, -L * 0.5);
+        ctx.fill();
+        ctx.restore();
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -357,7 +389,7 @@
   function syncResumeLabel() {
     const el = document.getElementById('heroResumeLabel');
     if (!el) return;
-    el.textContent = document.documentElement.lang === 'en' ? 'View my résumé' : '查看我的个人简历';
+    el.textContent = document.documentElement.lang === 'en' ? 'View PDF résumé' : '查看 PDF 简历';
   }
   syncResumeLabel();
   new MutationObserver(syncResumeLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
