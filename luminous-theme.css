@@ -3104,3 +3104,50 @@ body {
   background: linear-gradient(120deg, #8a6fe0, #a388e8, #ba96dc) !important;
   background-size: 160% 160% !important;
 }
+
+/* ================= Soft pearl-lilac & champagne-gold background + golden shimmer layer ================= */
+html { background: #f8f4fe !important; }
+body {
+  background-color: #f7f3fc !important;
+  background-image:
+    radial-gradient(68vw 58vw at 14% 8%, rgba(198, 176, 240, 0.30), rgba(198, 176, 240, 0) 70%),
+    radial-gradient(62vw 54vw at 86% 18%, rgba(238, 206, 136, 0.26), rgba(238, 206, 136, 0) 70%),
+    radial-gradient(68vw 60vw at 22% 88%, rgba(226, 188, 120, 0.20), rgba(226, 188, 120, 0) 72%),
+    radial-gradient(72vw 64vw at 92% 86%, rgba(206, 184, 242, 0.26), rgba(206, 184, 242, 0) 72%),
+    linear-gradient(125deg, #f8f4fe 0%, #f1eaf9 26%, #faf3e6 50%, #f4ecfa 76%, #f8f2ec 100%) !important;
+  background-attachment: fixed !important;
+}
+#goldShimmer {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+#portfolio { position: relative !important; z-index: 2 !important; }
+#flowerIntro { z-index: 60 !important; }
+
+/* Group label between belief and experience trajectory */
+#portfolio .intro .bel-group-label {
+  display: block !important;
+  font-size: 11px !important;
+  letter-spacing: 0.18em !important;
+  font-weight: 600 !important;
+  color: #9a86bd !important;
+  padding: 8px 0 0 !important;
+  margin: 2px 0 -6px !important;
+}
+
+/* Refined: pale lilac-pearl base + delicate champagne shimmer (no yellow cast) */
+html { background: #f3eefb !important; }
+body {
+  background-color: #f2ecfa !important;
+  background-image:
+    radial-gradient(72vw 62vw at 12% 6%, rgba(188, 158, 236, 0.28), rgba(188, 158, 236, 0) 72%),
+    radial-gradient(66vw 56vw at 88% 16%, rgba(236, 204, 136, 0.12), rgba(236, 204, 136, 0) 70%),
+    radial-gradient(72vw 62vw at 18% 90%, rgba(226, 192, 126, 0.09), rgba(226, 192, 126, 0) 72%),
+    radial-gradient(78vw 68vw at 92% 88%, rgba(184, 158, 236, 0.25), rgba(184, 158, 236, 0) 72%),
+    linear-gradient(125deg, #f7f3fd 0%, #eee7fa 30%, #f3eefb 56%, #ebe4f8 82%, #f5f1fc 100%) !important;
+  background-attachment: fixed !important;
+}

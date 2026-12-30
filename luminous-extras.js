@@ -422,3 +422,84 @@
   new MutationObserver(syncResumeLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.getElementById('lang')?.addEventListener('click', () => setTimeout(syncResumeLabel, 60));
 })();
+
+
+/* Soft champagne-gold shimmer dust on main page background (sparse, slow twinkle) */
+(() => {
+  const cv = document.createElement('canvas');
+  cv.id = 'goldShimmer';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, raf = 0, lastT = 0, clock = 0, cleared = true;
+  const N_STAR = 42, N_DUST = 32, N = N_STAR + N_DUST;
+  const gx = new Float32Array(N), gy = new Float32Array(N), gs = new Float32Array(N), gph = new Float32Array(N), gsp = new Float32Array(N), gvx = new Float32Array(N), gvy = new Float32Array(N), gkind = new Uint8Array(N);
+  const golds = ['212,166,82', '230,192,112', '196,152,72', '236,204,132'];
+  for (let i = 0; i < N; i++) {
+    gkind[i] = i < N_STAR ? 1 : 0;
+    gx[i] = Math.random() * 2000; gy[i] = Math.random() * 1400;
+    gs[i] = gkind[i] ? (2.4 + Math.random() * 2.6) : (0.9 + Math.random() * 0.9);
+    gph[i] = Math.random() * 40;
+    gsp[i] = 0.45 + Math.random() * 0.65;
+    gvx[i] = (Math.random() - 0.5) * 9;
+    gvy[i] = -2.5 - Math.random() * 6;
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let i = 0; i < N; i++) { gx[i] = Math.random() * W; gy[i] = Math.random() * H; }
+  }
+  function paused() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('is-still')) return true;
+    const mb = document.getElementById('motion');
+    return mb && mb.getAttribute('aria-pressed') === 'true';
+  }
+  function draw(dt) {
+    ctx.clearRect(0, 0, W, H);
+    cleared = false;
+    for (let i = 0; i < N; i++) {
+      gx[i] += gvx[i] * dt; gy[i] += gvy[i] * dt;
+      if (gx[i] < -20) gx[i] = W + 15; if (gx[i] > W + 20) gx[i] = -15;
+      if (gy[i] < -20) gy[i] = H + 15; if (gy[i] > H + 20) gy[i] = -15;
+      const wave = 0.5 + 0.5 * Math.sin(clock * gsp[i] + gph[i]);
+      const tw = Math.pow(wave, 3.2); // mostly dim, brief soft sparkle moments
+      const a = tw * (gkind[i] ? 0.78 : 0.42);
+      if (a < 0.015) continue;
+      ctx.fillStyle = `rgba(${golds[i % 4]},${a.toFixed(3)})`;
+      const s = gs[i];
+      if (gkind[i]) {
+        const r = s * (0.8 + tw * 0.4), ri = r * 0.28;
+        ctx.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const ang = k * Math.PI / 4, rr = k % 2 === 0 ? r : ri;
+          const xx = gx[i] + Math.cos(ang) * rr, yy = gy[i] + Math.sin(ang) * rr;
+          if (k === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(gx[i], gy[i], s, 0, 6.2832); ctx.fill();
+      }
+    }
+  }
+  function tick(now) {
+    raf = 0;
+    const dt = Math.min(0.05, Math.max(0.004, (now - (lastT || now)) / 1000));
+    lastT = now;
+    const intro = document.getElementById('flowerIntro');
+    const introOpen = intro && !intro.hidden;
+    if (introOpen || document.hidden || paused()) {
+      if (!cleared) { ctx.clearRect(0, 0, W, H); cleared = true; }
+      raf = requestAnimationFrame(tick);
+      return;
+    }
+    clock += dt;
+    draw(dt);
+    raf = requestAnimationFrame(tick);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  raf = requestAnimationFrame(tick);
+})();
+
