@@ -3152,3 +3152,4 @@ body {
   background-attachment: fixed !important;
 }
 #portfolio .intro a.bel-hl-link { white-space: nowrap !important; }
+#portfolio .intro .hl, #portfolio .intro .c-grape { white-space: nowrap !important; }
