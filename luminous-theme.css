@@ -2949,3 +2949,7 @@ body {
   #portfolio .intro .bel-lead { font-size: 19px !important; line-height: 1.65 !important; }
   #portfolio .intro .bel-row { grid-template-columns: 1fr !important; gap: 4px !important; padding: 12px 0 !important; }
 }
+
+/* Slightly wider label column for punchier belief labels */
+#portfolio .intro .bel-row { grid-template-columns: 116px minmax(0, 1fr) !important; }
+@media (max-width: 650px) { #portfolio .intro .bel-row { grid-template-columns: 1fr !important; } }
