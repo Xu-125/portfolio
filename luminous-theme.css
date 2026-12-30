@@ -2993,3 +2993,68 @@ body {
   background-attachment: fixed !important;
 }
 .is-still body, .is-still .bel-hl-link { transition: none !important; }
+
+/* ================= Cohesive purple gradient & box-free text highlights ================= */
+html { background: #eee6ff !important; }
+body {
+  background-color: #ebe2ff !important;
+  background-image:
+    radial-gradient(78vw 68vw at 8% 5%, rgba(136, 96, 244, 0.42), rgba(136, 96, 244, 0) 70%),
+    radial-gradient(74vw 66vw at 95% 14%, rgba(158, 114, 250, 0.38), rgba(158, 114, 250, 0) 72%),
+    radial-gradient(82vw 72vw at 48% 96%, rgba(122, 86, 232, 0.32), rgba(122, 86, 232, 0) 72%),
+    linear-gradient(135deg, #efe8ff 0%, #e2d3ff 28%, #ebe3ff 52%, #ded0ff 76%, #ede6ff 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Purple-only accent gradients */
+#portfolio .hero-actions .primary,
+#portfolio .hero-actions .primary:hover {
+  background: linear-gradient(120deg, #7255d8, #916ce8, #ab8bf2) !important;
+  background-size: 160% 160% !important;
+}
+#portfolio .intro .bel-lead b {
+  background: linear-gradient(115deg, #5b31d6, #8650ec) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important;
+}
+#portfolio .arc-dot.is-active { background: linear-gradient(120deg, #7658dc, #9d7aec) !important; }
+#portfolio .wc-stat {
+  color: #6d45c4 !important;
+  background: linear-gradient(120deg, rgba(236,226,255,0.9), rgba(244,236,255,0.9)) !important;
+}
+
+/* Box-free highlights & links: color text + subtle underline on links only */
+#portfolio .intro .hl,
+#portfolio .intro b.hl {
+  font-weight: 700 !important;
+  color: #5c2ad4 !important;
+  background: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#portfolio .intro .c-grape, #portfolio .intro b.c-grape {
+  font-weight: 700 !important;
+  color: #7e35d8 !important;
+}
+#portfolio .intro a.bel-hl-link,
+#portfolio .intro a.bel-hl-link:hover {
+  display: inline !important;
+  font-weight: 700 !important;
+  color: #5c2ad4 !important;
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(92, 42, 212, 0.32) !important;
+  text-underline-offset: 4px !important;
+  white-space: normal !important;
+}
+#portfolio .intro a.bel-hl-link:hover {
+  color: #7e35d8 !important;
+  text-decoration-color: rgba(126, 53, 216, 0.85) !important;
+}
