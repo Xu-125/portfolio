@@ -2815,3 +2815,94 @@ body {
   #portfolio .fg-desc { font-size: 11.5px !important; }
   #portfolio .lane-sec-head h3 { font-size: 26px !important; }
 }
+
+/* ================= Gentle-arc product showcase carousel ================= */
+#portfolio .arc-carousel {
+  position: relative !important;
+  margin: 26px -60px 0 !important;
+  width: calc(100% + 120px) !important;
+  padding: 8px 0 4px !important;
+}
+#portfolio .arc-mask {
+  position: relative !important;
+  overflow: hidden !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+#portfolio .arc-stage {
+  position: relative !important;
+  width: 100% !important;
+  perspective: 1600px !important;
+  perspective-origin: 50% 40% !important;
+  transform-style: flat !important;
+  touch-action: pan-y !important;
+  cursor: grab !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  outline: none !important;
+}
+#portfolio .arc-stage:active { cursor: grabbing !important; }
+#portfolio .arc-stage:focus-visible { box-shadow: inset 0 0 0 2px rgba(138, 100, 220, 0.25); border-radius: 24px; }
+#portfolio .arc-slot {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  will-change: transform, opacity;
+  transform-style: flat !important;
+}
+#portfolio .arc-slot .work-card {
+  width: 100% !important;
+  background: #ffffff !important;
+  box-shadow: 0 20px 40px -28px rgba(86, 56, 160, 0.28), 0 4px 14px -10px rgba(86, 56, 160, 0.12) !important;
+}
+#portfolio .arc-slot.is-center .work-card {
+  box-shadow: 0 38px 74px -34px rgba(108, 70, 198, 0.38), 0 10px 26px -16px rgba(108, 70, 198, 0.18) !important;
+  border-color: rgba(156, 122, 228, 0.28) !important;
+}
+#portfolio .arc-slot:not(.is-center) .wc-veil { opacity: 0 !important; }
+#portfolio .arc-slot .wc-body { padding: 16px 20px 17px !important; }
+#portfolio .arc-slot .wc-desc { font-size: 13px !important; line-height: 1.72 !important; }
+
+#portfolio .arc-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  margin-top: 20px !important;
+}
+#portfolio .arc-arrow {
+  width: 44px !important; height: 44px !important; border-radius: 50% !important;
+  border: 1px solid rgba(154, 128, 214, 0.26) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(247,241,255,0.96)) !important;
+  color: #6347b2 !important; font-size: 16px !important; line-height: 1 !important;
+  display: grid !important; place-items: center !important; cursor: pointer !important;
+  box-shadow: 0 12px 24px -16px rgba(100, 70, 180, 0.3) !important;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s ease, color .3s ease, box-shadow .3s ease !important;
+}
+#portfolio .arc-arrow:hover {
+  background: linear-gradient(120deg, #8b6fe0, #c586d4) !important;
+  color: #fff !important; border-color: transparent !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 16px 28px -14px rgba(120, 82, 204, 0.45) !important;
+}
+#portfolio .arc-dots { display: flex !important; align-items: center !important; gap: 8px !important; }
+#portfolio .arc-dot {
+  width: 8px !important; height: 8px !important; min-height: 0 !important; padding: 0 !important;
+  border-radius: 999px !important; border: 0 !important;
+  background: rgba(150, 126, 205, 0.26) !important; cursor: pointer !important;
+  transition: width .35s cubic-bezier(.22,1,.36,1), background .3s ease !important;
+}
+#portfolio .arc-dot:hover { background: rgba(138, 108, 214, 0.5) !important; }
+#portfolio .arc-dot.is-active { width: 26px !important; background: linear-gradient(120deg, #8b6fe0, #c986d0) !important; }
+#portfolio .arc-count { font-size: 12px !important; color: #8d7ab8 !important; letter-spacing: 0.12em !important; font-variant-numeric: tabular-nums; min-width: 50px; text-align: center; }
+#portfolio .arc-hint { text-align: center !important; font-size: 11.5px !important; color: #a494c4 !important; margin: 10px 0 4px !important; letter-spacing: 0.04em !important; }
+
+@media (max-width: 760px) {
+  #portfolio .arc-carousel { margin: 22px -14px 0 !important; width: calc(100% + 28px) !important; }
+  #portfolio .arc-controls { gap: 14px !important; margin-top: 14px !important; }
+  #portfolio .arc-hint { font-size: 11px !important; }
+}
+
+/* Wider breathing room on arc showcase */
+#portfolio .arc-carousel { margin: 26px -46px 0 !important; width: calc(100% + 92px) !important; }
+@media (max-width: 760px) { #portfolio .arc-carousel { margin: 22px -14px 0 !important; width: calc(100% + 28px) !important; } }
