@@ -2171,8 +2171,9 @@ function setReading(){
       return '<a class="mini-proj" href="'+it.u+'" target="_blank" rel="noopener noreferrer" title="'+(isEn?it.tipEn:it.tipZh)+'" aria-label="'+(isEn?it.tipEn:it.tipZh)+'"><span class="mini-proj-ico"><svg viewBox="0 0 24 24">'+it.svg+'</svg></span><span class="mini-proj-txt">'+(isEn?it.en:it.zh)+'</span></a>';
     }).join('')+'</span>';
   })();
+  setTimeout(function(){ if(window.__aboutReveal) window.__aboutReveal(); }, 40);
   if(t('zh','en')==='en'){
-    return '<span class="bel-lead">I believe in the age of AI, <b>understanding people, collaborating well, and asking the right questions</b> to solve problems — always <b>more important than faster answers</b>.</span>'+
+    return '<span class="bel-lead">I believe that in the age of AI, <b>understanding people, collaborating well, and asking the right questions</b> matters more than <b>getting answers faster</b>.</span>'+
       '<span class="bel-rows">'+
         '<span class="bel-row"><span class="bel-k">My belief</span><span class="bel-v"><span class="bel-p">Tools keep changing, but <span class="hl">understanding people’s situations, framing the question clearly, and making ideas real</span> will not lose value as tools get stronger. Past study and practice keep bringing me back to one question: are we solving a <b>real problem</b>?</span><span class="bel-p">In daily life I tend to think one step further, and I keep following how people and technology relate. Rather than asking “which tool can we use” first, I want to understand <span class="hl">“why is this worth doing”</span>.</span></span></span>'+
         '<span class="bel-row"><span class="bel-k">My direction</span><span class="bel-v">My master’s research focuses on intelligent communication, <a class="bel-hl-link" href="#education">human–AI relationships</a> and science communication, and I’m interested in <b class="c-grape">AI product and product strategy</b>. For me, product work starts with <span class="hl">understanding users</span>: finding clear <span class="hl">positioning and core scenarios</span> through competitor research and user interviews, then building <a class="bel-hl-link" href="#lane-proto">prototypes and MVPs</a> with Vibe Coding to test and iterate on feedback.</span></span>'+
@@ -2180,11 +2181,11 @@ function setReading(){
       '</span>'+
       '<span class="intro-jump"><a href="#education">'+icoEdu+'Education</a><a href="#experience">'+icoExp+'Experience</a><a href="#works">'+icoWork+'Selected work</a></span>';
   }
-  return '<span class="bel-lead">我相信在 AI 时代，<b>理解人、懂协作、问对问题</b>，最终解决问题，始终<b>比更快答案更重要</b>。</span>'+
+  return '<span class="bel-lead">我相信在 AI 时代，<b>理解人、懂协作</b>、<b>问对问题</b>，<b>比更快得到答案更重要</b>。</span>'+
     '<span class="bel-rows">'+
       '<span class="bel-row"><span class="bel-k">我的判断</span><span class="bel-v"><span class="bel-p">工具一直在变，但<span class="hl">理解人的处境、把问题问清楚、让想法真正落地</span>，这些能力不会因为工具变强而贬值。过往的学习、实践经历，让我越来越在意一件事：我们解决的，究竟是不是一个<b>真实的问题</b>。</span><span class="bel-p">日常生活中我习惯多想一步，也持续关注人和技术如何相处。比起先问“能用什么工具”，我更想先弄清楚<span class="hl">“这件事为什么值得做”</span>。</span></span></span>'+
       '<span class="bel-row"><span class="bel-k">我的方向</span><span class="bel-v">我的硕士研究主要聚焦在智能传播、<a class="bel-hl-link" href="#education">人机关系</a>、科技传播，关注<b class="c-grape">AI 产品与产品策略</b>。对我来说，做产品要从<span class="hl">理解用户</span>开始：通过竞品研究和用户访谈找到清晰的<span class="hl">定位与核心场景</span>，再用 Vibe Coding 搭建<a class="bel-hl-link" href="#lane-proto">原型和 MVP</a>，尽快验证想法、根据反馈迭代。</span></span>'+
-      '<span class="bel-row"><span class="bel-k">我的经历</span><span class="bel-v"><span class="bel-p">我做过不同类型的工作，也一直在思考怎样让内容、产品与人的真实需求连接起来。在工作中，我习惯用 AI 工作流总结SOP，做出了各种<span class="hl">AI 小工具</span>帮自己提升效率，提高交付质量。</span><span class="bel-p mini-proj-intro">业余时间，我也很乐于自己创造一些小产品：</span>'+miniLinks+'<span class="bel-p"><span class="hl">把一个想法做出来</span>，也是检验它是否值得继续的一种方式。</span></span></span>'+
+      '<span class="bel-row"><span class="bel-k">我的经历</span><span class="bel-v"><span class="bel-p">我做过不同类型的工作，也一直在思考怎样让内容、产品与人的真实需求连接起来。在工作中，我习惯用 AI 工作流总结SOP，做出了各种<b class="c-grape">AI 小工具</b>帮自己提升效率，提高交付质量。</span><span class="bel-p mini-proj-intro">业余时间，我也很乐于自己创造一些小产品：</span>'+miniLinks+'<span class="bel-p"><span class="hl">把一个想法做出来</span>，也是检验它是否值得继续的一种方式。</span></span></span>'+
     '</span>'+
     '<span class="intro-jump"><a href="#education">'+icoEdu+'教育背景</a><a href="#experience">'+icoExp+'实习经历</a><a href="#works">'+icoWork+'代表作品</a></span>';
 })();$('#readMore').textContent=t('往下了解我 ↓','Scroll to know me ↓');readingItems=$$('.reading-word');renderSemanticRoles();readingUpdate();

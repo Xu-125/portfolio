@@ -3313,3 +3313,193 @@ body {
   #portfolio .education-area .school b,
   #portfolio .school b { white-space: normal !important; }
 }
+
+
+/* About v3: airy editorial rhythm, narrower label column, gentle reveal & micro-motion */
+#portfolio .intro { max-width: none !important; }
+#portfolio .intro .bel-lead {
+  font-size: 26px !important;
+  line-height: 1.68 !important;
+  letter-spacing: 0.015em !important;
+  margin: 0 0 22px !important;
+}
+#portfolio .intro .bel-lead b {
+  background-image: linear-gradient(105deg, #ab4598 0%, #824095 28%, #594599 56%, #3b52a1 82%, #ab4598 100%) !important;
+  background-size: 240% 100% !important;
+  background-position: 0% 50% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: abLeadFlow 12s ease-in-out infinite alternate;
+}
+@keyframes abLeadFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+#portfolio .intro .bel-row {
+  position: relative !important;
+  grid-template-columns: 78px minmax(0, 1fr) !important;
+  gap: 24px !important;
+  padding: 19px 0 !important;
+  border-top: 1px solid rgba(136, 112, 195, 0.09) !important;
+}
+#portfolio .intro .bel-row::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: -1px !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, rgba(171, 69, 152, 0.34), rgba(89, 69, 153, 0.20), rgba(136, 112, 195, 0)) !important;
+  transform: scaleX(0) !important;
+  transform-origin: left center !important;
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--ab-delay, 0ms) + 80ms) !important;
+  pointer-events: none !important;
+}
+#portfolio .intro.ab-in .bel-row::before { transform: scaleX(1) !important; }
+#portfolio .intro .bel-k {
+  padding-top: 3px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.14em !important;
+  color: #846bb8 !important;
+  line-height: 1.7 !important;
+}
+#portfolio .intro .bel-v { font-size: 14.5px !important; line-height: 2.0 !important; color: #4e4667 !important; }
+#portfolio .intro .bel-p + .bel-p { margin-top: 11px !important; }
+#portfolio .intro .mini-proj-intro { margin-top: 10px !important; }
+#portfolio .intro .mini-proj-links {
+  gap: 12px 22px !important;
+  margin: 13px 0 14px !important;
+}
+#portfolio .intro a.mini-proj .mini-proj-ico {
+  width: 32px !important;
+  height: 32px !important;
+  transition: background .38s ease, color .38s ease, box-shadow .45s ease, transform .55s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+#portfolio .intro a.mini-proj .mini-proj-txt {
+  font-size: 12px !important;
+  transition: color .3s ease, transform .4s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+#portfolio .intro a.mini-proj:hover { transform: none !important; }
+#portfolio .intro a.mini-proj:hover .mini-proj-ico {
+  transform: rotate(-8deg) scale(1.09) !important;
+  box-shadow: 0 0 0 4px rgba(214, 194, 248, 0.45), 0 6px 16px rgba(130, 64, 149, 0.20) !important;
+}
+#portfolio .intro a.mini-proj:hover .mini-proj-txt { transform: translateX(2px) !important; }
+
+/* Smooth gradient underline sweep on inline jump links (no boxes) */
+#portfolio .intro a.bel-hl-link {
+  text-decoration: none !important;
+  background-image: linear-gradient(90deg, #ab4598, #594599), linear-gradient(90deg, rgba(130, 64, 149, 0.28), rgba(130, 64, 149, 0.28)) !important;
+  background-size: 0% 1px, 100% 1px !important;
+  background-position: 0 100%, 0 100% !important;
+  background-repeat: no-repeat, no-repeat !important;
+  padding-bottom: 2px !important;
+  transition: background-size .5s cubic-bezier(0.22, 0.61, 0.36, 1), color .3s ease !important;
+}
+#portfolio .intro a.bel-hl-link:hover {
+  color: #824095 !important;
+  background-size: 100% 1px, 100% 1px !important;
+}
+#portfolio .intro > .intro-jump { margin-top: 22px !important; padding-top: 22px !important; }
+#portfolio .intro-jump a { transition: color .3s ease, border-color .3s ease, transform .35s ease !important; }
+#portfolio .intro-jump a:hover { transform: translateY(-2px) !important; border-bottom-color: #824095 !important; color: #824095 !important; }
+#portfolio .intro-jump-ico svg { transition: transform .35s ease !important; }
+#portfolio .intro-jump a:hover .intro-jump-ico svg { transform: translateY(-1px) !important; }
+
+/* Right education card: matching generous vertical rhythm */
+#portfolio .education-area { padding: 32px 32px !important; }
+#portfolio .education-area .school { margin-bottom: 22px !important; }
+#portfolio .education-area .education-title.academic-title { margin-top: 28px !important; }
+
+/* Scroll-reveal states (activated by JS only) */
+#portfolio .intro.ab-ready:not(.ab-in) .bel-lead,
+#portfolio .intro.ab-ready:not(.ab-in) .bel-row,
+#portfolio .intro.ab-ready:not(.ab-in) > .intro-jump {
+  opacity: 0 !important;
+  transform: translateY(16px) !important;
+}
+#portfolio .intro.ab-ready .bel-lead,
+#portfolio .intro.ab-ready .bel-row,
+#portfolio .intro.ab-ready > .intro-jump {
+  transition-property: opacity, transform !important;
+  transition-duration: 0.9s, 0.9s !important;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1), cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  transition-delay: var(--ab-delay, 0ms) !important;
+  will-change: opacity, transform;
+}
+#portfolio .intro.ab-in .bel-lead,
+#portfolio .intro.ab-in .bel-row,
+#portfolio .intro.ab-in > .intro-jump {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #portfolio .intro .bel-lead b { animation: none !important; }
+  #portfolio .intro .bel-lead, #portfolio .intro .bel-row, #portfolio .intro > .intro-jump,
+  #portfolio .intro .bel-row::before { transition: none !important; }
+}
+#portfolio .is-still .bel-lead b, body.is-still #portfolio .intro .bel-lead b { animation: none !important; }
+body.is-still #portfolio .intro.ab-ready .bel-lead,
+body.is-still #portfolio .intro.ab-ready .bel-row,
+body.is-still #portfolio .intro.ab-ready > .intro-jump {
+  opacity: 1 !important; transform: none !important; transition: none !important;
+}
+
+@media (max-width: 900px) {
+  #portfolio .intro .bel-row { grid-template-columns: 78px minmax(0, 1fr) !important; }
+}
+@media (max-width: 650px) {
+  #portfolio .intro .bel-lead { font-size: 21.5px !important; line-height: 1.68 !important; margin-bottom: 18px !important; }
+  #portfolio .intro .bel-row {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+    padding: 16px 0 !important;
+  }
+  #portfolio .intro .bel-k { padding-top: 0 !important; font-size: 11.5px !important; letter-spacing: 0.16em !important; }
+  #portfolio .intro .bel-v { font-size: 14.5px !important; line-height: 1.96 !important; }
+  #portfolio .intro .bel-p + .bel-p { margin-top: 9px !important; }
+  #portfolio .intro .mini-proj-links { gap: 11px 10px !important; margin: 11px 0 12px !important; }
+  #portfolio .intro a.mini-proj .mini-proj-ico { width: 28px !important; height: 28px !important; }
+  #portfolio .intro a.mini-proj .mini-proj-txt { font-size: 11px !important; }
+  #portfolio .education-area { padding: 24px 22px !important; }
+
+  /* Clean stacked school cards (override earlier grid-column experiment) */
+  #portfolio .education-area .schools,
+  #portfolio .schools { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+  #portfolio .education-area .school,
+  #portfolio .school {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    padding-left: 44px !important;
+    margin-bottom: 0 !important;
+  }
+  #portfolio .education-area .school img,
+  #portfolio .school img {
+    position: absolute !important;
+    left: 0 !important;
+    top: 1px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+
+
+/* About lead chunk protection + slightly wider measure for calmer line breaks */
+#portfolio .intro .bel-lead b { white-space: nowrap !important; }
+#portfolio .intro a.bel-hl-link { white-space: nowrap !important; }
+#portfolio .intro .c-grape, #portfolio .intro b.c-grape { white-space: nowrap !important; }
+#portfolio .intro .bel-v { line-height: 1.95 !important; }
+#portfolio .intro .bel-row { padding: 18px 0 !important; }
+@media (min-width: 901px) {
+  #portfolio .reading-copy {
+    grid-template-columns: minmax(0, 1.46fr) minmax(320px, 0.82fr) !important;
+    gap: 54px !important;
+  }
+}
+@media (max-width: 650px) {
+  #portfolio .intro .bel-v { line-height: 1.94 !important; }
+}

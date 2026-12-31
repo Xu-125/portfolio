@@ -503,3 +503,53 @@
   raf = requestAnimationFrame(tick);
 })();
 
+
+
+/* About section: gentle staggered scroll reveal (runs once on entry, softly replays on language switch) */
+(function () {
+  let io = null;
+  function motionOff() {
+    return document.body.classList.contains('is-still') ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function inViewport(el) {
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.88 && r.bottom > 0;
+  }
+  window.__aboutReveal = function () {
+    const intro = document.getElementById('intro');
+    if (!intro || !intro.children.length) return;
+    if (io) { io.disconnect(); io = null; }
+    if (motionOff()) {
+      intro.classList.remove('ab-ready', 'ab-in');
+      return;
+    }
+    const targets = intro.querySelectorAll('.bel-lead, .bel-row, .intro-jump');
+    targets.forEach((el, i) => {
+      el.style.setProperty('--ab-delay', (i * 95) + 'ms');
+    });
+    intro.classList.remove('ab-in');
+    intro.classList.add('ab-ready');
+    if (inViewport(intro)) {
+      // Already visible (initial load or language toggle): reveal next frame for a soft transition
+      requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add('ab-in')));
+      return;
+    }
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          intro.classList.add('ab-in');
+          if (io) { io.disconnect(); io = null; }
+        }
+      }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+      io.observe(intro);
+    } else {
+      intro.classList.add('ab-in');
+    }
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => window.__aboutReveal());
+  } else {
+    window.__aboutReveal();
+  }
+})();
