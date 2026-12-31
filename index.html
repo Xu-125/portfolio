@@ -2156,40 +2156,52 @@ function setupSemantic(){
 function setReading(){
  const make=(node,text)=>{node.replaceChildren();const paras=String(text).split(/\n\s*\n/);paras.forEach((para,pi)=>{const sentences=state.lang==='zh'?para.match(/[^。！？]+[。！？]?/g):para.match(/[^.!?]+[.!?]?/g);if(!sentences){if(para)node.append(document.createTextNode(para));return}sentences.forEach((sentence,i)=>{const block=document.createElement('span');block.className='reading-sentence';makeSemanticText(block,sentence);node.append(block);if(state.lang==='en'&&i<sentences.length-1)node.append(document.createTextNode(' '));});if(pi<paras.length-1){const gap=document.createElement('span');gap.className='reading-gap';node.append(gap)}});};
  $('#strength').textContent=t(...strength);$('#intro').innerHTML=(function(){
-  var repItems=[
-    {k:'mcd-recap', zh:'品牌联名活动落地页', en:'Brand collab landing', tipZh:'品牌联名活动落地页（页面与配乐独立创作）', tipEn:'Brand collaboration landing page (page & soundtrack by me)'},
-    {k:'odyssey', zh:'Odyssey 独立产品', en:'Odyssey product', tipZh:'Odyssey 独立交互产品（概念到前端）', tipEn:'Odyssey (independently built interactive product)'},
-    {k:'mediastorm', zh:'影视飓风营销案例', en:'MediaStorm marketing', tipZh:'影视飓风产品市场营销案例拆解', tipEn:'MediaStorm product marketing case study'},
-    {k:'workflow', zh:'AI 工作流自动化', en:'AI workflow automation', tipZh:'AI 工作流自动化：信息采集、去重与日报自动生成', tipEn:'AI workflow automation: collecting, deduping and daily digest'},
-    {k:'jueshua-hz', zh:'线下活动', en:'Offline events', tipZh:'线下活动代表：AI 绝活大会（297 人到场共创 44 件作品）', tipEn:'Offline event highlight: AI Skills Summit (297 attendees, 44 co-created works)'}
-  ];
   var isEn=t('zh','en')==='en';
-  var repCards='<span class="rep-grid">'+repItems.map(function(r){
-    return '<a class="rep-card" href="#works" data-rep-case="'+r.k+'" title="'+(isEn?r.tipEn:r.tipZh)+'" aria-label="'+(isEn?r.tipEn:r.tipZh)+'">'+
-      '<span class="rep-thumb"><img src="img/covers/visual/'+r.k+'.jpg" alt="'+(isEn?r.en:r.zh)+'" loading="eager" decoding="async"/>'+
-      '<span class="rep-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>'+
-      '<span class="rep-title">'+(isEn?r.en:r.zh)+'</span></a>';
+  var gridIco='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 13.9 10.1 20 12l-6.1 1.9L12 20l-1.9-6.1L4 12l6.1-1.9z"/></svg>';
+  var kBelief='<span class="ab-k-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 13.9 10.1 20 12l-6.1 1.9L12 20l-1.9-6.1L4 12l6.1-1.9z"/></svg></span>';
+  var kDir='<span class="ab-k-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m15.3 8.7-1.9 4.7-4.7 1.9 1.9-4.7z"/></svg></span>';
+  var kExp='<span class="ab-k-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.8" y="7.5" width="16.4" height="12" rx="2.2"/><path d="M9 7.5V5.6h6v1.9M3.8 12.2h16.4"/></svg></span>';
+  var icoLink='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+  var works=(isEn?[
+    ['mcd-recap','品牌联名活动落地页','Brand collab landing'],
+    ['odyssey','Odyssey','Odyssey'],
+    ['mediastorm','影视飓风营销案例','MediaStorm case'],
+    ['workflow','AI 工作流','AI workflow'],
+    ['jueshua-hz','线下活动','Offline events']
+  ]:[
+    ['mcd-recap','品牌联名活动落地页','品牌联名活动落地页'],
+    ['odyssey','Odyssey','Odyssey'],
+    ['mediastorm','影视飓风营销案例','影视飓风营销案例'],
+    ['workflow','AI 工作流','AI 工作流'],
+    ['jueshua-hz','线下活动','线下活动']
+  ]);
+  var support='<span class="work-support"><span class="ws-label">'+(isEn?'Supporting work':'相关作品支撑')+'</span>'+works.map(function(w){
+    return '<a class="ws-link bel-hl-link" href="#works" data-rep-case="'+w[0]+'">'+icoLink+(isEn?w[2]:w[1])+'</a>';
   }).join('')+'</span>';
-  var hobbies='<span class="hobby-bar ab-fade">'+
-    '<span class="hobby-note">'+(isEn?'Ukulele, photography and skiing — ways I explore myself and stay curious':'弹尤克里里、摄影和滑雪，也是我探索自己、扩展好奇心的方式')+'</span>'+
-    '<span class="hobby-icons">'+
-      '<span class="hobby-chip"><span class="hobby-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.6" cy="15.4" r="4"/><circle cx="11.9" cy="12.1" r="2.8"/><path d="m13.8 10.2 6-6M17.6 3.4l3 3M11 14.5l3-3"/></svg></span><span>'+(isEn?'Ukulele':'尤克里里')+'</span></span>'+
-      '<span class="hobby-chip"><span class="hobby-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.6h3.2L8.8 5.6h6.4l1.6 2H20v10.8H4z"/><circle cx="12" cy="12.8" r="3.3"/></svg></span><span>'+(isEn?'Photo':'摄影')+'</span></span>'+
-      '<span class="hobby-chip"><span class="hobby-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="15.6" cy="4.8" r="1.6"/><path d="m13.4 8.2-2.4 3.8 3 2.5-2.2 4.3M13.4 8.2l4 2 3-1.2M4.5 20.3c5.2 1.2 11.3-1 15.4-5.2"/></svg></span><span>'+(isEn?'Skiing':'滑雪')+'</span></span>'+
-    '</span>'+
-  '</span>';
-  var gridIco='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg>';
+  var hobbyIcons={
+    uk:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.6" cy="15.4" r="4"/><circle cx="11.9" cy="12.1" r="2.8"/><path d="m13.8 10.2 6-6M17.6 3.4l3 3M11 14.5l3-3"/></svg>',
+    cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.6h3.2L8.8 5.6h6.4l1.6 2H20v10.8H4z"/><circle cx="12" cy="12.8" r="3.3"/></svg>',
+    ski:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.6" cy="4.8" r="1.6"/><path d="m13.4 8.2-2.4 3.8 3 2.5-2.2 4.3M13.4 8.2l4 2 3-1.2M4.5 20.3c5.2 1.2 11.3-1 15.4-5.2"/></svg>'
+  };
   setTimeout(function(){ if(window.__aboutReveal) window.__aboutReveal(); }, 40);
   if(isEn){
     return '<span class="about-subline ab-fade">Hazel Xu · Master’s in Communication at SJTU · Direction: <b class="c-grape">AI Product &amp; Strategy</b></span>'+
       '<span class="bel-lead">I believe in the age of AI, <b>understanding people, collaborating well, and asking the right questions</b> matter more than <b>faster answers</b>.</span>'+
-      '<span class="ab-sec-head ab-fade">'+gridIco+'<span>Selected work</span><span class="ab-sec-hint">'+(isEn?'Click a card to view':'点击卡片看案例')+'</span></span>'+
-      repCards+hobbies;
+      '<span class="bel-rows">'+
+        '<span class="bel-row"><span class="bel-k">'+kBelief+'My belief</span><span class="bel-v"><span class="bel-p">Tools keep changing, but <span class="hl">understanding people’s situations, framing the question clearly, and making ideas real</span> will not lose value as tools get stronger. Past study and practice keep bringing me back to one question: are we solving a <b>real problem</b>?</span><span class="bel-p">In daily life I tend to think one step further, and I keep following how people and technology relate. Rather than asking “which tool can we use” first, I want to understand <span class="hl">“why is this worth doing”</span>.</span></span></span>'+
+        '<span class="bel-row"><span class="bel-k">'+kDir+'My direction</span><span class="bel-v">My master’s research focuses on intelligent communication, <a class="bel-hl-link" href="#education">human–AI relationships</a> and science communication, and I’m interested in <b class="c-grape">AI product and product strategy</b>. For me, product work starts with <span class="hl ab-nw">understanding users</span>: finding clear <span class="hl">positioning and core scenarios</span> through competitor research and user interviews, then building <a class="bel-hl-link" href="#lane-proto">prototypes and MVPs</a> with Vibe Coding to test ideas quickly and iterate on feedback.</span></span>'+
+        '<span class="bel-row"><span class="bel-k">'+kExp+'Experience</span><span class="bel-v"><span class="bel-p">I’ve done different kinds of work, and keep thinking about how to connect content, products and real human needs. At work, I use <a class="bel-hl-link" href="#works" data-rep-case="workflow">AI workflows to summarize SOPs</a> and build <b class="c-grape">small AI tools</b> that raise both my efficiency and delivery quality.</span><span class="bel-p">Outside work, I enjoy creating small products of my own; <span class="hl ab-nw">turning an idea into something real</span> is also how I test whether it is worth pursuing further.</span>'+support+'</span></span>'+
+      '</span>'+
+      '<span class="hobby-text ab-fade">Off duty, <span class="hi-unit">'+hobbyIcons.uk+'ukulele</span>, <span class="hi-unit">'+hobbyIcons.cam+'photography</span> and <span class="hi-unit">'+hobbyIcons.ski+'skiing</span> are also how I explore myself and expand my curiosity.</span>';
   }
   return '<span class="about-subline ab-fade"><span class="sub-a">徐皓萱 · 交大传播学硕士在读</span><span class="sub-sep"> · </span><span class="sub-b ab-nw">方向：<b class="c-grape">AI 产品与产品策略</b></span></span>'+
     '<span class="bel-lead">我相信在 AI 时代，<b>理解人、懂协作</b>、<b>问对问题</b>，<b>比更快得到答案更重要</b>。</span>'+
-    '<span class="ab-sec-head ab-fade">'+gridIco+'<span>代表作品</span><span class="ab-sec-hint">点击卡片看案例</span></span>'+
-    repCards+hobbies;
+    '<span class="bel-rows">'+
+      '<span class="bel-row"><span class="bel-k">'+kBelief+'我的判断</span><span class="bel-v"><span class="bel-p">工具一直在变，但<span class="hl">理解人的处境、把问题问清楚、让想法真正落地</span>，这些能力不会因为工具变强而贬值。过往的学习、实践经历，让我越来越在意一件事：我们解决的，究竟是不是一个<b>真实的问题</b>。</span><span class="bel-p">日常生活中我习惯多想一步，也持续关注人和技术如何相处。比起先问“能用什么工具”，我更想先弄清楚<span class="hl ab-nw">“这件事为什么值得做”</span>。</span></span></span>'+
+      '<span class="bel-row"><span class="bel-k">'+kDir+'我的方向</span><span class="bel-v">我的硕士研究主要聚焦在智能传播、<a class="bel-hl-link" href="#education">人机关系</a>、科技传播，关注<b class="c-grape">AI 产品与产品策略</b>。对我来说，做产品要从<span class="hl ab-nw">理解用户</span>开始：通过竞品研究和用户访谈找到清晰的<span class="hl ab-nw">定位与核心场景</span>，再用 Vibe Coding 搭建<a class="bel-hl-link" href="#lane-proto">原型和 MVP</a>，尽快验证想法、根据反馈迭代。</span></span>'+
+      '<span class="bel-row"><span class="bel-k">'+kExp+'我的经历</span><span class="bel-v"><span class="bel-p">我做过不同类型的工作，也一直在思考怎样让内容、产品与人的真实需求连接起来。在工作中，我习惯用 <a class="bel-hl-link" href="#works" data-rep-case="workflow">AI 工作流总结SOP</a>，做出了各种<b class="c-grape">AI 小工具</b>帮自己提升效率，提高交付质量。</span><span class="bel-p">业余时间，我也很乐于自己创造一些小产品，<span class="hl ab-nw">把一个想法做出来</span>，也是检验它是否值得继续的一种方式。</span>'+support+'</span></span>'+
+    '</span>'+
+    '<span class="hobby-text ab-fade">工作之外，弹<span class="hi-unit">'+hobbyIcons.uk+'尤克里里、</span><span class="hi-unit">'+hobbyIcons.cam+'摄影</span>和<span class="hi-unit">'+hobbyIcons.ski+'滑雪，</span>也是我探索自己、扩展好奇心的方式。</span>';
 })();$('#readMore').textContent=t('往下了解我 ↓','Scroll to know me ↓');readingItems=$$('.reading-word');renderSemanticRoles();readingUpdate();
 }
 function readingUpdate(){const vh=innerHeight,simple=state.paused||reduced.matches;readingItems.forEach(el=>{const b=el.getBoundingClientRect();const q=Math.max(0,Math.min(1,(vh*.81-b.top)/Math.max(85,vh*.26)));el.style.setProperty('--read',simple?'1':q.toFixed(3));});}
@@ -4420,5 +4432,5 @@ var cv=document.getElementById('particleField');
  if(m)m.addEventListener('click',function(){if(document.body.classList.contains('is-still'))q.classList.add('is-static');});
 })();
 </script>
-<link href="luminous-theme.css?v=20261231h" rel="stylesheet"/><script src="luminous-extras.js?v=20261231h"></script>
+<link href="luminous-theme.css?v=20261231i" rel="stylesheet"/><script src="luminous-extras.js?v=20261231i"></script>
 <script src="stardust-intro.js"></script><script src="timeline-3d.js"></script><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script><script src="crystal-world.js" type="module"></script></body></html>

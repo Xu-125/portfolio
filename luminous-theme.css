@@ -4045,3 +4045,154 @@ body.is-still #portfolio .intro.ab-ready .ab-fade { opacity: 1 !important; trans
   #portfolio .intro .about-subline .sub-sep { display: none !important; }
   #portfolio .intro .about-subline .sub-b { display: block !important; margin-top: 4px !important; }
 }
+
+
+/* About v7: prose-first (her original text), inline supporting work links, inline hobby icons */
+#portfolio .intro > .intro-jump,
+#portfolio .intro .rep-grid,
+#portfolio .intro .ab-sec-head,
+#portfolio .intro .hobby-bar { display: none !important; }
+
+#portfolio .intro .about-subline { display: block !important; font-size: 13.5px !important; margin: 0 0 14px !important; color: #6d6192 !important; }
+#portfolio .intro .bel-lead {
+  font-size: 26.5px !important;
+  line-height: 1.62 !important;
+  margin: 0 0 28px !important;
+  padding-bottom: 24px !important;
+}
+#portfolio .intro .bel-rows { display: block !important; }
+#portfolio .intro .bel-row {
+  display: block !important;
+  position: relative !important;
+  margin: 0 0 26px !important;
+  padding: 0 0 20px !important;
+  border: 0 !important;
+}
+#portfolio .intro .bel-row::before { display: none !important; content: none !important; }
+#portfolio .intro .bel-row:not(:last-child)::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, rgba(136, 112, 195, 0.16), rgba(136, 112, 195, 0.05) 65%, rgba(136, 112, 195, 0)) !important;
+  pointer-events: none !important;
+}
+#portfolio .intro .bel-k {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 0 11px !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.4 !important;
+  color: #7659b8 !important;
+}
+#portfolio .intro .ab-k-ico { display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+#portfolio .intro .ab-k-ico svg {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  fill: none !important;
+  stroke: #8a6fd0 !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#portfolio .intro .bel-v {
+  display: block !important;
+  font-size: 15px !important;
+  line-height: 1.96 !important;
+  color: #4c4463 !important;
+  letter-spacing: 0.01em !important;
+  padding-left: 0 !important;
+}
+#portfolio .intro .bel-p { display: block !important; }
+#portfolio .intro .bel-p + .bel-p { margin-top: 11px !important; }
+
+/* Supporting work links: text-flow inline links, not cards or icon grids */
+#portfolio .intro .work-support {
+  display: block !important;
+  margin-top: 12px !important;
+  font-size: 13px !important;
+  line-height: 2.1 !important;
+  color: #8575ab !important;
+}
+#portfolio .intro .ws-label {
+  display: inline !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.08em !important;
+  color: #9685be !important;
+  margin-right: 12px !important;
+}
+#portfolio .intro a.ws-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  margin-right: 15px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  vertical-align: baseline !important;
+}
+#portfolio .intro a.ws-link:last-child { margin-right: 0 !important; }
+#portfolio .intro a.ws-link svg {
+  width: 12px !important;
+  height: 12px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  flex-shrink: 0 !important;
+}
+
+/* Hobby icons merged inline into the flowing sentence */
+#portfolio .intro .hobby-text {
+  display: block !important;
+  margin-top: 4px !important;
+  font-size: 13.5px !important;
+  line-height: 2.0 !important;
+  color: #5d5278 !important;
+  letter-spacing: 0.01em !important;
+}
+#portfolio .intro .hi-unit {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  font-weight: 600 !important;
+  color: #4f3f7d !important;
+  margin: 0 2px !important;
+  transition: color .25s ease !important;
+}
+#portfolio .intro .hi-unit svg {
+  display: inline-block !important;
+  width: 17px !important;
+  height: 17px !important;
+  vertical-align: -3px !important;
+  margin-right: 4px !important;
+  fill: none !important;
+  stroke: #8a63d2 !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1), stroke .25s ease !important;
+}
+#portfolio .intro .hi-unit:hover { color: #ab4598 !important; }
+#portfolio .intro .hi-unit:hover svg { transform: rotate(-12deg) translateY(-1px); stroke: #ab4598 !important; }
+
+@media (max-width: 650px) {
+  #portfolio .intro .about-subline .sub-sep { display: none !important; }
+  #portfolio .intro .about-subline .sub-b { display: block !important; margin-top: 4px !important; }
+  #portfolio .intro .bel-lead { font-size: 21px !important; line-height: 1.62 !important; margin-bottom: 22px !important; padding-bottom: 20px !important; }
+  #portfolio .intro .bel-row { margin-bottom: 22px !important; padding-bottom: 16px !important; }
+  #portfolio .intro .bel-k { font-size: 12.5px !important; margin-bottom: 9px !important; }
+  #portfolio .intro .bel-v { font-size: 14.5px !important; line-height: 1.92 !important; }
+  #portfolio .intro .bel-p + .bel-p { margin-top: 9px !important; }
+  #portfolio .intro .work-support { font-size: 13px !important; line-height: 2.15 !important; margin-top: 10px !important; }
+  #portfolio .intro a.ws-link { font-size: 13px !important; margin-right: 13px !important; }
+  #portfolio .intro .hobby-text { font-size: 13.5px !important; line-height: 2.0 !important; }
+}
+
+#portfolio .intro .hi-unit { margin: 0 !important; }
+#portfolio .intro .hobby-text { margin-top: 14px !important; }
