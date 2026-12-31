@@ -524,9 +524,9 @@
       intro.classList.remove('ab-ready', 'ab-in');
       return;
     }
-    const targets = intro.querySelectorAll('.bel-lead, .bel-row, .intro-jump');
+    const targets = intro.querySelectorAll('.bel-lead, .ab-fade, .bel-row');
     targets.forEach((el, i) => {
-      el.style.setProperty('--ab-delay', (i * 95) + 'ms');
+      el.style.setProperty('--ab-delay', (i * 75) + 'ms');
     });
     intro.classList.remove('ab-in');
     intro.classList.add('ab-ready');
