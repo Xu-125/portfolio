@@ -2156,43 +2156,40 @@ function setupSemantic(){
 function setReading(){
  const make=(node,text)=>{node.replaceChildren();const paras=String(text).split(/\n\s*\n/);paras.forEach((para,pi)=>{const sentences=state.lang==='zh'?para.match(/[^。！？]+[。！？]?/g):para.match(/[^.!?]+[.!?]?/g);if(!sentences){if(para)node.append(document.createTextNode(para));return}sentences.forEach((sentence,i)=>{const block=document.createElement('span');block.className='reading-sentence';makeSemanticText(block,sentence);node.append(block);if(state.lang==='en'&&i<sentences.length-1)node.append(document.createTextNode(' '));});if(pi<paras.length-1){const gap=document.createElement('span');gap.className='reading-gap';node.append(gap)}});};
  $('#strength').textContent=t(...strength);$('#intro').innerHTML=(function(){
-  var arrow='<span class="ab-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>';
-  var miniLinks=(function(){
-    var items=[
-      {u:'https://xu-125.github.io/odyssey-guide/', zh:'Odyssey', en:'Odyssey', tipZh:'Odyssey · 人生坐标（独立设计开发）', tipEn:'Odyssey (independently designed & built)', svg:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'},
-      {u:'https://xu-125.github.io/mcdonalds-ai-recap/', zh:'品牌联名活动落地页', en:'Brand collab landing', tipZh:'品牌联名活动落地页', tipEn:'Brand collaboration campaign landing page', svg:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h4.5"/>'},
-      {u:'https://xu-125.github.io/ai-predy-game/', zh:'Prompt 测试', en:'Prompt game', tipZh:'Prompt 段位测试小网页', tipEn:'Prompt level mini-game', svg:'<path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9z"/>'},
-      {u:'https://github.com/Xu-125/chat-orgnizer', zh:'群聊整理器', en:'Chat organizer', tipZh:'群聊整理器（AI 效率工具）', tipEn:'Chat Organizer (AI workflow tool)', svg:'<path d="M4 5.5h16v10.5H9.5L5 19.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>'}
-    ];
-    return '<span class="mini-proj-links">'+items.map(function(it){
-      var isEn=t('zh','en')==='en';
-      return '<a class="mini-proj" href="'+it.u+'" target="_blank" rel="noopener noreferrer" title="'+(isEn?it.tipEn:it.tipZh)+'" aria-label="'+(isEn?it.tipEn:it.tipZh)+'"><span class="mini-proj-ico"><svg viewBox="0 0 24 24">'+it.svg+'</svg></span><span class="mini-proj-txt">'+(isEn?it.en:it.zh)+'</span></a>';
-    }).join('')+'</span>';
-  })();
+  var repItems=[
+    {k:'mcd-recap', zh:'品牌联名活动落地页', en:'Brand collab landing', tipZh:'品牌联名活动落地页（页面与配乐独立创作）', tipEn:'Brand collaboration landing page (page & soundtrack by me)'},
+    {k:'odyssey', zh:'Odyssey 独立产品', en:'Odyssey product', tipZh:'Odyssey 独立交互产品（概念到前端）', tipEn:'Odyssey (independently built interactive product)'},
+    {k:'mediastorm', zh:'影视飓风营销案例', en:'MediaStorm marketing', tipZh:'影视飓风产品市场营销案例拆解', tipEn:'MediaStorm product marketing case study'},
+    {k:'workflow', zh:'AI 工作流自动化', en:'AI workflow automation', tipZh:'AI 工作流自动化：信息采集、去重与日报自动生成', tipEn:'AI workflow automation: collecting, deduping and daily digest'},
+    {k:'jueshua-hz', zh:'线下活动', en:'Offline events', tipZh:'线下活动代表：AI 绝活大会（297 人到场共创 44 件作品）', tipEn:'Offline event highlight: AI Skills Summit (297 attendees, 44 co-created works)'}
+  ];
+  var isEn=t('zh','en')==='en';
+  var repCards='<span class="rep-grid">'+repItems.map(function(r){
+    return '<a class="rep-card" href="#works" data-rep-case="'+r.k+'" title="'+(isEn?r.tipEn:r.tipZh)+'" aria-label="'+(isEn?r.tipEn:r.tipZh)+'">'+
+      '<span class="rep-thumb"><img src="img/covers/visual/'+r.k+'.jpg" alt="'+(isEn?r.en:r.zh)+'" loading="eager" decoding="async"/>'+
+      '<span class="rep-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>'+
+      '<span class="rep-title">'+(isEn?r.en:r.zh)+'</span></a>';
+  }).join('')+'</span>';
+  var hobbies='<span class="hobby-bar ab-fade">'+
+    '<span class="hobby-note">'+(isEn?'Ukulele, photography and skiing — ways I explore myself and stay curious':'弹尤克里里、摄影和滑雪，也是我探索自己、扩展好奇心的方式')+'</span>'+
+    '<span class="hobby-icons">'+
+      '<span class="hobby-chip"><span class="hobby-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.6" cy="15.4" r="4"/><circle cx="11.9" cy="12.1" r="2.8"/><path d="m13.8 10.2 6-6M17.6 3.4l3 3M11 14.5l3-3"/></svg></span><span>'+(isEn?'Ukulele':'尤克里里')+'</span></span>'+
+      '<span class="hobby-chip"><span class="hobby-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.6h3.2L8.8 5.6h6.4l1.6 2H20v10.8H4z"/><circle cx="12" cy="12.8" r="3.3"/></svg></span><span>'+(isEn?'Photo':'摄影')+'</span></span>'+
+      '<span class="hobby-chip"><span class="hobby-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="15.6" cy="4.8" r="1.6"/><path d="m13.4 8.2-2.4 3.8 3 2.5-2.2 4.3M13.4 8.2l4 2 3-1.2M4.5 20.3c5.2 1.2 11.3-1 15.4-5.2"/></svg></span><span>'+(isEn?'Skiing':'滑雪')+'</span></span>'+
+    '</span>'+
+  '</span>';
+  var gridIco='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg>';
   setTimeout(function(){ if(window.__aboutReveal) window.__aboutReveal(); }, 40);
-  var icoUser='<span class="ab-bel-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5.5 19.5c.8-3.4 3.3-5.2 6.5-5.2s5.7 1.8 6.5 5.2"/></svg></span>';
-  var icoAsk='<span class="ab-bel-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.8.4-1 .9-1 1.7M12 16.8h.01"/></svg></span>';
-  var icoTeam='<span class="ab-bel-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="3"/><path d="M3 19c.6-3 2.7-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="16.8" cy="9.5" r="2.4"/><path d="M16 14.6c2.3.2 4 1.6 4.6 4.2"/></svg></span>';
-  if(t('zh','en')==='en'){
+  if(isEn){
     return '<span class="about-subline ab-fade">Hazel Xu · Master’s in Communication at SJTU · Direction: <b class="c-grape">AI Product &amp; Strategy</b></span>'+
       '<span class="bel-lead">I believe in the age of AI, <b>understanding people, collaborating well, and asking the right questions</b> matter more than <b>faster answers</b>.</span>'+
-      '<span class="ab-legend ab-fade"><span>I believe</span>'+arrow+'<span>So I do</span></span>'+
-      '<span class="bel-rows">'+
-        '<span class="bel-row"><span class="bel-k">'+icoUser+'<span class="ab-bel-txt">Understand people first, tools later</span></span>'+arrow+'<span class="bel-v">User interviews &amp; rival research to find core scenarios; studying <a class="bel-hl-link" href="#education">human–AI relations</a></span></span>'+
-        '<span class="bel-row"><span class="bel-k">'+icoAsk+'<span class="ab-bel-txt">Ask the right question, then test it</span></span>'+arrow+'<span class="bel-v">Build <a class="bel-hl-link" href="#lane-proto">prototypes &amp; MVPs</a> with Vibe Coding and iterate on real feedback</span></span>'+
-        '<span class="bel-row"><span class="bel-k">'+icoTeam+'<span class="ab-bel-txt">Collaborate to ship</span></span>'+arrow+'<span class="bel-v">Drove Doubao cold-start &amp; <a class="bel-hl-link" href="https://mp.weixin.qq.com/s/YG4UPmy3M-zaJZjFrTSo0w" target="_blank" rel="noopener noreferrer">brand collabs ↗</a>, boosting output with <b class="c-grape">AI workflows</b></span></span>'+
-      '</span>'+
-      '<span class="mini-proj-head ab-fade">Built on my own</span>'+miniLinks;
+      '<span class="ab-sec-head ab-fade">'+gridIco+'<span>Selected work</span><span class="ab-sec-hint">'+(isEn?'Click a card to view':'点击卡片看案例')+'</span></span>'+
+      repCards+hobbies;
   }
-  return '<span class="about-subline ab-fade">徐皓萱 · 交大传播学硕士在读 · <span class="ab-nw">方向：<b class="c-grape">AI 产品与产品策略</b></span></span>'+
+  return '<span class="about-subline ab-fade"><span class="sub-a">徐皓萱 · 交大传播学硕士在读</span><span class="sub-sep"> · </span><span class="sub-b ab-nw">方向：<b class="c-grape">AI 产品与产品策略</b></span></span>'+
     '<span class="bel-lead">我相信在 AI 时代，<b>理解人、懂协作</b>、<b>问对问题</b>，<b>比更快得到答案更重要</b>。</span>'+
-    '<span class="ab-legend ab-fade"><span>我认为</span>'+arrow+'<span>所以我做</span></span>'+
-    '<span class="bel-rows">'+
-      '<span class="bel-row"><span class="bel-k">'+icoUser+'<span class="ab-bel-txt">先理解人，再选工具</span></span>'+arrow+'<span class="bel-v">用访谈与竞品研究找准<span class="hl ab-nw">核心场景</span>，<span class="ab-nw">关注<a class="bel-hl-link" href="#education">人机关系</a></span></span></span>'+
-      '<span class="bel-row"><span class="bel-k">'+icoAsk+'<span class="ab-bel-txt">问对问题，动手验证</span></span>'+arrow+'<span class="bel-v">用 Vibe Coding 搭建<a class="bel-hl-link" href="#lane-proto">原型和 MVP</a>，<span class="ab-nw">按反馈迭代</span></span></span>'+
-      '<span class="bel-row"><span class="bel-k">'+icoTeam+'<span class="ab-bel-txt">懂协作，一起落地</span></span>'+arrow+'<span class="bel-v">推进豆包冷启动与<a class="bel-hl-link" href="https://mp.weixin.qq.com/s/YG4UPmy3M-zaJZjFrTSo0w" target="_blank" rel="noopener noreferrer">品牌联名 ↗</a>，用 <b class="c-grape">AI 工作流</b> 提效</span></span>'+
-    '</span>'+
-    '<span class="mini-proj-head ab-fade">自己做的小产品</span>'+miniLinks;
+    '<span class="ab-sec-head ab-fade">'+gridIco+'<span>代表作品</span><span class="ab-sec-hint">点击卡片看案例</span></span>'+
+    repCards+hobbies;
 })();$('#readMore').textContent=t('往下了解我 ↓','Scroll to know me ↓');readingItems=$$('.reading-word');renderSemanticRoles();readingUpdate();
 }
 function readingUpdate(){const vh=innerHeight,simple=state.paused||reduced.matches;readingItems.forEach(el=>{const b=el.getBoundingClientRect();const q=Math.max(0,Math.min(1,(vh*.81-b.top)/Math.max(85,vh*.26)));el.style.setProperty('--read',simple?'1':q.toFixed(3));});}
@@ -4423,5 +4420,5 @@ var cv=document.getElementById('particleField');
  if(m)m.addEventListener('click',function(){if(document.body.classList.contains('is-still'))q.classList.add('is-static');});
 })();
 </script>
-<link href="luminous-theme.css?v=20261231g" rel="stylesheet"/><script src="luminous-extras.js?v=20261231g"></script>
+<link href="luminous-theme.css?v=20261231h" rel="stylesheet"/><script src="luminous-extras.js?v=20261231h"></script>
 <script src="stardust-intro.js"></script><script src="timeline-3d.js"></script><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script><script src="crystal-world.js" type="module"></script></body></html>

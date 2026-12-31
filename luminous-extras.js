@@ -553,3 +553,21 @@
     window.__aboutReveal();
   }
 })();
+
+
+/* About representative work cards: open native case modal without leaving About */
+(function () {
+  document.addEventListener('click', function (e) {
+    const card = e.target.closest && e.target.closest('[data-rep-case]');
+    if (!card) return;
+    e.preventDefault();
+    const works = document.getElementById('works');
+    if (!works) return;
+    const proxy = document.createElement('span');
+    proxy.setAttribute('data-open', card.getAttribute('data-rep-case'));
+    proxy.style.display = 'none';
+    works.appendChild(proxy);
+    proxy.click();
+    proxy.remove();
+  });
+})();

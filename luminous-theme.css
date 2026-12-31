@@ -3837,3 +3837,211 @@ body.is-still #portfolio .intro.ab-ready .ab-fade { opacity: 1 !important; trans
 
 #portfolio .intro .about-subline { display: block !important; }
 #portfolio .intro .ab-nw { white-space: nowrap !important; }
+
+
+/* About v6: clean identity + belief lead + visual Selected Work cover cards + hobby icons */
+#portfolio .intro > .intro-jump { display: none !important; }
+#portfolio .intro .about-subline {
+  display: block !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #6d6192 !important;
+  letter-spacing: 0.02em !important;
+  margin: 0 0 14px !important;
+}
+#portfolio .intro .about-subline b { font-size: 13.5px !important; }
+#portfolio .intro .bel-lead {
+  font-size: 26.5px !important;
+  line-height: 1.62 !important;
+  margin: 0 0 26px !important;
+  padding-bottom: 24px !important;
+}
+#portfolio .intro .ab-legend, #portfolio .intro .bel-rows, #portfolio .intro .bel-row { display: none !important; }
+#portfolio .intro .ab-sec-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 0 13px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  color: #6f53b8 !important;
+}
+#portfolio .intro .ab-sec-head > svg {
+  width: 15px !important;
+  height: 15px !important;
+  fill: none !important;
+  stroke: #8a6fd0 !important;
+  stroke-width: 1.7 !important;
+}
+#portfolio .intro .ab-sec-hint {
+  margin-left: auto !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  color: #a092c4 !important;
+}
+#portfolio .intro .rep-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+  margin: 0 !important;
+}
+#portfolio .intro a.rep-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  min-width: 0 !important;
+}
+#portfolio .intro .rep-thumb {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  border-radius: 11px !important;
+  overflow: hidden !important;
+  background: #ede7fa !important;
+  box-shadow: 0 8px 20px -12px rgba(80, 56, 132, 0.28), 0 0 0 1px rgba(160, 138, 214, 0.18) !important;
+  transition: transform .45s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow .4s ease !important;
+}
+#portfolio .intro .rep-thumb img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform .6s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+#portfolio .intro .rep-go {
+  position: absolute !important;
+  right: 6px !important;
+  top: 6px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #824095 !important;
+  opacity: 0 !important;
+  transform: translateY(-4px) scale(0.85) !important;
+  transition: opacity .3s ease, transform .35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  box-shadow: 0 2px 8px rgba(50, 30, 90, 0.15) !important;
+}
+#portfolio .intro .rep-go svg { width: 13px !important; height: 13px !important; fill: none !important; stroke: currentColor !important; stroke-width: 2 !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+#portfolio .intro .rep-title {
+  display: block !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: #3c315e !important;
+  letter-spacing: 0 !important;
+  transition: color .25s ease !important;
+}
+#portfolio .intro a.rep-card:hover .rep-thumb {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 14px 28px -12px rgba(130, 64, 149, 0.34), 0 0 0 1px rgba(171, 69, 152, 0.32) !important;
+}
+#portfolio .intro a.rep-card:hover .rep-thumb img { transform: scale(1.06) !important; }
+#portfolio .intro a.rep-card:hover .rep-go { opacity: 1 !important; transform: translateY(0) scale(1) !important; }
+#portfolio .intro a.rep-card:hover .rep-title { color: #824095 !important; }
+
+/* Hobbies: three small expressive icons with a quiet one-line note */
+#portfolio .intro .hobby-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px 16px !important;
+  margin-top: 28px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid rgba(136, 112, 195, 0.11) !important;
+}
+#portfolio .intro .hobby-note {
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  color: #7b6d9c !important;
+  letter-spacing: 0.01em !important;
+}
+#portfolio .intro .hobby-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-left: auto !important;
+}
+#portfolio .intro .hobby-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #5e4b8c !important;
+}
+#portfolio .intro .hobby-ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: rgba(232, 223, 252, 0.85) !important;
+  color: #7452c2 !important;
+  transition: background .35s ease, color .35s ease, transform .45s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+#portfolio .intro .hobby-ico svg {
+  width: 17px !important;
+  height: 17px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.65 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#portfolio .intro .hobby-chip:hover .hobby-ico {
+  background: linear-gradient(135deg, #ab4598, #594599) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) rotate(-8deg) scale(1.08) !important;
+}
+
+@media (max-width: 1100px) {
+  #portfolio .intro .rep-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 10px !important; }
+  #portfolio .intro .rep-title { font-size: 11.5px !important; }
+}
+@media (max-width: 900px) {
+  #portfolio .intro { max-width: 700px !important; width: 100% !important; }
+  #portfolio .intro .rep-grid { gap: 14px !important; }
+  #portfolio .intro .rep-title { font-size: 12.5px !important; }
+}
+@media (max-width: 650px) {
+  #portfolio .intro .about-subline { font-size: 12.5px !important; margin-bottom: 12px !important; }
+  #portfolio .intro .about-subline b { font-size: 12.5px !important; }
+  #portfolio .intro .bel-lead { font-size: 21px !important; line-height: 1.62 !important; margin-bottom: 22px !important; padding-bottom: 20px !important; }
+  #portfolio .intro .ab-sec-head { font-size: 12.5px !important; margin-bottom: 12px !important; }
+  #portfolio .intro .ab-sec-hint { font-size: 10.5px !important; }
+  #portfolio .intro .rep-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 12px !important;
+  }
+  #portfolio .intro a.rep-card:last-child { grid-column: 1 / -1 !important; }
+  #portfolio .intro a.rep-card:last-child .rep-thumb { aspect-ratio: 16 / 8.2 !important; }
+  #portfolio .intro .rep-title { font-size: 12.5px !important; margin-top: 1px !important; }
+  #portfolio .intro .rep-go { opacity: 1 !important; transform: none !important; width: 22px !important; height: 22px !important; }
+  #portfolio .intro .hobby-bar { margin-top: 24px !important; padding-top: 18px !important; flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
+  #portfolio .intro .hobby-note { font-size: 12px !important; }
+  #portfolio .intro .hobby-icons { margin-left: 0 !important; display: grid !important; grid-template-columns: repeat(3, auto) !important; gap: 14px !important; width: 100% !important; }
+  #portfolio .intro .hobby-chip { font-size: 12px !important; }
+}
+@media (max-width: 370px) {
+  #portfolio .intro .hobby-icons { gap: 8px !important; }
+}
+
+@media (max-width: 650px) {
+  #portfolio .intro .about-subline .sub-sep { display: none !important; }
+  #portfolio .intro .about-subline .sub-b { display: block !important; margin-top: 4px !important; }
+}
