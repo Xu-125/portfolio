@@ -3170,3 +3170,76 @@ body {
 @media (max-width: 650px) {
   #portfolio .intro .bel-lead { font-size: 21px !important; line-height: 1.6 !important; margin-bottom: 12px !important; }
 }
+
+
+/* User-voiced About copy: inline small parenthetical, paragraph spacing & mini-product icon links */
+#portfolio .intro .bel-lead { font-size: 24.5px !important; line-height: 1.66 !important; margin-bottom: 14px !important; }
+#portfolio .intro .bel-lead .lead-note {
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  color: #7b6f99 !important;
+  letter-spacing: 0 !important;
+  margin: 0 1px !important;
+  background: none !important;
+  -webkit-text-fill-color: #7b6f99 !important;
+}
+#portfolio .intro .bel-row { padding: 10px 0 !important; }
+#portfolio .intro .bel-p { display: block !important; }
+#portfolio .intro .bel-p + .bel-p { margin-top: 7px !important; }
+#portfolio .intro .mini-proj-intro { margin-top: 4px !important; margin-bottom: 0 !important; }
+#portfolio .intro .mini-proj-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 14px !important;
+  margin: 9px 0 9px !important;
+}
+#portfolio .intro a.mini-proj {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: transform .25s ease !important;
+}
+#portfolio .intro a.mini-proj .mini-proj-ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: rgba(231, 222, 251, 0.78) !important;
+  color: #6949b8 !important;
+  transition: background .25s ease, color .25s ease, box-shadow .25s ease !important;
+}
+#portfolio .intro a.mini-proj .mini-proj-ico svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#portfolio .intro a.mini-proj .mini-proj-txt {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #65508f !important;
+  letter-spacing: 0.01em !important;
+}
+#portfolio .intro a.mini-proj:hover { transform: translateY(-1.5px) !important; }
+#portfolio .intro a.mini-proj:hover .mini-proj-ico {
+  background: linear-gradient(135deg, #ab4598, #5b4aa6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(130, 64, 149, 0.22) !important;
+}
+#portfolio .intro a.mini-proj:hover .mini-proj-txt { color: #824095 !important; }
+@media (max-width: 650px) {
+  #portfolio .intro .bel-lead { font-size: 20px !important; line-height: 1.62 !important; }
+  #portfolio .intro .bel-lead .lead-note { font-size: 12.5px !important; }
+  #portfolio .intro .mini-proj-links { gap: 8px 12px !important; }
+}
